@@ -1,0 +1,241 @@
+/* =====================================================================================================
+   Admin panel as planned in the brand book (2026-12-09, EA sent the brand book page "this is how the panel should look").
+   Same as the panel demo on the website (web/school-dash.css): a dark room, a sidebar on the left with the school at the
+   top, cards that are one step lighter than the room with a hairline, Manrope headings, and one amber colour for
+   "a lock or rule is running / the main action". Green = open or fine, blue = waiting for a decision, red only for
+   delete / SOS. Light mode is the same layout in daylight.
+   Loaded last (after panel.css, panel-night.css, panel-mascot.css). Undo: swap the import in main.tsx back to
+   panel-mascot.css.
+   ===================================================================================================== */
+
+/* ---------- Tokens: dark (the brand book page) ---------- */
+:root[data-panel-theme="dark"] .shell.shell {
+  --bg: #0E0E10; --side: #0A0A0B; --card: #141416; --card-2: #1A191D; --soft: #1F1E23; --soft-2: #2A292E;
+  --ink: #EEEAE4; --on-ink: #121214; --ink-2: #D9D4CC;
+  --text: #EEEAE4; --muted: #A9A49C; --faint: #7C776F; --line: rgba(238,234,228,.08); --line-strong: rgba(238,234,228,.14);
+  --accent: #F0A04B; --accent-text: #F0A04B; --accent-soft: rgba(240,160,75,.12); --on-accent: #121214;
+  --green: #4FC48A; --green-soft: rgba(79,196,138,.12); --blue: #7DB3F0; --blue-soft: rgba(125,179,240,.12);
+  --red: #E5484D; --red-soft: rgba(229,72,77,.14); --amber: #F0A04B; --amber-soft: rgba(240,160,75,.13);
+  --violet: #EEEAE4; --violet-soft: #1F1E23; --clay: #F0A04B; --clay-soft: rgba(240,160,75,.12);
+  --good-on-ink: #4FC48A; --bad-on-ink: #F0A04B; --warn-on-ink: #F0A04B;
+  --feat: #141416; --on-feat: #EEEAE4; --feat-muted: #A9A49C;
+  --shadow: none; --shadow-pop: 0 24px 60px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(238,234,228,.10);
+  color-scheme: dark;
+}
+:root[data-panel-theme="dark"]:has(.shell), :root[data-panel-theme="dark"] body:has(.shell) { background: #0E0E10; scrollbar-color: #2A292E #0E0E10; }
+
+/* ---------- Tokens: light (the same panel in daylight) ---------- */
+.shell.shell {
+  --bg: #F6F4F0; --side: #FFFFFF; --card: #FFFFFF; --card-2: #FFFFFF; --soft: #F0EDE7; --soft-2: #E6E1D8;
+  --ink: #16161A; --on-ink: #FFFFFF; --ink-2: #2B2A2E;
+  --text: #16161A; --muted: #5F5A53; --faint: #8A847B; --line: rgba(22,22,26,.08); --line-strong: rgba(22,22,26,.14);
+  --accent: #F0A04B; --accent-text: #A85F12; --accent-soft: rgba(240,160,75,.16); --on-accent: #121214;
+  --green: #1F7F4E; --green-soft: #E3F2E9; --blue: #2766B0; --blue-soft: #E6EFFA;
+  --red: #C42B30; --red-soft: #FBE5E5; --amber: #A85F12; --amber-soft: #FCEEDC;
+  --violet: #16161A; --violet-soft: #F0EDE7; --clay: #A85F12; --clay-soft: #FCEEDC;
+  --good-on-ink: #1F7F4E; --bad-on-ink: #A85F12; --warn-on-ink: #A85F12;
+  --feat: #FFFFFF; --on-feat: #16161A; --feat-muted: #5F5A53;
+  --shadow: none; --shadow-pop: 0 24px 60px -24px rgba(22,22,26,.28), 0 0 0 1px rgba(22,22,26,.08);
+  --r-card: 18px; --r-inner: 12px;
+  --display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg); color: var(--text);
+  color-scheme: light;
+}
+html:has(.shell), body:has(.shell) { background: #F6F4F0; }
+.shell ::selection { background: rgba(240,160,75,.35); color: inherit; }
+.shell.shell :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Type: Manrope headings and numbers, system text ---------- */
+.shell.shell, .shell.shell button, .shell.shell input, .shell.shell select, .shell.shell textarea, .shell.shell table {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.shell.shell h1, .shell.shell h2, .shell.shell h3, .shell.shell .tb-brand-text b, .shell.shell .kpi .num, .shell.shell .stat .num,
+.shell.shell .num-tile .num, .shell.shell .ws-num, .shell.shell .sheet-head h2 { font-family: var(--display); }
+.shell.shell .main h1 { font-size: 40px; font-weight: 800; letter-spacing: -.025em; line-height: 1.1; }
+.shell.shell h2 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+.shell.shell h3 { font-weight: 800; }
+.shell.shell .kpi .num, .shell.shell .stat .num, .shell.shell .num-tile .num { font-weight: 800; letter-spacing: -.02em; }
+.shell.shell .kpi .num { font-size: 40px; }
+.shell.shell .kpi .lbl, .shell.shell .stat .lbl { font-weight: 600; color: var(--muted); }
+.shell.shell .subtitle, .shell.shell .page-head p { font-size: 15px; line-height: 1.55; color: var(--muted); font-weight: 400; }
+/* The date line above the title: plain and quiet, like "Thursday · 11:06:33 · Lesson 3". */
+.shell.shell .eyebrow-clay { display: block; height: auto; width: auto; padding: 0; margin: 0 0 4px; background: none; border-radius: 0;
+  color: var(--muted); font-size: 14.5px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+@media (max-width: 900px) { .shell.shell .main h1 { font-size: 32px; } }
+
+/* ---------- Layout on computers: sidebar on the left, page on the right ---------- */
+@media (min-width: 901px) {
+  .shell.shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 100vh; }
+  .shell.shell > .drawer { grid-column: 1; grid-row: 1 / 3; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 2px;
+    padding: 18px 12px 14px; background: var(--side); border-right: 1px solid var(--line); overflow-y: auto; scrollbar-width: none;
+    transform: none; border-radius: 0; box-shadow: none; z-index: 20; }
+  .shell.shell > .topbar { grid-column: 2; grid-row: 1; padding: 14px 32px 0; background: transparent; box-shadow: none;
+    backdrop-filter: none; -webkit-backdrop-filter: none; position: static; justify-content: flex-end; }
+  .shell.shell > .topbar .tb-brand, .shell.shell > .topbar .tb-nav { display: none; }
+  .shell.shell > .main { grid-column: 2; grid-row: 2; max-width: 1400px; margin: 0; padding: 0 32px 80px; }
+  .shell.shell .menu-scrim { display: none; }
+}
+.shell.shell .side-brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 18px; color: var(--text); text-decoration: none; min-width: 0; }
+.shell.shell .side-brand .logo { flex: none; }
+.shell.shell .side-brand .tb-brand-text b { font-size: 16px; font-weight: 800; }
+.shell.shell .side-brand .tb-brand-text small { font-size: 12px; color: var(--faint); }
+
+/* Sidebar items (also the phone drawer) */
+.shell.shell .drawer { background: var(--side); }
+.shell.shell .drawer .nav-label { padding: 16px 12px 6px; color: var(--faint); font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.shell.shell .drawer-item { position: relative; display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; border-radius: 10px;
+  background: none; color: var(--muted); font-size: 14.5px; font-weight: 500; text-decoration: none; box-shadow: none; transition: background-color .15s, color .15s; }
+.shell.shell .drawer-item svg { flex: none; }
+.shell.shell .drawer-item:hover { background: color-mix(in srgb, var(--text) 5%, transparent); color: var(--text); }
+.shell.shell .drawer-item.active { background: var(--accent-soft); color: var(--text); font-weight: 650; }
+.shell.shell .drawer-item.active svg { color: var(--accent); }
+.shell.shell .drawer-item.active::before { content: ""; position: absolute; left: -12px; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); }
+.shell.shell .drawer-item .nav-badge, .shell.shell .nav-badge { margin-left: auto; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px;
+  display: inline-grid; place-items: center; background: var(--accent); color: var(--on-accent); font: 800 11.5px/1 var(--display); box-shadow: none; }
+.shell.shell .drawer-foot { margin-top: auto; padding: 14px 6px 2px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px;
+  font-size: 12.5px; color: var(--faint); }
+.shell.shell .drawer-foot > div { padding: 0 6px 6px; overflow-wrap: anywhere; }
+.shell.shell .drawer-foot button.secondary { margin-top: 6px; }
+
+/* Top bar buttons (theme, alerts, account) */
+.shell.shell .tb-round { background: var(--card); color: var(--text); border: 1px solid var(--line-strong); box-shadow: none; }
+.shell.shell .tb-round.ink { background: var(--card-2); color: var(--text); border-color: var(--line-strong); box-shadow: none; }
+.shell.shell .tb-count { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 2px var(--bg); }
+.shell.shell .tb-pop { background: var(--card-2); border: 1px solid var(--line-strong); box-shadow: var(--shadow-pop); border-radius: 14px; }
+.shell.shell .tb-menu-item { color: var(--text); }
+.shell.shell .tb-menu-item:hover { background: var(--soft); }
+.shell.shell .tb-menu-item.active { background: var(--accent-soft); color: var(--text); }
+@media (max-width: 900px) {
+  .shell.shell .topbar { background: color-mix(in srgb, var(--bg) 88%, transparent); box-shadow: 0 1px 0 var(--line); }
+  .shell.shell .tb-menu-btn { background: var(--card-2); color: var(--text); border: 1px solid var(--line-strong); box-shadow: none; }
+  .shell.shell .drawer { border-radius: 0; border: 0; border-right: 1px solid var(--line); }
+}
+
+/* ---------- Cards: one step lighter than the room, hairline, no shadow ---------- */
+.shell.shell .card, .shell.shell .kpi, .shell.shell .stat, .shell.shell table, .shell.shell .week-strip, .shell.shell .class-card,
+.shell.shell .class-now, .shell.shell .student-card, .shell.shell .num-tile, .shell.shell .sheet, .shell.shell .app-tile, .shell.shell .role-card {
+  background: var(--card); border: 1px solid var(--line-strong); box-shadow: none; border-radius: var(--r-card); }
+.shell.shell .card table, .shell.shell .sheet table { border: 0; background: transparent; border-radius: 0; }
+.shell.shell .kpi { padding: 20px 22px 18px; transition: border-color .15s, transform .15s; }
+.shell.shell .kpi:hover { transform: none; box-shadow: none; border-color: color-mix(in srgb, var(--text) 24%, transparent); }
+.shell.shell .class-now:hover, .shell.shell .student-card:hover { box-shadow: none; border-color: color-mix(in srgb, var(--text) 24%, transparent); }
+/* No featured card: every number card is the same, the number carries the colour. */
+.shell.shell .card.dark, .shell.shell .card.featured, .shell.shell .kpis > .kpi:first-child, .shell.shell .stats > .stat:first-child {
+  background: var(--card); color: var(--text); border-color: var(--line-strong); box-shadow: none; }
+.shell.shell .kpis > .kpi:first-child .lbl, .shell.shell .kpis > .kpi:first-child .sub,
+.shell.shell .stats > .stat:first-child .lbl, .shell.shell .stats > .stat:first-child .sub { color: var(--muted); }
+.shell.shell .kpis > .kpi:first-child .lbl i { background: var(--faint); }
+.shell.shell .kpis > .kpi:first-child .num, .shell.shell .stats > .stat:first-child .num { color: var(--text); }
+.shell.shell .kpi.ok .num, .shell.shell .stat.good .num, .shell.shell .kpis > .kpi.ok:first-child .num, .shell.shell .stats > .stat.good:first-child .num { color: var(--green); }
+.shell.shell .kpi.bad .num, .shell.shell .stat.bad .num, .shell.shell .kpis > .kpi.bad:first-child .num, .shell.shell .stats > .stat.bad:first-child .num { color: var(--accent-text); }
+.shell.shell .kpi.warn .num, .shell.shell .stat.warn .num, .shell.shell .kpis > .kpi.warn:first-child .num, .shell.shell .stats > .stat.warn:first-child .num { color: var(--blue); }
+.shell.shell .meter { background: var(--soft-2); height: 7px; }
+.shell.shell .meter span, .shell.shell .meter.warn span { background: var(--accent); }
+.shell.shell .meter.bad span { background: var(--red); }
+
+/* ---------- Buttons: amber for the main action, quiet dark for the rest ---------- */
+.shell button:where(:not(.secondary):not(.ghost):not(.link):not(.danger):not(.tb-pill):not(.tb-menu-item):not(.drawer-item):not(.tb-round):not(.fchip):not(.help-btn):not(.small-round):not(.tb-menu-btn):not(.tb-avatar):not(.kpi):not(.stat):not(.class-card):not(.class-now):not(.student-card):not(.ws-day):not(.ws-arrow):not(.tl-who):not(.tl-special):not(.tl-closed):not(.tl-break):not(.ag-item):not(.ex-item):not(.role-card):not(.badge):not(.toast-undo):not(.fk-btn):not(.tb-theme)),
+.shell .button {
+  background: var(--accent); color: var(--on-accent); border: 0; border-radius: 10px; font-weight: 700; box-shadow: none; }
+.shell button:where(:not(.secondary):not(.ghost):not(.link):not(.danger):not(.tb-pill):not(.tb-menu-item):not(.drawer-item):not(.tb-round):not(.fchip):not(.help-btn):not(.small-round):not(.tb-menu-btn):not(.tb-avatar):not(.kpi):not(.stat):not(.class-card):not(.class-now):not(.student-card):not(.ws-day):not(.ws-arrow):not(.tl-who):not(.tl-special):not(.tl-closed):not(.tl-break):not(.ag-item):not(.ex-item):not(.role-card):not(.badge):not(.toast-undo):not(.fk-btn):not(.tb-theme)):hover,
+.shell .button:hover { background: #F4B06A; box-shadow: none; transform: none; }
+.shell button:where(:not(.secondary):not(.ghost):not(.link):not(.danger):not(.tb-pill):not(.tb-menu-item):not(.drawer-item):not(.tb-round):not(.fchip):not(.help-btn):not(.small-round):not(.tb-menu-btn):not(.tb-avatar):not(.kpi):not(.stat):not(.class-card):not(.class-now):not(.student-card):not(.ws-day):not(.ws-arrow):not(.tl-who):not(.tl-special):not(.tl-closed):not(.tl-break):not(.ag-item):not(.ex-item):not(.role-card):not(.badge):not(.toast-undo):not(.fk-btn):not(.tb-theme)):active { transform: scale(.98); box-shadow: none; }
+.shell.shell button.secondary { background: var(--soft); color: var(--text); border: 1px solid var(--line-strong); border-radius: 10px; font-weight: 600; box-shadow: none; }
+.shell.shell button.secondary:hover { background: var(--soft-2); border-color: var(--line-strong); box-shadow: none; transform: none; }
+.shell.shell button.secondary:active { box-shadow: none; }
+.shell.shell button.ghost { background: transparent; color: var(--muted); box-shadow: none; }
+.shell.shell button.danger { background: var(--red); color: #FFFFFF; border-radius: 10px; font-weight: 700; box-shadow: none; }
+.shell.shell button.link, .shell.shell button.link.danger { background: none; box-shadow: none; }
+.shell.shell button.link { color: var(--accent-text); font-weight: 600; text-decoration-color: color-mix(in srgb, var(--accent-text) 40%, transparent); }
+.shell.shell button.link.danger { color: var(--red); }
+.shell.shell a { color: var(--text); font-weight: 600; }
+.shell.shell .subtitle a, .shell.shell .page-head p a { color: var(--accent-text); }
+.shell.shell .seg { background: var(--soft); }
+.shell.shell .seg button:not(#_) { background: transparent; color: var(--muted); box-shadow: none; border-radius: 999px; font-weight: 600; }
+.shell.shell .seg button.on:not(#_) { background: var(--card-2); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong); }
+
+/* ---------- Fields ---------- */
+.shell.shell input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), .shell.shell select, .shell.shell textarea {
+  background: var(--card-2); color: var(--text); border: 1px solid var(--line-strong); border-radius: 10px; font-weight: 400; }
+.shell.shell input:focus, .shell.shell select:focus, .shell.shell textarea:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+.shell.shell input[type="checkbox"], .shell.shell input[type="radio"], .shell.shell input[type="range"] { accent-color: var(--accent); }
+
+/* ---------- Chips, filters, tables ---------- */
+.shell.shell .fchip { background: var(--card); color: var(--muted); border: 1px solid var(--line-strong); font-weight: 600; box-shadow: none; }
+.shell.shell .fchip:hover { background: var(--soft); color: var(--text); }
+.shell.shell .fchip.on { background: var(--accent-soft); color: var(--text); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.shell.shell .fcount { background: var(--soft-2); color: var(--text); }
+.shell.shell .chip { background: var(--card-2); border: 1px solid var(--line-strong); font-weight: 600; }
+.shell.shell th { color: var(--faint); font-weight: 600; }
+.shell.shell th, .shell.shell td { border-bottom-color: var(--line); }
+.shell.shell tbody tr:hover { background: color-mix(in srgb, var(--text) 3%, transparent); }
+
+/* ---------- Badges: amber = out of the zone / running, blue = waiting, green = fine, grey = offline ---------- */
+.shell.shell .badge { background: var(--soft); color: var(--muted); font-weight: 700; }
+.shell.shell .badge.ok { background: var(--green-soft); color: var(--green); }
+.shell.shell .badge.bad { background: var(--amber-soft); color: var(--accent-text); }
+.shell.shell .badge.warn { background: var(--soft); color: var(--muted); }
+.shell.shell .notice { background: var(--soft); color: var(--text); border-radius: var(--r-inner); }
+.shell.shell .notice.warn { background: var(--amber-soft); }
+.shell.shell .notice.good { background: var(--green-soft); }
+.shell.shell .avatar { background: var(--soft); color: var(--muted); font-weight: 700; }
+.shell.shell .avatar.ok { background: var(--green-soft); color: var(--green); }
+.shell.shell .live-dot { background: var(--green-soft); color: var(--green); border: 0; box-shadow: none; font-weight: 700; }
+
+/* ---------- Schedule ---------- */
+.shell.shell .ws-day.on { background: var(--accent-soft); color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+.shell.shell .ws-day.on .ws-meter { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+.shell.shell .tl-now, .shell.shell .tl-row.is-today .tl-now::before { background: var(--accent); }
+.shell.shell .tl-scale .tl-now-pill { background: var(--accent); color: var(--on-accent); }
+
+/* ---------- Small pieces ---------- */
+.shell.shell .help-pop { background: var(--card-2); color: var(--text); border: 1px solid var(--line-strong); box-shadow: var(--shadow-pop); }
+.toast.toast { background: #1F1E23; color: #EEEAE4; border-radius: 12px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(238,234,228,.12);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; font-weight: 500; }
+:root[data-panel-theme="dark"] .toast.toast { background: #1F1E23; color: #EEEAE4; }
+.center-page { background: #F6F4F0; color: #5F5A53; }
+:root[data-panel-theme="dark"] .center-page { background: #0E0E10; color: #A9A49C; }
+
+/* ---------- Fixes after the first look ---------- */
+:root .shell.shell .tb-round.ink, :root[data-panel-theme="dark"] .shell.shell .tb-round.ink {
+  background: var(--card-2); color: var(--text); border: 1px solid var(--line-strong); box-shadow: none; }
+.shell.shell .avatar, .shell.shell .avatar.bad, .shell.shell .avatar.warn { background: var(--soft); color: var(--muted); border-color: transparent; }
+.shell.shell .kpi.bad .lbl i, .shell.shell .kpis > .kpi.bad:first-child .lbl i { background: var(--accent); }
+.shell.shell .kpi.warn .lbl i, .shell.shell .kpis > .kpi.warn:first-child .lbl i { background: var(--blue); }
+.shell.shell .kpi.ok .lbl i, .shell.shell .kpis > .kpi.ok:first-child .lbl i { background: var(--green); }
+.shell.shell .side-brand .tb-brand-text b { white-space: normal; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+/* With the sidebar the page is narrower: row actions (Extra apps / Unbind phone / Remove) may stack instead of
+   pushing the table past the card's edge. */
+.shell.shell .main td:has(> button.link) { white-space: normal; text-align: right; }
+.shell.shell .main td > button.link { display: inline-block; white-space: nowrap; margin: 2px 0 2px 8px; }
+
+/* Small laptops and big tablets (901–1180 px): the sidebar keeps only its icons, so tables and the timeline have room.
+   Every item keeps its name as a tooltip (title) and for screen readers. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .shell.shell { grid-template-columns: 72px minmax(0, 1fr); }
+  .shell.shell > .drawer { padding: 16px 10px 12px; align-items: stretch; }
+  .shell.shell .side-brand { justify-content: center; padding: 4px 0 16px; }
+  .shell.shell .side-brand .tb-brand-text, .shell.shell .drawer .nav-label, .shell.shell .drawer-foot > div { display: none; }
+  .shell.shell .drawer .nav-label + * { margin-top: 0; }
+  .shell.shell .drawer-item { justify-content: center; padding: 0; min-height: 42px; font-size: 0; gap: 0; }
+  .shell.shell .drawer-item .tb-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .shell.shell .drawer-item .nav-badge { position: absolute; top: 2px; right: 2px; margin: 0; min-width: 18px; height: 18px; font-size: 10.5px; padding: 0 4px; }
+  .shell.shell .drawer-item.active::before { left: -10px; }
+  .shell.shell .drawer > div:not(.drawer-foot) { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
+  .shell.shell .drawer-foot button.secondary { font-size: 0; justify-content: center; padding: 10px 0; }
+}
+/* Phone codes keep their even-width digits (the panel font above would otherwise replace them). */
+.shell.shell input.code-input { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 700; text-align: center; }
+
+/* EN · AZ · RU switch in the panel (top bar on computers, the menu on phones). EA 2026-12-09. */
+.shell.shell .tb-lang { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 12px; background: var(--soft); }
+.shell.shell .tb-lang button { all: unset; box-sizing: border-box; min-width: 34px; height: 30px; padding: 0 8px; border-radius: 9px; text-align: center;
+  font: 700 12px/30px Inter, system-ui, sans-serif; letter-spacing: .04em; color: var(--muted); cursor: pointer; }
+.shell.shell .tb-lang button:hover { color: var(--ink); }
+.shell.shell .tb-lang button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.shell.shell .tb-lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.shell.shell .tb-lang.wide { display: flex; margin: 4px 0; }
+.shell.shell .tb-lang.wide button { flex: 1; height: 36px; line-height: 36px; }
+@media (max-width: 900px) { .shell.shell .tb-right > .tb-lang { display: none; } }
+.shell.shell .num-tile.big .num { white-space: nowrap; }
+.shell.shell select.cls-pick { width: auto; min-width: 84px; padding: 6px 28px 6px 10px; font-size: 13px; font-weight: 600; }

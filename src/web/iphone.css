@@ -1,0 +1,144 @@
+/* Real-iPhone frames for every phone picture on the site (owner 2026-12-05: "make all the images or renders look like
+   actual iPhones"). Proportions follow iPhone 16 Pro (71.5 × 149.6 mm): a thin titanium band, a black glass border
+   around the display, the Action button and volume keys on the left, the side button and Camera Control on the right,
+   a Dynamic Island at true size. Everything scales with --pw. The app screens inside follow the visitor's own
+   light or dark appearance, as a real iPhone does. Loaded last so it wins over older frame rules. */
+
+.mx .m-phone:not(#_) {
+  --ti-hi: #A39A8F; --ti-mid: #4A4640; --ti-lo: #1E1D1B;
+  position: relative; aspect-ratio: 71.5 / 149.6; padding: calc(var(--pw, 290px) * .013);
+  border-radius: calc(var(--pw, 290px) * .19);
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.18), transparent 6%, transparent 94%, rgba(255,255,255,.14)),
+    linear-gradient(160deg, var(--ti-hi) 0%, var(--ti-mid) 14%, var(--ti-lo) 40%, #2A2825 62%, var(--ti-mid) 86%, var(--ti-hi) 100%);
+  box-shadow:
+    inset 0 0 0 .6px rgba(255,255,255,.45),
+    inset 0 1px 1.5px rgba(255,255,255,.35),
+    inset 0 -1px 1.5px rgba(0,0,0,.6),
+    0 1px 1px rgba(0,0,0,.35),
+    0 30px 60px -24px rgba(0,0,0,.65),
+    0 70px 120px -50px rgba(0,0,0,.6);
+}
+/* the black glass border round the display; the screen's own corners follow the band */
+.mx .m-phone:not(#_) > .m-screen {
+  border: calc(var(--pw, 290px) * .02) solid #030303; box-sizing: border-box;
+  border-radius: calc(var(--pw, 290px) * .177);
+  box-shadow: 0 0 0 .5px rgba(0,0,0,.9);
+}
+/* glass: a faint diagonal reflection over the display */
+.mx .m-phone:not(#_) > .m-screen::before {
+  content: ""; position: absolute; inset: 0; z-index: 8; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(118deg, rgba(255,255,255,.075) 0%, rgba(255,255,255,.02) 28%, transparent 29%, transparent 100%);
+}
+/* left: Action button, volume up, volume down */
+.mx .m-phone:not(#_)::before {
+  content: ""; position: absolute; left: calc(var(--pw, 290px) * -.009); top: 18.5%; height: 25.5%;
+  width: calc(var(--pw, 290px) * .011); border-radius: 2px 0 0 2px; box-shadow: none;
+  background: linear-gradient(180deg,
+    transparent 0, transparent 0%, #57524B 0%, #8C8479 8%, #57524B 17%, transparent 17%, transparent 34%,
+    #57524B 34%, #8C8479 48%, #57524B 62%, transparent 62%, transparent 72%,
+    #57524B 72%, #8C8479 86%, #57524B 100%);
+}
+/* right: side button, and the flush Camera Control lower down */
+.mx .m-phone:not(#_)::after {
+  content: ""; position: absolute; right: calc(var(--pw, 290px) * -.009); top: 27%; height: 36%;
+  width: calc(var(--pw, 290px) * .011); border-radius: 0 2px 2px 0;
+  background: linear-gradient(180deg, #57524B 0%, #8C8479 16%, #57524B 33%, transparent 33%, transparent 78%,
+    #2B2A2C 78%, #4A4A4F 89%, #2B2A2C 100%);
+}
+/* Dynamic Island at true size, with the front camera just visible */
+.mx .m-phone:not(#_) .m-island {
+  top: calc(var(--pw, 290px) * .026); width: calc(var(--pw, 290px) * .3); height: calc(var(--pw, 290px) * .088);
+  border-radius: 99px; background: radial-gradient(circle at 78% 50%, #1B2033 0 3.5%, #090A0E 6%, #000 9%);
+}
+.mx .m-phone:not(#_) .m-status { font-family: -apple-system, "SF Pro Text", var(--fk-font); font-weight: 600; letter-spacing: -.01em; }
+.mx .m-phone:not(#_) .m-home { width: 36%; height: 5px; bottom: 6px; border-radius: 3px; }
+
+/* The app screens follow the visitor's appearance: light by day, dark at night (same values as the app's dark theme). */
+@media (prefers-color-scheme: dark) {
+  .mx .m-phone:not(#_) {
+    --fk-bg: #0B110E; --fk-bg-2: #141D18; --fk-canvas: #0F1612; --fk-card: #18231D; --fk-sub: #1F2D25; --fk-line: #2A3D33; --fk-edge: #0B110E;
+    --fk-divider: #26382E; --fk-text: #F1F7F3; --fk-muted: #9BB2A4; --fk-ink: #0A100D; --fk-ink-text: #EAF4EE;
+    --fk-brand-text: #6EE0A8; --fk-brand-soft: #162F23; --fk-brand-line: #26533D;
+    --fk-family-text: #FFA889; --fk-family-soft: #382118; --fk-family-line: #6B3A28;
+    --fk-meals-text: #F8BE74; --fk-meals-soft: #362612; --fk-meals-line: #68471E;
+    --fk-bedtime-text: #C2B4FA; --fk-bedtime-soft: #251F3A; --fk-bedtime-line: #473B70;
+    --fk-school-text: #82C8FA; --fk-school-soft: #14293A; --fk-school-line: #244E70;
+    --fk-places-text: #6CE0BD; --fk-places-soft: #133027; --fk-places-line: #205947;
+    --fk-danger-text: #FF8A95; --fk-danger-soft: #3B181C; --fk-danger-line: #702A31;
+    --fk-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 34px -18px rgba(0, 0, 0, .6);
+    --fk-btn: #6EE0A8; --fk-btn-hover: #8BE8BA; --fk-btn-text: #0B1F15;
+    color: var(--fk-text);
+  }
+}
+
+/* ---------- The hero phone (night.tsx RestingPhone): same titanium, bezel and buttons ---------- */
+.look-night .nh-phone:not(#_) {
+  position: relative; width: 336px; height: 703px; padding: 4.5px; border-radius: 64px;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.18), transparent 6%, transparent 94%, rgba(255,255,255,.14)),
+    linear-gradient(160deg, #A39A8F 0%, #4A4640 14%, #1E1D1B 40%, #2A2825 62%, #4A4640 86%, #A39A8F 100%);
+  box-shadow: inset 0 0 0 .6px rgba(255,255,255,.45), inset 0 1px 1.5px rgba(255,255,255,.35), inset 0 -1px 1.5px rgba(0,0,0,.6),
+    0 40px 80px -30px rgba(0,0,0,.8), 0 0 140px -30px rgba(240,160,75,.18);
+}
+.look-night .nh-phone:not(#_) > .nh-screen { border: 7px solid #030303; border-radius: 60px; box-sizing: border-box; padding: 12px 16px 16px; }
+.look-night .nh-phone:not(#_)::before, .look-night .nh-phone:not(#_)::after {
+  content: ""; position: absolute; width: 3.5px; border-radius: 2px; z-index: -1;
+}
+.look-night .nh-phone:not(#_)::before { left: -3px; top: 18.5%; height: 25.5%;
+  background: linear-gradient(180deg, #57524B 0%, #8C8479 8%, #57524B 17%, transparent 17%, transparent 34%, #57524B 34%, #8C8479 48%, #57524B 62%,
+    transparent 62%, transparent 72%, #57524B 72%, #8C8479 86%, #57524B 100%); }
+.look-night .nh-phone:not(#_)::after { right: -3px; top: 27%; height: 36%;
+  background: linear-gradient(180deg, #57524B 0%, #8C8479 16%, #57524B 33%, transparent 33%, transparent 78%, #2B2A2C 78%, #4A4A4F 89%, #2B2A2C 100%); }
+.look-night .nh-phone:not(#_) .nh-island { top: 11px; width: 100px; height: 30px; margin-left: -50px;
+  background: radial-gradient(circle at 78% 50%, #1B2033 0 3.5%, #090A0E 6%, #000 9%); }
+.look-night .nh-phone:not(#_) .nh-status { padding: 0 16px; height: 30px; }
+.look-night .nh-phone:not(#_) .nh-status b { font-family: -apple-system, "SF Pro Text", var(--n-text); }
+/* iOS light appearance: a lighter wallpaper (labels stay white, as on a real Home Screen) */
+@media (prefers-color-scheme: light) {
+  .look-night .nh-phone:not(#_) > .nh-screen {
+    background: radial-gradient(90% 55% at 30% 0%, #E9A86B 0%, transparent 70%), radial-gradient(80% 60% at 90% 100%, #7C6AA8 0%, transparent 70%),
+      linear-gradient(180deg, #C98A63 0%, #9C6E80 55%, #5D5178 100%);
+  }
+}
+
+/* ---------- Dynamic Island tile: the top of a real iPhone, cut off by the tile ---------- */
+.look-night .nh-tile-island:not(#_)::before {
+  top: 70px; width: 344px; height: 640px; margin-left: -172px; border-radius: 66px; padding: 0;
+  background:
+    radial-gradient(70% 40% at 50% 0%, rgba(255,190,120,.10), transparent 70%) padding-box,
+    linear-gradient(180deg, #24212A, #15141A 70%) padding-box,
+    linear-gradient(160deg, #A39A8F 0%, #4A4640 14%, #1E1D1B 40%, #2A2825 62%, #4A4640 86%, #A39A8F 100%) border-box;
+  border: 4.5px solid transparent;
+  box-shadow: inset 0 0 0 7px #030303, inset 0 0 0 7.5px rgba(255,255,255,.06), 0 0 0 .6px rgba(255,255,255,.35), 0 40px 80px -30px rgba(0,0,0,.8);
+}
+@media (prefers-color-scheme: light) {
+  .look-night .nh-tile-island:not(#_)::before {
+    background:
+      linear-gradient(180deg, #D9A27C, #A47A8C 60%, #6A5C86) padding-box,
+      linear-gradient(160deg, #A39A8F 0%, #4A4640 14%, #1E1D1B 40%, #2A2825 62%, #4A4640 86%, #A39A8F 100%) border-box;
+  }
+  .look-night .nh-isl-clock { color: rgba(255,255,255,.95) !important; text-shadow: 0 2px 20px rgba(0,0,0,.15); }
+}
+
+/* Light appearance: the site pins the app's dark theme on its wrappers, so restore the app's light values inside the phones. */
+@media (prefers-color-scheme: light) {
+  .mx .m-phone:not(#_) {
+    --fk-bg: #FFFFFF; --fk-bg-2: #F2F6F3; --fk-canvas: #F4F8F5; --fk-card: #FFFFFF; --fk-sub: #F3F8F4; --fk-line: #DCE7DF; --fk-edge: #C2D6C8;
+    --fk-divider: #E3ECE6; --fk-text: #15241C; --fk-muted: #546B5E; --fk-ink: #102019; --fk-ink-text: #EAF4EE;
+    --fk-brand-text: #1E6B47; --fk-brand-soft: #E8F5EE; --fk-brand-line: #BFE2CE;
+    --fk-family-text: #B84D28; --fk-family-soft: #FFF0EA; --fk-family-line: #F7CCB9;
+    --fk-meals-text: #9F590B; --fk-meals-soft: #FEF4E4; --fk-meals-line: #F4D4A4;
+    --fk-bedtime-text: #5643A1; --fk-bedtime-soft: #F2EEFC; --fk-bedtime-line: #D5C9F5;
+    --fk-school-text: #1A639B; --fk-school-soft: #E8F4FD; --fk-school-line: #BDDCF5;
+    --fk-places-text: #136D52; --fk-places-soft: #E6F7F1; --fk-places-line: #B7E5D5;
+    --fk-danger-text: #B42331; --fk-danger-soft: #FDECEE; --fk-danger-line: #F6C0C6;
+    --fk-shadow: 0 1px 2px rgba(21, 36, 28, .05), 0 14px 34px -18px rgba(21, 36, 28, .22);
+    --fk-btn: #1F6644; --fk-btn-hover: #17543A; --fk-btn-text: #FFFFFF;
+    color: var(--fk-text);
+  }
+}
+
+/* Keep the status bar and Dynamic Island above an opened app, as on a real iPhone. */
+.look-night .nh-phone:not(#_) .nh-status { position: relative; z-index: 4; }
+.look-night .nh-phone:not(#_) .nh-island { z-index: 4; }

@@ -1,0 +1,161 @@
+/* =====================================================================================================
+   Admin panel in the homepage's mascot look (2026-12-09, EA: "make the admin panel look like the homepage").
+   Same palette and type as the website (web/mascot.css): cream page #FFF9F4, white cards with a solid bottom edge
+   (no soft shadows), graphite #333333 text in Nunito (800/900 headings), one red #F0483E button with a #C1272D edge,
+   peach #FFE0D2 for the featured card and highlights, green only for "good / open".
+   Loaded after panel.css and panel-night.css; only changes tokens and surfaces, so every page keeps its layout.
+   Undo: remove the import of this file in main.tsx.
+   ===================================================================================================== */
+
+/* ---------- Tokens: light ---------- */
+.shell.shell {
+  --bg: #FFF9F4; --card: #FFFFFF; --card-2: #FFFFFF; --soft: #F1ECE6; --soft-2: #EDDFD5;
+  --peach: #FFE0D2; --peach-edge: #F0B9A4; --edge: #EDDFD5;
+  --ink: #333333; --on-ink: #FFFFFF; --ink-2: #474747;
+  --text: #333333; --muted: #6B625C; --line: #EDDFD5; --line-strong: #D9C8BC;
+  --violet: #333333; --violet-soft: #FFE0D2; --clay: #C1272D; --clay-soft: #FFE0D2;
+  --green: #1F7F4E; --green-soft: #E2F4EA; --red: #C1272D; --red-soft: #FFE0D2; --amber: #8A5A12; --amber-soft: #FBEFD9;
+  --good-on-ink: #1F7F4E; --bad-on-ink: #C1272D; --warn-on-ink: #8A5A12;
+  --btn: #F0483E; --btn-hover: #E43D33; --btn-edge: #C1272D;
+  /* The featured card is a peach panel with dark text, like the "blocked" face on the homepage. */
+  --feat: #FFE0D2; --on-feat: #333333; --feat-muted: #7A5A4E;
+  --lamp: transparent;
+  --accent: #C1272D;
+  --shadow: 0 4px 0 var(--edge);
+  --shadow-pop: 0 6px 0 var(--edge), 0 24px 50px -28px rgba(51,51,51,.25);
+  --r-card: 20px; --r-inner: 14px;
+  --display: "Nunito", ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Nunito", ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text);
+}
+html:has(.shell), body:has(.shell) { background: #FFF9F4; }
+
+/* ---------- Tokens: dark (the homepage's night colours) ---------- */
+:root[data-panel-theme="dark"] .shell.shell {
+  --bg: #1C1A19; --card: #2E2A2A; --card-2: #333333; --soft: #333333; --soft-2: #3F3936;
+  --peach: #3A2A25; --peach-edge: #5A3D33; --edge: #3F3936;
+  --ink: #FFF9F4; --on-ink: #1C1A19; --ink-2: #EDDFD5;
+  --text: #FFF9F4; --muted: #B8B0A3; --line: #3F3936; --line-strong: #55504B;
+  --violet: #FFF9F4; --violet-soft: #3A2A25; --clay: #FF7A70; --clay-soft: #3A2A25;
+  --green: #4FC487; --green-soft: #1F3A2B; --red: #FF7A70; --red-soft: #3A2A25; --amber: #E6BC7A; --amber-soft: #3A3022;
+  --good-on-ink: #4FC487; --bad-on-ink: #FF7A70; --warn-on-ink: #E6BC7A;
+  --feat: #3A2A25; --on-feat: #FFF9F4; --feat-muted: #D8B8AC;
+  --accent: #FF7A70;
+  --shadow: 0 4px 0 var(--edge);
+  --shadow-pop: 0 6px 0 var(--edge), 0 24px 50px -28px #000;
+  color-scheme: dark;
+}
+:root[data-panel-theme="dark"]:has(.shell), :root[data-panel-theme="dark"] body:has(.shell) { background: #1C1A19; scrollbar-color: #55504B #1C1A19; }
+.shell ::selection { background: #FFE0D2; color: #333333; }
+.shell.shell :focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Type: Nunito everywhere, heavy headings like the homepage ---------- */
+.shell.shell, .shell.shell h1, .shell.shell h2, .shell.shell h3, .shell.shell h4, .shell.shell button, .shell.shell input,
+.shell.shell select, .shell.shell textarea, .shell.shell table { font-family: var(--display); }
+.shell.shell .main h1 { font-size: 50px; font-weight: 900; letter-spacing: -.02em; line-height: 1.05; }
+.shell.shell h2 { font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+.shell.shell h3 { font-weight: 800; letter-spacing: -.01em; }
+.shell.shell .kpi .num, .shell.shell .stat .num, .shell.shell .num-tile .num, .shell.shell .ws-num { font-weight: 900; letter-spacing: -.02em; }
+.shell.shell .kpi .num { font-size: 38px; }
+.shell.shell .kpi .lbl, .shell.shell .stat .lbl { font-weight: 700; }
+.shell.shell .subtitle, .shell.shell .page-head p { font-size: 16px; line-height: 1.55; color: var(--muted); font-weight: 500; }
+.shell.shell .eyebrow-clay { display: flex; width: fit-content; margin-bottom: 12px; align-items: center; height: 28px; padding: 0 12px; border-radius: 8px;
+  background: var(--peach); color: var(--red); font-weight: 800; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; }
+.shell.shell .tb-brand-text b { font-family: var(--display); font-weight: 800; }
+@media (max-width: 900px) { .shell.shell .main h1 { font-size: 36px; } }
+
+/* ---------- Top bar: plain cream like the homepage header ---------- */
+.shell.shell .topbar { background: color-mix(in srgb, var(--bg) 88%, transparent); box-shadow: 0 1px 0 var(--line); }
+.shell.shell .tb-nav { background: var(--card); box-shadow: none; border: 1.5px solid var(--line); }
+.shell.shell .tb-pill { color: var(--text); font-weight: 700; }
+.shell.shell .tb-pill.active { background: var(--peach); color: var(--red); }
+.shell.shell .tb-round { background: var(--card); box-shadow: 0 3px 0 var(--edge); border: 1.5px solid var(--line); }
+.shell.shell .tb-round.ink { background: #333333; color: #FFFFFF; border-color: #333333; box-shadow: 0 3px 0 #1C1A19; }
+:root[data-panel-theme="dark"] .shell.shell .tb-round.ink { background: #FFF9F4; color: #1C1A19; border-color: #FFF9F4; box-shadow: 0 3px 0 #B8B0A3; }
+.shell.shell .tb-pop { background: var(--card); border: 1.5px solid var(--line); box-shadow: var(--shadow-pop); border-radius: 20px; }
+.shell.shell .drawer { background: var(--card); border-right: 1.5px solid var(--line); border-radius: 0 20px 20px 0; }
+.shell.shell .tb-menu-item:hover { background: var(--peach); }
+
+/* ---------- Cards: white, hairline, solid bottom edge ---------- */
+.shell.shell .card, .shell.shell .kpi, .shell.shell .stat, .shell.shell table, .shell.shell .week-strip, .shell.shell .class-card,
+.shell.shell .class-now, .shell.shell .student-card, .shell.shell .num-tile, .shell.shell .sheet {
+  background: var(--card); border: 1.5px solid var(--line); box-shadow: var(--shadow); }
+.shell.shell .card table, .shell.shell .sheet table { border: 0; box-shadow: none; background: transparent; }
+.shell.shell .kpi { transition: transform .2s cubic-bezier(.34, 1.56, .64, 1); }
+.shell.shell .kpi:hover { transform: translateY(-3px); box-shadow: 0 7px 0 var(--edge); }
+.shell.shell .class-now:hover, .shell.shell .student-card:hover { border-color: var(--line-strong); box-shadow: 0 6px 0 var(--edge); }
+/* Featured card (first KPI / stat): the homepage's peach panel. */
+.shell.shell .card.dark, .shell.shell .card.featured, .shell.shell .kpis > .kpi:first-child, .shell.shell .stats > .stat:first-child {
+  background: var(--feat); color: var(--on-feat); border-color: transparent; box-shadow: 0 6px 0 var(--peach-edge); }
+.shell.shell .kpis > .kpi:first-child .lbl, .shell.shell .kpis > .kpi:first-child .sub,
+.shell.shell .stats > .stat:first-child .lbl, .shell.shell .stats > .stat:first-child .sub { color: var(--feat-muted); }
+.shell.shell .kpis > .kpi:first-child .num, .shell.shell .stats > .stat:first-child .num { color: var(--on-feat); }
+.shell.shell .kpis > .kpi.ok:first-child .num, .shell.shell .stats > .stat.good:first-child .num { color: var(--good-on-ink); }
+.shell.shell .kpis > .kpi.bad:first-child .num, .shell.shell .stats > .stat.bad:first-child .num { color: var(--bad-on-ink); }
+.shell.shell .kpis > .kpi.warn:first-child .num, .shell.shell .stats > .stat.warn:first-child .num { color: var(--warn-on-ink); }
+.shell.shell .meter { background: var(--soft); }
+
+/* ---------- Buttons: the homepage's red button with a solid edge ---------- */
+/* Same weight as panel.css's ".shell button" (loaded later, so it wins there), lighter than page-specific buttons
+   like the week strip or timeline, which keep their own look. */
+.shell button:where(:not(.secondary):not(.ghost):not(.link):not(.danger):not(.tb-pill):not(.tb-menu-item):not(.drawer-item):not(.tb-round):not(.fchip):not(.help-btn):not(.small-round):not(.tb-menu-btn):not(.tb-avatar):not(.kpi):not(.stat):not(.class-card):not(.class-now):not(.student-card):not(.ws-day):not(.ws-arrow):not(.tl-who):not(.tl-special):not(.tl-closed):not(.tl-break):not(.ag-item):not(.ex-item):not(.role-card):not(.badge):not(.toast-undo):not(.fk-btn):not(.tb-theme)),
+.shell .button {
+  background: var(--btn); color: #FFFFFF; border-radius: 14px; font-weight: 800; box-shadow: 0 4px 0 var(--btn-edge); }
+.shell.shell .seg button:not(#_) { background: transparent; color: var(--muted); box-shadow: none; border-radius: 999px; font-weight: 700; }
+.shell.shell .seg button.on:not(#_) { background: var(--card); color: var(--text); box-shadow: 0 2px 0 var(--edge); }
+.shell button:where(:not(.secondary):not(.ghost):not(.link):not(.danger):not(.tb-pill):not(.tb-menu-item):not(.drawer-item):not(.tb-round):not(.fchip):not(.help-btn):not(.small-round):not(.tb-menu-btn):not(.tb-avatar):not(.kpi):not(.stat):not(.class-card):not(.class-now):not(.student-card):not(.ws-day):not(.ws-arrow):not(.tl-who):not(.tl-special):not(.tl-closed):not(.tl-break):not(.ag-item):not(.ex-item):not(.role-card):not(.badge):not(.toast-undo):not(.fk-btn):not(.tb-theme)):hover,
+.shell .button:hover { background: var(--btn-hover); box-shadow: 0 4px 0 var(--btn-edge); transform: none; }
+.shell button:where(:not(.secondary):not(.ghost):not(.link):not(.danger):not(.tb-pill):not(.tb-menu-item):not(.drawer-item):not(.tb-round):not(.fchip):not(.help-btn):not(.small-round):not(.tb-menu-btn):not(.tb-avatar):not(.kpi):not(.stat):not(.class-card):not(.class-now):not(.student-card):not(.ws-day):not(.ws-arrow):not(.tl-who):not(.tl-special):not(.tl-closed):not(.tl-break):not(.ag-item):not(.ex-item):not(.role-card):not(.badge):not(.toast-undo):not(.fk-btn):not(.tb-theme)):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--btn-edge); }
+.shell.shell button.secondary { background: var(--card); color: var(--text); border: 1.5px solid var(--line); border-radius: 14px; font-weight: 800; box-shadow: 0 4px 0 var(--edge); }
+.shell.shell button.secondary:hover { border-color: var(--line-strong); box-shadow: 0 4px 0 var(--edge); transform: none; }
+.shell.shell button.secondary:active { box-shadow: 0 1px 0 var(--edge); }
+.shell.shell button.ghost { background: transparent; color: var(--muted); box-shadow: none; }
+.shell.shell button.danger { background: #C1272D; color: #FFFFFF; border-radius: 14px; font-weight: 800; box-shadow: 0 4px 0 #8E1C21; }
+.shell.shell button.link, .shell.shell button.link.danger { background: none; box-shadow: none; }
+.shell.shell button.link { color: var(--accent); font-weight: 700; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.shell.shell a { color: var(--text); font-weight: 700; }
+.shell.shell .subtitle a, .shell.shell .page-head p a { color: var(--accent); }
+
+/* ---------- Fields: white, hairline, rounded like the homepage forms ---------- */
+.shell.shell input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), .shell.shell select, .shell.shell textarea {
+  background: var(--card); color: var(--text); border: 1.5px solid var(--line); border-radius: 14px; font-weight: 600; }
+.shell.shell input:focus, .shell.shell select:focus, .shell.shell textarea:focus { outline: 3px solid color-mix(in srgb, var(--btn) 22%, transparent); border-color: var(--btn); }
+.shell.shell input[type="checkbox"], .shell.shell input[type="radio"], .shell.shell input[type="range"] { accent-color: var(--btn); }
+
+/* ---------- Chips and filters ---------- */
+.shell.shell .seg { background: var(--soft); }
+.shell.shell .fchip { background: var(--card); color: var(--text); border: 1.5px solid var(--line); font-weight: 700; box-shadow: none; }
+.shell.shell .fchip:hover { background: var(--soft); }
+.shell.shell .fchip.on { background: var(--peach); color: var(--red); border-color: transparent; }
+.shell.shell .fcount { background: var(--soft); }
+.shell.shell .chip { background: var(--card); border: 1.5px solid var(--line); font-weight: 700; }
+
+/* ---------- Tables ---------- */
+.shell.shell th { color: var(--muted); font-weight: 800; }
+.shell.shell tbody tr:hover { background: color-mix(in srgb, var(--peach) 45%, transparent); }
+
+/* ---------- Badges and notices: soft pills ---------- */
+.shell.shell .badge { background: var(--soft); color: var(--text); font-weight: 800; }
+.shell.shell .badge.ok { background: var(--green-soft); color: var(--green); }
+.shell.shell .badge.bad { background: var(--red-soft); color: var(--red); }
+.shell.shell .badge.warn { background: var(--amber-soft); color: var(--amber); }
+.shell.shell .notice { background: var(--peach); color: var(--text); border-radius: var(--r-inner); }
+.shell.shell .notice.warn { background: var(--amber-soft); }
+.shell.shell .notice.good { background: var(--green-soft); }
+.shell.shell .avatar { background: var(--peach); color: var(--red); font-weight: 800; }
+.shell.shell .avatar.ok { background: var(--green-soft); color: var(--green); }
+.shell.shell .nav-badge { background: #F0483E; color: #FFFFFF; font-weight: 800; }
+.shell.shell .live-dot { background: var(--card); border: 1.5px solid var(--line); box-shadow: 0 3px 0 var(--edge); font-weight: 800; }
+
+/* ---------- Small pieces ---------- */
+.shell.shell .help-pop { background: var(--card); color: var(--text); border: 1.5px solid var(--line); box-shadow: var(--shadow-pop); }
+.shell.shell .tl-now, .shell.shell .tl-row.is-today .tl-now::before { background: #F0483E; }
+.shell.shell .tl-scale .tl-now-pill { background: #F0483E; color: #FFFFFF; }
+.toast.toast { background: #333333; color: #FFF9F4; border-radius: 16px; box-shadow: 0 4px 0 #1C1A19; font-family: "Nunito", ui-rounded, sans-serif; font-weight: 700; }
+:root[data-panel-theme="dark"] .toast.toast { background: #FFF9F4; color: #333333; box-shadow: 0 4px 0 #B8B0A3; }
+.center-page { background: #FFF9F4; color: #6B625C; }
+:root[data-panel-theme="dark"] .center-page { background: #1C1A19; color: #B8B0A3; }
+
+/* ---------- Schedule: the chosen day is a peach pill like the homepage chips ---------- */
+.shell.shell .ws-day.on { background: var(--peach); color: var(--red); }
+.shell.shell .ws-day.on .ws-meter { background: color-mix(in srgb, var(--red) 22%, transparent); }

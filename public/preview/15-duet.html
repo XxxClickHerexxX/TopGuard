@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TopGuard · Preview 15 · The duet</title>
+<link rel="stylesheet" href="_p.css">
+<style>
+body{font-family:"Plus Jakarta Sans",sans-serif;background:#F5F1EA}
+nav{position:fixed;inset:0 0 auto;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 36px;font-size:14px;font-weight:600}
+nav .l{display:flex;gap:24px;color:#15241C}nav .r{display:flex;gap:24px;justify-content:flex-end;color:#EDEBE6}
+nav a{color:inherit;text-decoration:none}
+nav b{font-size:19px;font-weight:800;background:#fff;color:#15241C;padding:9px 18px;border-radius:999px;box-shadow:0 8px 24px -10px rgba(0,0,0,.4)}
+nav .cta{background:#fff;color:#111;border-radius:999px;padding:10px 16px}
+.duet{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;position:relative}
+.duet::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:repeating-linear-gradient(#E57A54 0 10px,transparent 10px 20px);transform:translateX(-1px);z-index:2}
+.side{padding:130px 56px 80px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.parent{background:#F5F1EA;color:#15241C;align-items:flex-end;text-align:right}
+.child{background:#121614;color:#EDEBE6}
+.role{font:800 13px Nunito;letter-spacing:.06em;opacity:.7}
+h1{font-size:clamp(52px,6.6vw,100px);line-height:.94;letter-spacing:-.055em;font-weight:800;margin-top:10px}
+.side p{margin-top:20px;font-size:19px;line-height:1.45;max-width:28ch;opacity:.82;font-weight:500}
+.ph{margin-top:36px;width:250px;text-align:left}
+.bubble{position:absolute;left:50%;top:58%;z-index:3;transform:translate(-50%,-50%);background:#E57A54;color:#fff;border-radius:22px;padding:14px 18px;width:250px;font-size:14px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);animation:fly 5s ease-in-out infinite}
+.bubble b{display:block;font-size:15px}
+@keyframes fly{0%,15%{transform:translate(10%,-50%);opacity:0}30%,70%{transform:translate(-50%,-50%);opacity:1}85%,100%{transform:translate(-110%,-50%);opacity:0}}
+.mid{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);z-index:3;display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;background:#15241C;color:#fff;text-decoration:none;box-shadow:0 0 0 1.5px #15241C}
+.btn.w{background:#fff;color:#15241C}
+.pairs{background:#fff;padding:110px 40px}
+.pairs h2{text-align:center;font-size:clamp(40px,5vw,68px);letter-spacing:-.045em;line-height:1;font-weight:800;color:#15241C}
+.pr{max-width:1100px;margin:56px auto 0;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;border-radius:26px;overflow:hidden}
+.row div{padding:28px 32px;font-size:18px;font-weight:600}
+.row .a{background:#F5F1EA;text-align:right}.row .b{background:#121614;color:#EDEBE6}
+.row .x{background:#E57A54;height:100%;display:grid;place-items:center;color:#fff;font:900 22px Nunito;padding:0}
+.row small{display:block;font:800 12px Nunito;letter-spacing:.06em;opacity:.6;margin-bottom:6px}
+.tag{bottom:14px}
+</style></head>
+<body>
+<nav><div class="l"><a href="#">How it works</a><a href="#">Family</a><a href="#">Education</a></div><b>TopGuard</b><div class="r"><a href="#">Industrial</a><a href="#">Security</a><a href="#">Resources</a><a class="cta" href="#">Ask for an invite</a></div></nav>
+<section class="duet">
+  <div class="side parent"><span class="role">THE PARENT</span><h1>Parents<br>decide.</h1><p>Set the rules once. Answer requests from anywhere, in one tap.</p>
+    <div class="ph"><div class="scr"><i class="isl"></i><b style="font-size:15px">Aliyev Family</b><small style="display:block;color:#546B5E;margin-bottom:10px">Nərmin · parent</small>
+    <div class="c"><b>Aysel asks for 10 min</b><small>“Finishing my maths homework”</small><div style="display:flex;gap:6px;margin-top:10px"><span class="bt" style="flex:1;background:#E9ECEA;color:#15241C">Not now</span><span class="bt" style="flex:1">Approve</span></div></div></div></div></div>
+  <div class="side child"><span class="role">THE CHILD</span><h1>Kids<br>ask.</h1><p>Apps rest at dinner. Calls, family messages and SOS never do.</p>
+    <div class="ph"><div class="scr"><i class="isl"></i><b style="font-size:15px">Hi, Aysel</b><small style="display:block;color:#546B5E;margin-bottom:10px">Dinner with the family</small>
+    <div class="c"><b>Dinner · Locked</b><small>Apps open at 20:00</small><div class="k">48:12</div></div><span class="bt">Ask for 10 more minutes</span></div></div></div>
+  <div class="bubble"><b>+10 minutes?</b>“I'm finishing my maths homework.”</div>
+  <div class="mid"><a class="btn w" href="#">Ask for a family invite</a><a class="btn" href="#">Book a meeting</a></div>
+</section>
+<section class="pairs">
+  <h2>Every place has two sides.<br>TopGuard connects them.</h2>
+  <div class="pr">
+    <div class="row"><div class="a"><small>FAMILY · PARENTS</small>Set dinner, homework and bedtime</div><span class="x">↔</span><div class="b"><small>CHILDREN</small>See when it ends, ask for more time</div></div>
+    <div class="row"><div class="a"><small>EDUCATION · STAFF</small>See every phone in the school zone</div><span class="x">↔</span><div class="b"><small>STUDENTS</small>Lessons lock, early leave is one request</div></div>
+    <div class="row"><div class="a"><small>INDUSTRIAL · SUPERVISORS</small>Rules by site and shift</div><span class="x">↔</span><div class="b"><small>CREW</small>Work apps and calls stay open</div></div>
+  </div>
+</section>
+<div class="tag">Preview 15 · The duet: every page is split, parent and child, staff and student</div>
+</body></html>

@@ -1,0 +1,11 @@
+@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;src:url(/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;src:url(/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02FF}
+@font-face{font-family:"Nunito";font-weight:200 1000;src:url(/fonts/nunito-latin-wght-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}body{-webkit-font-smoothing:antialiased}
+.ph{width:270px;aspect-ratio:9/19.3;border-radius:50px;padding:9px;background:linear-gradient(150deg,#4A4D50,#232527 22%,#1A1C1E 60%,#3A3D40);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 0 0 3px #0b0c0d,0 40px 80px -36px rgba(0,0,0,.45);flex:none;position:relative}
+.scr{height:100%;border-radius:42px;overflow:hidden;position:relative;background:#F4F8F5;padding:50px 14px 14px;font:12px/1.35 "Plus Jakarta Sans",sans-serif;color:#15241C}
+.isl{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:88px;height:26px;border-radius:20px;background:#000}
+.c{background:#fff;border:2px solid #F4D4A4;border-bottom-width:4px;border-radius:16px;padding:11px;margin-bottom:9px}.c b{display:block;font-size:13px}.c small{color:#546B5E}.k{font:900 38px/1 Nunito,sans-serif;margin-top:6px}
+.bt{display:block;text-align:center;padding:10px;border-radius:12px;font-weight:700;color:#fff;background:#2E8A5E}
+.tag{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#15241C;color:#fff;padding:9px 16px;border-radius:999px;font:600 13px "Plus Jakarta Sans";z-index:10;pointer-events:none}
+.aysel{}

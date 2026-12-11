@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TopGuard · Preview 13 · The day clock</title>
+<link rel="stylesheet" href="_p.css">
+<style>
+:root{--ink:#14110F}
+body{font-family:"Plus Jakarta Sans",sans-serif;color:var(--ink);background:#F7EBD3;transition:background .6s}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:18px 40px;font-size:14px;font-weight:600;color:inherit;mix-blend-mode:normal}
+nav b{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-right:auto}
+nav a{color:inherit;text-decoration:none;opacity:.8}
+nav .cta{opacity:1;background:currentColor;border-radius:999px;padding:11px 18px}
+nav .cta span{color:var(--bg,#F7EBD3)}
+#clock{position:fixed;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font:1000 min(34vw,460px)/1 Nunito,sans-serif;letter-spacing:-.06em;font-variant-numeric:tabular-nums;opacity:.16;pointer-events:none;z-index:0;transition:color .6s}
+.scene{min-height:100vh;position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:80px;align-items:center;max-width:1180px;margin:0 auto;padding:120px 40px}
+.scene h1{font-size:clamp(56px,8vw,112px);line-height:.95;letter-spacing:-.055em;font-weight:800}
+.scene h2{font-size:clamp(44px,6vw,84px);line-height:.98;letter-spacing:-.05em;font-weight:800}
+.when{display:inline-flex;gap:10px;align-items:center;font:800 15px Nunito;letter-spacing:.02em;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px)}
+.when i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.scene p{margin-top:22px;font-size:21px;line-height:1.45;max-width:30ch;opacity:.82;font-weight:500}
+.btns{margin-top:30px;display:flex;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;background:var(--ink);color:#fff;text-decoration:none}
+.btn.l{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:14px;font:800 12px Nunito}
+.rail span{opacity:.45;display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.rail span.on{opacity:1}
+.rail span::after{content:"";width:18px;height:2px;background:currentColor}
+.dark{color:#F3EEE6}
+.scr.night{background:#101320;color:#E8EAF4}
+.tag{bottom:14px}
+</style></head>
+<body>
+<nav><b>TopGuard</b><a href="#">How it works</a><a href="#">Family</a><a href="#">Education</a><a href="#">Industrial</a><a href="#">Security</a><a href="#">Resources</a><a class="cta" href="#"><span>Ask for an invite</span></a></nav>
+<div id="clock">07:30</div>
+<div class="rail" id="rail"><span>07:30</span><span>08:30</span><span>16:30</span><span>19:00</span><span>21:30</span></div>
+
+<section class="scene" data-t="07:30" data-bg="#F7EBD3" data-fg="#14110F">
+  <div><span class="when"><i></i>07:30 · Morning</span><h1>Focus has<br>a time.</h1>
+  <p>TopGuard pauses distracting iPhone apps by place, time and role. Calls, family messages and SOS always stay open.</p>
+  <div class="btns"><a class="btn" href="#">Ask for a family invite</a><a class="btn l" href="#">Book a meeting</a></div></div>
+  <div class="ph"><div class="scr"><i class="isl"></i><b style="font-size:16px">Good morning, Aysel</b><small style="display:block;color:#546B5E;margin-bottom:12px">Nothing is locked right now</small>
+  <div class="c" style="border-color:#BFE2CE"><b>Next: School</b><small>08:30 · lessons in the school zone</small></div>
+  <div class="c" style="border-color:#C9D9F2"><b>Bedtime</b><small>21:30 – 07:00</small></div></div></div>
+</section>
+
+<section class="scene" data-t="08:30" data-bg="#D6E8F7" data-fg="#0F1C2B">
+  <div><span class="when"><i></i>08:30 · Education</span><h2>Lessons<br>without phones.</h2>
+  <p>The timetable locks phones inside the school zone. No pouches, no lockers, nobody at the door. Pilots after the family launch.</p></div>
+  <div class="ph"><div class="scr"><i class="isl"></i><b style="font-size:16px">Hi, Murad</b><small style="display:block;color:#546B5E;margin-bottom:12px">School No. 20 · 9B</small>
+  <div class="c" style="border-color:#9CC3EA"><b>Lessons · Locked</b><small>Apps open at 15:00</small><div class="k">2:14:30</div></div>
+  <span class="bt" style="background:#2983C7">School apps stay open</span></div></div>
+</section>
+
+<section class="scene" data-t="16:30" data-bg="#F4D9B8" data-fg="#24160A">
+  <div><span class="when"><i></i>16:30 · Homework</span><h2>Homework first.<br>Then the rest.</h2>
+  <p>Rules run on time by themselves, at home, from 50 m to 2 km. Every lock shows when it ends.</p></div>
+  <div class="ph"><div class="scr"><i class="isl"></i><b style="font-size:16px">Homework</b><small style="display:block;color:#546B5E;margin-bottom:12px">16:30 – 18:00 · Mon–Fri</small>
+  <div class="c"><b>Locked until 18:00</b><div class="k">1:12:08</div></div><span class="bt">Ask for 10 more minutes</span></div></div>
+</section>
+
+<section class="scene dark" data-t="19:00" data-bg="#B4533A" data-fg="#FFF4EC">
+  <div><span class="when" style="background:rgba(0,0,0,.18)"><i></i>19:00 · Dinner</span><h2>Kids ask.<br>Parents decide.</h2>
+  <p>Aysel asks for ten minutes. Nərmin answers from her phone in one tap. Dinner carries on.</p></div>
+  <div class="ph"><div class="scr"><i class="isl"></i><b style="font-size:16px">Aliyev Family</b><small style="display:block;color:#546B5E;margin-bottom:12px">Nərmin · parent</small>
+  <div class="c"><b>Aysel asks for 10 min</b><small>“I'm finishing my maths homework”</small><div style="display:flex;gap:6px;margin-top:10px"><span class="bt" style="flex:1;background:#E9ECEA;color:#15241C">Not now</span><span class="bt" style="flex:1">Approve</span></div></div>
+  <div class="c" style="border-color:#F2B49F"><b>Family time</b><small>Everyone · until 20:00</small><div class="k">48:12</div></div></div></div>
+</section>
+
+<section class="scene dark" data-t="21:30" data-bg="#141829" data-fg="#E8EAF4">
+  <div><span class="when" style="background:rgba(255,255,255,.08)"><i></i>21:30 · Bedtime</span><h2>Phones sleep.<br>Calls still ring.</h2>
+  <p>Phone, Messages to family and Emergency SOS stay open during every lock. The map keeps no history.</p></div>
+  <div class="ph"><div class="scr night"><i class="isl"></i><div style="text-align:center;margin-top:30px"><small style="opacity:.7">Thursday, December 4</small><div style="font:800 64px/1 Nunito">21:42</div></div>
+  <div class="c" style="background:#1C2238;border-color:#3A4570;color:#E8EAF4;margin-top:40px"><b>Bedtime</b><small style="color:#A9B1D6">Apps open at 07:00 · calls work</small></div></div></div>
+</section>
+<div class="tag">Preview 13 · The day clock: scroll through a day, the clock and the sky change</div>
+<script>
+const clock=document.getElementById('clock'),rail=[...document.querySelectorAll('#rail span')],sc=[...document.querySelectorAll('.scene')];
+function on(){let i=0;sc.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.5)i=k});const s=sc[i];
+document.body.style.background=s.dataset.bg;document.body.style.color=s.dataset.fg;document.documentElement.style.setProperty('--bg',s.dataset.bg);
+clock.textContent=s.dataset.t;rail.forEach((r,k)=>r.classList.toggle('on',k===i));}
+addEventListener('scroll',on,{passive:true});on();
+</script>
+</body></html>

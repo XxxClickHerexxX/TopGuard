@@ -1,0 +1,95 @@
+/* TopGuard website, 2026-12-04 redesign: design tokens.
+   THIS IS THE ONLY FILE TO CHANGE TO RETHEME THE WEBSITE. Every colour, radius, shadow and font in fk.css and in the
+   phone pictures (mocks.tsx) comes from the variables below.
+   Source: the Google AI Studio prototype (src/design/theme.ts, look "Meadow"), fonts Plus Jakarta Sans + Nunito.
+   Fonts are served from /fonts (no Google request). Plus Jakarta Sans has no Cyrillic, so Russian falls back to Nunito.
+   Light / dark: html[data-panel-theme="dark"] (same switch and saved choice as the admin panel).
+   Another look: put data-look="dune" (or a new name) on <html>; see the example block at the end. */
+
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url(/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url(/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 200 1000; font-display: swap;
+  src: url(/fonts/nunito-latin-wght-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 200 1000; font-display: swap;
+  src: url(/fonts/nunito-latin-ext-wght-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 200 1000; font-display: swap;
+  src: url(/fonts/nunito-cyrillic-wght-normal.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 200 1000; font-display: swap;
+  src: url(/fonts/nunito-cyrillic-ext-wght-normal.woff2) format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+.fk {
+  /* Type */
+  --fk-font: "Inter", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fk-font-clock: "Space Grotesk", ui-rounded, "SF Pro Rounded", -apple-system, sans-serif;
+
+  /* Page + surfaces (Meadow, light) */
+  --fk-bg: #F4F1EB;          /* website page (round 2: white, Apple-style product page) */
+  --fk-bg-2: #EEEAE2;        /* alternate section band, tiles */
+  --fk-canvas: #F4F1EB;      /* the app's canvasBg: inside the phone pictures */
+  --fk-card: #FBF9F4;        /* cardBg */
+  --fk-sub: #F4F1EB;         /* subCardClass bg */
+  --fk-line: #DCD5C8;        /* card border */
+  --fk-edge: #B8B0A3;        /* card bottom edge (Meadow's raised look) */
+  --fk-divider: #DCD5C8;
+  --fk-text: #333333;        /* textPrimary */
+  --fk-muted: #6E675D;       /* textMuted */
+  --fk-ink: #333333;         /* darkest band */
+  --fk-ink-text: #EAF4EE;
+
+  /* Brand + tones (TONE_PALETTE: solid / edge / text / soft / border) */
+  --fk-brand: #333333; --fk-brand-edge: #1F1F1F; --fk-brand-text: #333333; --fk-brand-soft: #E9E4DA; --fk-brand-line: #B8B0A3;
+  --fk-family: #E57A54; --fk-family-edge: #BD5834; --fk-family-text: #B84D28; --fk-family-soft: #FFF0EA; --fk-family-line: #F7CCB9;
+  --fk-meals: #D98224; --fk-meals-edge: #AD6110; --fk-meals-text: #9F590B; --fk-meals-soft: #FEF4E4; --fk-meals-line: #F4D4A4;
+  --fk-bedtime: #7B67C7; --fk-bedtime-edge: #5946A3; --fk-bedtime-text: #5643A1; --fk-bedtime-soft: #F2EEFC; --fk-bedtime-line: #D5C9F5;
+  --fk-school: #2983C7; --fk-school-edge: #1B6196; --fk-school-text: #1A639B; --fk-school-soft: #E8F4FD; --fk-school-line: #BDDCF5;
+  --fk-places: #1F9774; --fk-places-edge: #146F54; --fk-places-text: #136D52; --fk-places-soft: #E6F7F1; --fk-places-line: #B7E5D5;
+  --fk-danger: #C1272D; --fk-danger-edge: #8F1C21; --fk-danger-text: #A81F25; --fk-danger-soft: #F6E3E2; --fk-danger-line: #E8BDBE;
+
+  /* Shape + depth. The website draws the app's world for a company page: hairline borders and soft depth instead of
+     the app's raised 5px edges (owner 2026-12-04: the raised look felt "too toyish" on the website). The phone pictures
+     in mocks.tsx keep the app's own raised look on purpose, so they read as the app. */
+  --fk-r-card: 18px; --fk-r-sub: 14px; --fk-r-btn: 12px; --fk-r-chip: 10px;
+  --fk-card-border: 1px; --fk-card-edge: 1px;
+  --fk-btn-edge: 0px;
+  --fk-shadow: 0 1px 2px rgba(21, 36, 28, .05), 0 14px 34px -18px rgba(21, 36, 28, .22);
+  --fk-shadow-lg: 0 2px 6px rgba(21, 36, 28, .06), 0 40px 80px -30px rgba(21, 36, 28, .35);
+  --fk-band: #0E1F17;        /* deep ink green: product band and footer */
+  --fk-band-2: #15291F;
+  --fk-band-text: #E6F1EA;
+  --fk-band-muted: #A9C2B3;
+  --fk-phone-frame: #1B2620;
+  /* Primary button: white on the darker Meadow green, 6.9:1 (the brand green #2E8A5E is only 4.27:1 with white text). */
+  --fk-btn: #333333; --fk-btn-hover: #1F1F1F; --fk-btn-text: #FFFFFF;
+}
+
+:root[data-panel-theme="dark"] .fk {
+  --fk-bg: #333333; --fk-bg-2: #2E2E2E; --fk-canvas: #333333; --fk-card: #3D3D3D; --fk-sub: #454545; --fk-line: #4D4A46; --fk-edge: #2B2B2B;
+  --fk-divider: #4D4A46; --fk-text: #F2F2F2; --fk-muted: #B8B0A3; --fk-ink: #262626; --fk-ink-text: #F2F2F2;
+  --fk-brand-text: #F4F1EB; --fk-brand-soft: #454340; --fk-brand-line: #6E675D;
+  --fk-family-text: #FFA889; --fk-family-soft: #382118; --fk-family-line: #6B3A28;
+  --fk-meals-text: #F8BE74; --fk-meals-soft: #362612; --fk-meals-line: #68471E;
+  --fk-bedtime-text: #C2B4FA; --fk-bedtime-soft: #251F3A; --fk-bedtime-line: #473B70;
+  --fk-school-text: #82C8FA; --fk-school-soft: #14293A; --fk-school-line: #244E70;
+  --fk-places-text: #6CE0BD; --fk-places-soft: #133027; --fk-places-line: #205947;
+  --fk-danger-text: #E5646B; --fk-danger-soft: #4A2C2D; --fk-danger-line: #6A3537;
+  --fk-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 34px -18px rgba(0, 0, 0, .6); --fk-shadow-lg: 0 40px 80px -30px rgba(0, 0, 0, .7);
+  --fk-band: #08110D; --fk-band-2: #0F1C16;
+  --fk-phone-frame: #050806;
+  --fk-btn: #F2F2F2; --fk-btn-hover: #FFFFFF; --fk-btn-text: #333333;
+}
+
+/* Example of a second look (the prototype's "Dune"). Not used yet: add data-look="dune" to <html> to try it. */
+:root[data-look="dune"] .fk {
+  --fk-bg: #F6F0E6; --fk-bg-2: #EFE6D6; --fk-card: #FFFDF9; --fk-sub: #F7F1E5; --fk-line: #E9DEC9; --fk-edge: #E9DEC9;
+  --fk-divider: #ECE2D1; --fk-text: #2C241B; --fk-muted: #736452; --fk-ink: #2C241B;
+  --fk-brand: #B67237; --fk-brand-edge: #8E5625; --fk-brand-text: #8E5625; --fk-brand-soft: #F7EADB; --fk-brand-line: #E9CFAF;
+  --fk-r-card: 26px; --fk-r-sub: 18px; --fk-r-btn: 999px; --fk-r-chip: 999px; --fk-card-border: 1px; --fk-card-edge: 1px; --fk-btn-edge: 0px;
+}

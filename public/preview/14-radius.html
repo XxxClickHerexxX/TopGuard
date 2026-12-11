@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TopGuard · Preview 14 · Radius</title>
+<link rel="stylesheet" href="_p.css">
+<style>
+body{font-family:"Plus Jakarta Sans",sans-serif;color:#0E2A21;background:#EEF3EC}
+nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:28px;padding:20px 40px;font-size:14px;font-weight:600}
+nav b{font-size:19px;font-weight:800;margin-right:auto}
+nav a{color:inherit;text-decoration:none}
+nav .cta{background:#0E2A21;color:#fff;border-radius:999px;padding:11px 18px}
+.hero{position:relative;height:100vh;min-height:760px;overflow:hidden}
+.map{position:absolute;inset:0;width:100%;height:100%}
+.fence{position:absolute;left:50%;top:52%;width:min(78vh,820px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(31,151,116,.10),rgba(31,151,116,.16) 70%,rgba(31,151,116,.22));box-shadow:inset 0 0 0 2px #1F9774;display:grid;place-items:center;text-align:center}
+.fence::before{content:"";position:absolute;inset:-60px;border-radius:50%;border:1.5px dashed rgba(31,151,116,.45);animation:spin 80s linear infinite}
+.fence::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(31,151,116,.35);animation:pulse 3.2s ease-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,151,116,.35)}100%{box-shadow:0 0 0 70px rgba(31,151,116,0)}}
+.label{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:#1F9774;color:#fff;font:800 13px Nunito;padding:7px 14px;border-radius:999px;z-index:2}
+.inner{position:relative;z-index:2;max-width:560px}
+h1{font-size:clamp(56px,7.6vw,108px);line-height:.94;letter-spacing:-.055em;font-weight:800}
+.inner p{margin:22px auto 0;font-size:20px;line-height:1.45;max-width:30ch;font-weight:500;color:#2F4A40}
+.btns{margin-top:28px;display:flex;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;background:#0E2A21;color:#fff;text-decoration:none}
+.btn.l{background:rgba(255,255,255,.7);color:#0E2A21;box-shadow:inset 0 0 0 1.5px #0E2A21}
+.who{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:#fff;font-size:13px;font-weight:700;box-shadow:0 10px 30px -12px rgba(14,42,33,.35)}
+.who i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font:800 13px Nunito}
+.who small{font-weight:600;color:#546B5E}
+.who.in small{color:#1F7A5E}
+.a{left:calc(50% - 300px);top:30%}.m{left:calc(50% + 190px);top:70%}.l{left:calc(50% + 330px);top:20%}.s{left:calc(50% - 520px);top:74%}
+.places{padding:120px 40px;max-width:1240px;margin:0 auto}
+.places h2{font-size:clamp(40px,5vw,68px);letter-spacing:-.045em;line-height:1;font-weight:800;text-align:center}
+.ring-row{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.ring{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;padding:16%;position:relative}
+.ring::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px dashed currentColor;opacity:.35}
+.ring small{font:800 13px Nunito;letter-spacing:.02em}
+.ring h3{margin-top:10px;font-size:30px;letter-spacing:-.035em;line-height:1.05}
+.ring p{margin-top:10px;font-size:15px;line-height:1.45;opacity:.85}
+.r1{background:#FBE3D8;color:#7A2F14}.r2{background:#DCEAF8;color:#123F66}.r3{background:#F6E6CC;color:#6A3D06}
+.tag{bottom:14px}
+</style></head>
+<body>
+<section class="hero">
+<nav><b>TopGuard</b><a href="#">How it works</a><a href="#">Family</a><a href="#">Education</a><a href="#">Industrial</a><a href="#">Security</a><a href="#">Resources</a><a class="cta" href="#">Ask for an invite</a></nav>
+<svg class="map" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g fill="none" stroke="#D3DED2" stroke-width="22" stroke-linecap="round">
+    <path d="M-40 640 C 300 600 520 700 820 620 S 1300 520 1500 560"/><path d="M380 -40 C 420 260 300 520 360 960"/><path d="M1040 -40 C 980 300 1120 600 1060 960"/>
+  </g>
+  <g fill="none" stroke="#DFE8DE" stroke-width="10" stroke-linecap="round">
+    <path d="M-40 220 L 1500 300"/><path d="M-40 420 L 1500 380"/><path d="M-40 820 L 1500 760"/><path d="M180 -40 L 220 960"/><path d="M620 -40 L 600 960"/><path d="M840 -40 L 880 960"/><path d="M1260 -40 L 1240 960"/>
+  </g>
+  <g fill="#E3EBE1"><rect x="430" y="80" width="150" height="110" rx="8"/><rect x="660" y="430" width="160" height="140" rx="8"/><rect x="900" y="80" width="120" height="180" rx="8"/><rect x="240" y="460" width="110" height="130" rx="8"/><rect x="1100" y="640" width="120" height="100" rx="8"/></g>
+</svg>
+<div class="fence"><span class="label">Home · 120 m · 19:00–20:00</span>
+  <div class="inner"><h1>Focus has<br>a place.</h1>
+  <p>Inside the circle, distracting apps rest. Calls, family messages and SOS always stay open.</p>
+  <div class="btns"><a class="btn" href="#">Ask for a family invite</a><a class="btn l" href="#">Book a meeting</a></div></div>
+</div>
+<div class="who in a"><i style="background:#E57A54">A</i>Aysel <small>· inside · apps resting</small></div>
+<div class="who in m"><i style="background:#7B67C7">M</i>Murad <small>· inside · apps resting</small></div>
+<div class="who l"><i style="background:#D98224">N</i>Nərmin <small>· parent</small></div>
+<div class="who s"><i style="background:#2983C7">L</i>Leyla <small>· at school, 2 km</small></div>
+</section>
+<section class="places">
+  <h2>One circle for every place<br>focus matters.</h2>
+  <div class="ring-row">
+    <div class="ring r1"><div><small>FAMILY · TESTING NOW</small><h3>Home</h3><p>Dinner, homework and bedtime. Kids ask, parents decide.</p></div></div>
+    <div class="ring r2"><div><small>EDUCATION · AFTER FAMILY LAUNCH</small><h3>School zone</h3><p>Lessons lock from the timetable. No pouches, no lockers.</p></div></div>
+    <div class="ring r3"><div><small>INDUSTRIAL · CONCEPT</small><h3>Site</h3><p>Crane zones, wards and secure floors, by shift.</p></div></div>
+  </div>
+</section>
+<div class="tag">Preview 14 · Radius: the geofence circle is the brand</div>
+</body></html>
