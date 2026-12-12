@@ -17,7 +17,6 @@ import "./mascot-gen.css";   // day.css colours mapped to the mascot palette (sc
 import "./mascot.css";   // concept brand book look with the lock mascot (2026-12-09)
 import "./pro.css";   // calmer, grown-up look for families, schools and companies (2026-12-11), loaded last
 import { DayHeader, useReveal } from "./day";
-import { MascotBuddy } from "./buddy";
 
 /* ---------- Resources menu ---------- */
 /** Built at render time so it follows the language switch. */
@@ -456,7 +455,6 @@ export function MxLayout({ children }: { children: ReactNode; photo?: boolean })
           </div>
         </div>
       </footer>
-      <MascotBuddy />
     </div>
   );
 }

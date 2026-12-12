@@ -354,7 +354,6 @@ export function MxCookies() {
   const browser = t("Your browser, until you clear it", "Brauzerinizdə, siz silənə qədər", "В вашем браузере, пока вы не очистите");
   const rows: [string, string, string][] = [
     [t("Language", "Dil", "Язык"), t("Remembers AZ, RU or EN.", "AZ, RU və ya EN seçiminizi yadda saxlayır.", "Запоминает AZ, RU или EN."), browser],
-    [t("Top, our helper", "Top, köməkçimiz", "Топ, наш помощник"), t("Remembers where you moved Top and that you've already met.", "Top-u hara apardığınızı və artıq tanış olduğunuzu yadda saxlayır.", "Запоминает, куда вы передвинули Топа и что вы уже знакомы."), browser],
     [t("Sign-in (staff only)", "Giriş (yalnız əməkdaşlar)", "Вход (только сотрудники)"), t("Keeps school staff signed in to the admin panel, and remembers the panel's look.", "Məktəb əməkdaşlarını idarə panelində daxil olmuş saxlayır və panelin görünüşünü yadda saxlayır.", "Сохраняет вход сотрудников школы в панель управления и запоминает её вид."), t("Your browser, until you sign out", "Brauzerinizdə, çıxış edənə qədər", "В вашем браузере, пока вы не выйдете")],
     [t("Page history", "Səhifə tarixçəsi", "История страниц"), t("The last 40 pages opened here, used only to fix sign-in problems.", "Burada açılan son 40 səhifə, yalnız giriş problemlərini həll etmək üçün.", "Последние 40 открытых здесь страниц, только для решения проблем со входом."), t("Your browser only; never sent to us", "Yalnız brauzerinizdə; bizə göndərilmir", "Только в вашем браузере; нам не отправляется")],
   ];
