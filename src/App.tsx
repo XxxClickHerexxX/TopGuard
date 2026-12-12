@@ -26,6 +26,7 @@ const MxAbout = page(() => import("./web/More").then((m) => ({ default: m.MxAbou
 const MxHow = page(() => import("./web/More").then((m) => ({ default: m.MxHow })));
 const MxResources = page(() => import("./web/More").then((m) => ({ default: m.MxResources })));
 const MxSecurity = page(() => import("./web/More").then((m) => ({ default: m.MxSecurity })));
+const MxPrivacy = page(() => import("./web/Privacy").then((m) => ({ default: m.MxPrivacy })));
 const MxAccessibility = page(() => import("./web/Company").then((m) => ({ default: m.MxAccessibility })));
 const MxDeleteAccount = page(() => import("./web/Company").then((m) => ({ default: m.MxDeleteAccount })));
 const MxContact = page(() => import("./web/Company").then((m) => ({ default: m.MxContact })));
@@ -222,7 +223,8 @@ export default function App() {
         {/* Older addresses from earlier versions of the site */}
         <Route path="/personal" element={<Navigate to="/families#just-me" replace />} />
         <Route path="/preview/lock-screen" element={<Navigate to="/" replace />} />
-        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/privacy" element={<MxPrivacy />} />
+        <Route path="/privacy/schools" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/login" element={<LoginRoute />} />
         <Route path="/login/education" element={<LoginRoute variant="education" />} />

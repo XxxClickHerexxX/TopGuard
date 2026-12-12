@@ -1,0 +1,16 @@
+/* Long legal text (privacy policy). */
+.legal-body { max-width: 760px; font-size: 17px; line-height: 1.65; color: #333; }
+.legal-body h2 { font-size: 28px; line-height: 1.2; letter-spacing: -.02em; margin: 48px 0 12px; scroll-margin-top: 96px; text-wrap: balance; }
+.legal-body h3 { font-size: 19px; margin: 28px 0 8px; }
+.legal-body p, .legal-body ul, .legal-body ol { margin: 0 0 14px; text-wrap: pretty; }
+.legal-body ul, .legal-body ol { padding-left: 22px; }
+.legal-body li { margin: 0 0 8px; }
+.legal-body a { color: #C1272D; text-decoration: underline; text-underline-offset: 3px; }
+.legal-body .short { background: #fff; border-radius: 24px; padding: 28px 30px 16px; box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 12px 32px -20px rgba(0, 0, 0, .2); }
+.legal-body .short h2 { margin-top: 0; }
+.legal-body .callout { background: #FFE8E0; border-radius: 18px; padding: 18px 20px; font-weight: 600; }
+.legal-body .tablewrap { overflow-x: auto; margin: 0 0 18px; background: #fff; border-radius: 18px; box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 12px 32px -20px rgba(0, 0, 0, .2); }
+.legal-body table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; min-width: 520px; }
+.legal-body th, .legal-body td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid rgba(0, 0, 0, .08); }
+.legal-body tr:last-child td { border-bottom: 0; }
+.legal-body thead th { font-size: 13px; color: #6b6660; }

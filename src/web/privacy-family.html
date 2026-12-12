@@ -1,0 +1,175 @@
+<div class="short">
+        <h2>The short version</h2>
+        <ul>
+          <li>Top Guard collects what it needs to run its features: locks, places, notices and requests.</li>
+          <li>We never see which apps your child uses or for how long. Top Guard does not track where your child goes. See <a href="#location">Location</a>.</li>
+          <li>A school sees a child's phone only after that phone joins the school, and it never sees your family's rules. See <a href="#schools">Schools</a>.</li>
+          <li>We show no ads, never sell your information and never use it to train AI.</li>
+          <li>Our server and database are in Frankfurt, Germany, in the European Union.</li>
+          <li>You can delete your account and your family's data in the app, or by email.</li>
+        </ul>
+      </div>
+
+      <h2 id="who">Who we are</h2>
+      <p>Top Guard ("we", "us") makes the Top Guard app for iPhone and Android. Top Guard lets parents lock distracting apps on a child's phone at set times or places, and lets a school lock pupils' phones during lessons.</p>
+      <p>Top Guard is responsible for your family's information (the "controller"). You can reach us at <a href="mailto:support@topguard.io">support@topguard.io</a>.</p>
+
+      <h2 id="collect">What we collect</h2>
+      <p>What Top Guard keeps depends on who uses the phone. A parent has an account. A child's phone has no account: it is joined with a code, and the server knows it by a random key.</p>
+      <p>You need an email address to make an account, and each child's phone needs a first name to join. Without them Top Guard cannot work. Location access is your choice: without it, place rules and the school zone do not work, and the rest of Top Guard does.</p>
+
+      <h3>Parents</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th scope="col">What</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td>Your email address</td><td>To sign you in. If you sign in with a code, we send the code to it. If you sign in with Apple or Google, they give us your email address and an identifier for your account with them, and nothing else. Each parent sees only their own.</td></tr>
+          <tr><td>Family name, your name and how the children know you (for example Mum)</td><td>To show the family pages and to say who started a lock.</td></tr>
+          <tr><td>Your phone number, only when a child's phone joins a school</td><td>So the school has a contact for the child. See <a href="#schools">Schools</a>.</td></tr>
+          <tr><td>Each child's first name</td><td>To tell the children's phones apart.</td></tr>
+          <tr><td>Rules, places, family time, pauses, unlocks and holidays, and when each child's phone applied them</td><td>To lock and open apps at the right times, and to show you when a phone has followed a change.</td></tr>
+          <tr><td>Notices you send to the family, and which phones read them</td><td>To deliver the notice and show who has seen it.</td></tr>
+          <tr><td>Websites and apps you allow, by name, and your answers to your child's requests</td><td>To keep those open during locks.</td></tr>
+          <tr><td>Lock confirmations and the activity list</td><td>To show you what happened, such as a lock lifted on a child's phone.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Your Top Guard PIN never leaves your phone. It is kept there as a scrambled value (a hash), not as the digits. If you choose to open the parent pages with Face ID, Touch ID or a fingerprint, your phone does the check. Top Guard never receives your face or fingerprint.</p>
+
+      <h3>A child's phone</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th scope="col">What</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td>The child's first name, typed when the phone joins</td><td>So the parent can confirm the right phone joined.</td></tr>
+          <tr><td>The emergency phone numbers typed when the phone is set up</td><td>So your child can call them from the locked screen.</td></tr>
+          <tr><td>Phone model, kind of phone and system version</td><td>To show which phone it is and give the right setup help. On some Android phones, the name given to the phone is used when the model cannot be read.</td></tr>
+          <tr><td>Whether Top Guard has the permissions it needs, such as location access for place rules, and when the phone last checked in</td><td>To warn parents when a lock may not be working.</td></tr>
+          <tr><td>How many apps chosen on the phone stay open during locks, and a fingerprint of that list</td><td>To tell parents when the list changes. The fingerprint does not contain app names. Apps and websites that a parent adds to the allowed list, or that a child asks for, are kept by name.</td></tr>
+          <tr><td>For each place rule, whether it was locking the phone at its last check in</td><td>So both parents can see that a place rule holds the phone. Only the latest answer is kept, with no history and never a position.</td></tr>
+          <tr><td>Warnings from the phone, with their times: a lock lifted on the phone, Top Guard switched off or on, the clock changed, and on Android whether uninstall protection or battery settings stop Top Guard</td><td>To let parents know when someone may be getting around a lock.</td></tr>
+          <tr><td>Requests the child sends: the apps or websites asked for and a short note</td><td>So a parent can answer them.</td></tr>
+        </tbody>
+      </table></div>
+      <p>We do not collect which apps a child uses, for how long, what they type, their messages, photos, calls, contacts or browsing history.</p>
+
+      <h3>Security records</h3>
+      <p>To stop people guessing sign in codes, the server keeps records of sign in attempts, with the email address used. To limit attempts from one place, it keeps a scrambled form (a hash) of the internet address that made the request, for a short time. We treat this as personal data too. To keep you signed in, the server keeps a scrambled form of each sign in token, with when it was made and last used.</p>
+
+      <h2 id="location">Location</h2>
+      <p class="callout">Top Guard uses this phone's location for place rules: it locks apps while the phone is at a place a parent set, such as School, even when Top Guard is closed or not in use. On a phone that joins a school, it also uses location for the school zone, also when Top Guard is closed: it locks apps there during school hours and tells the school whether the phone is in the zone. Place rules and the school zone are the only features that use location in the background.</p>
+      <p>Top Guard has no map of where your child is. It keeps no history of where a phone has been. Location is used in these ways only:</p>
+      <ul>
+        <li><strong>Place rules.</strong> A parent sets a place, such as a sports club or the library, with a name, a centre point and a size. A parent can type the point or tap to use where their own phone is at that moment. That point is saved on our server with the rule. A school sets its school zone in the same way.</li>
+        <li><strong>On the child's phone.</strong> The child's phone works out by itself whether it is inside a place, using the phone's own location services, also when Top Guard is closed or not in use. It never sends its position. When it checks in, it sends only whether a place rule is locking it now.</li>
+        <li><strong>The school zone.</strong> A phone that joined a school tells the school whether it is in the school zone, never its position. See <a href="#schools">Schools</a>.</li>
+        <li><strong>A pupil's SOS.</strong> On a phone that joined a school, a pupil can send an SOS. It includes a rough position (to about 1 km) only if the pupil turns sharing on for that SOS.</li>
+      </ul>
+      <p>Place rules and the school zone need location access in the background, which the phone asks you to allow. You can switch location off in the phone's settings at any time. Place rules then stop working, and the parent's app shows a warning.</p>
+
+      <h2 id="schools">Schools</h2>
+      <p>A school that uses Top Guard can lock pupils' phones during lessons. A school sees a child's phone only after that phone joins the school. From then on:</p>
+      <ul>
+        <li>The school's staff see the child's first name, and each parent's first name and phone number, as the school contact.</li>
+        <li>At each check in the phone tells the school whether it is in the school zone. Only the latest answer is kept. No position is sent.</li>
+        <li>During a lesson, the school gets a report if the phone leaves the zone, if Top Guard cannot use its location, if Screen Time access is removed, if Top Guard is stopped, if a check in is missed, or if someone tries to open a locked app. A report does not name the app.</li>
+        <li>These reports carry the child's first name and are read by the school's staff only. Parents do not see them.</li>
+      </ul>
+      <p>A school never sees your family's rules, places, notices or activity, and never sees messages, photos, calls or what a child does inside apps or on the web.</p>
+      <p>The school keeps its lesson reports until the school is deleted from Top Guard, also after you take the phone out of the school or delete your account. Taking the phone out of the school, or deleting your account, removes the parents' names and phone numbers from the school.</p>
+
+      <h2 id="phone">What stays on the phone</h2>
+      <ul>
+        <li>On iPhone, Top Guard locks apps with Apple's Screen Time. Apps chosen in Apple's own picker reach Top Guard only as sealed tokens, so Top Guard can count them but cannot see their names. When a locked app is covered, Top Guard sees its name on the phone, and it keeps the name of the last covered app there, so a request can name it.</li>
+        <li>On Android, Top Guard uses an Accessibility service to cover locked apps. The service reads which apps are on screen and the title of the notification shade, so it can close the shade during a lock. During a lock it also reads the address bar of Chrome and Samsung Internet, including text typed into it, so it can allow only approved websites. Top Guard does not store or send any of this, and it does not read page text, notifications or messages.</li>
+        <li>Top Guard does not send the names of the apps on screen. If your child taps "Ask for this app" on the lock screen and sends the request, the name of that app goes to you with the request.</li>
+        <li>The parent PIN stays on the phone. The keys that sign the phone in are kept in the phone's secure storage. The phone sends them to our server each time it connects, and our server keeps only a scrambled form of them.</li>
+      </ul>
+
+      <h2 id="reports">Crash and error reports</h2>
+      <p>To find and fix faults, the app sends reports to PostHog, a service we use for this purpose. It runs on PostHog's servers in the European Union. A report can hold:</p>
+      <ul>
+        <li>crash and error reports, and which calls to our server failed;</li>
+        <li>which Top Guard screens open;</li>
+        <li>details of the phone, such as its model and system version.</li>
+      </ul>
+      <p>Reports never hold names, email addresses, typed text or a recording of the screen. We do not record when the app is installed, opened or closed. PostHog's city lookup is switched off, but the phone's internet address reaches PostHog when a report is sent, as it does with any service on the internet. We do not use these reports for ads.</p>
+
+      <h2 id="use">How we use it</h2>
+      <p>We use this information only to run Top Guard: to lock and open apps, show parents and schools what they need, send sign in codes, keep accounts safe, fix problems and answer your messages.</p>
+      <p>We do not show ads, build profiles for marketing, sell your information, share it with data brokers, or use it to train AI. Top Guard does not track you across other apps or websites.</p>
+      <p>Under European data law, our reasons are:</p>
+      <ul>
+        <li>The service you asked for (your account and your family's locks).</li>
+        <li>Your interest as a parent, and ours, in looking after your child's phone the way you set it up. This covers your child's first name and what your child's phone sends. We keep it to what the locks need.</li>
+        <li>Our interest in keeping Top Guard secure and working (security records, crash and error reports).</li>
+        <li>What the law asks of us, such as answering your requests about your data, telling you and the authorities about a breach, or sharing information when the law requires it. Sharing to protect someone's safety rests on the need to protect that person.</li>
+      </ul>
+
+      <h2 id="share">Who helps us run Top Guard</h2>
+      <p>We share information with the services that run Top Guard for us, and only what each one needs:</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th scope="col">Service</th><th scope="col">What it does</th><th scope="col">Where</th></tr></thead>
+        <tbody>
+          <tr><td>Neon</td><td>Runs our server and database</td><td>Frankfurt, Germany (EU)</td></tr>
+          <tr><td>Neon Auth</td><td>Signs you in and sends sign in codes by email</td><td>Frankfurt, Germany (EU). Code emails go out through Neon's own email service.</td></tr>
+          <tr><td>PostHog</td><td>Receives crash and error reports</td><td>European Union</td></tr>
+          <tr><td>Apple</td><td>Screen Time and location services on the iPhone, Sign in with Apple, the App Store and TestFlight</td><td>On the phone, and Apple's services</td></tr>
+          <tr><td>Google</td><td>Sign in with Google. On Android phones, Google Play services help the phone work out where it is for place rules, and Google Play delivers the app</td><td>On the phone, and Google's services</td></tr>
+          <tr><td>Vercel</td><td>Hosts this website</td><td>Worldwide network</td></tr>
+        </tbody>
+      </table></div>
+      <p>Neon, PostHog and Vercel may use your information only to run Top Guard for us, and each must protect it at least as well as this policy does.</p>
+      <p>Neon, PostHog and Vercel are United States companies or have parent companies there, and may reach our data from the United States. For each of them we rely on the European Commission's standard contractual clauses in their data processing terms, or on the EU and US Data Privacy Framework where the company has joined it, and for the United Kingdom on its addendum. Email us for a copy.</p>
+      <p>A school that a child's phone joins receives what the <a href="#schools">Schools</a> section lists. We may also share information if the law requires it, or to protect someone's safety. If Top Guard is ever sold or merged, this policy would continue to apply to your information, and we would tell you first.</p>
+
+      <h2 id="children">Children</h2>
+      <p>Top Guard is used by parents to look after children's phones. Children do not create accounts. A parent must approve each child's phone from the parent's own phone. Until then, the server holds only what the child's phone sent to join: the first name, the phone details, the permission state, the count of apps that stay open with a fingerprint of that list, and a scrambled form of the phone's key. A parent has 15 minutes to add or decline the phone. If neither happens, these details stay on our server until a parent makes a new code or deletes the account.</p>
+      <p>A parent can ask to see the information we hold about their child, ask us to delete it, or tell us to stop collecting it: email us from the address you sign in with. Removing the child's phone in the app deletes its details from our server. To stop all collection, also delete Top Guard from the child's phone.</p>
+      <p>We collect as little as we can about children, never use it for ads or profiles, and never sell it. If you think a child's data reached us without a parent's agreement, email <a href="mailto:support@topguard.io">support@topguard.io</a> and we will delete it.</p>
+
+      <h2 id="keep">How long we keep it</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th scope="col">What</th><th scope="col">How long</th></tr></thead>
+        <tbody>
+          <tr><td>Your account and your family's data, including lock confirmations, the activity list, your child's requests and your answers</td><td>Until you delete your account.</td></tr>
+          <tr><td>Family notices</td><td>Hidden after 30 days, and deleted the next time your family sends a notice.</td></tr>
+          <tr><td>A child's phone</td><td>Until a parent removes it or deletes the account. After a phone is removed, activity lines that name the child stay until the account is deleted, and notices are kept like other family notices. Deleting the account removes them with everything else.</td></tr>
+          <tr><td>What a school holds about a pupil's phone</td><td>The parents' names and phone numbers go when the phone leaves the school or the account is deleted. Lesson reports stay until the school is deleted from Top Guard.</td></tr>
+          <tr><td>Sign in on a phone</td><td>Ends after 30 days without use, or when you sign out.</td></tr>
+          <tr><td>Security records</td><td>Records of attempts from one place are cleared once they are an hour old, the next time anyone asks for a code, signs in or types a join code. Records of codes asked for with an email address are cleared once they are an hour old, the next time anyone asks for a code. Records of codes typed with an email address are cleared when someone signs in with that address, or when that address is tried again a day or more later. If neither happens, they stay on our server.</td></tr>
+          <tr><td>Crash and error reports</td><td>Kept by PostHog for as long as its plan allows, and no longer than we need them to fix faults.</td></tr>
+          <tr><td>Restore history at our database provider</td><td>Up to 6 hours after data is deleted.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="security">Security</h2>
+      <ul>
+        <li>All traffic between the app and our server is encrypted.</li>
+        <li>Sign in sessions and phone keys are stored only as hashes, so a copy of the database would not let anyone sign in. Join codes are short, end after 15 minutes, and a parent must approve each new phone.</li>
+        <li>Each family's data is kept apart inside the database, and phones never connect to the database directly.</li>
+        <li>On the phone, keys and the scrambled PIN are kept in the iPhone Keychain, or locked with a key held in the Android Keystore. They never move to a new phone, even with a backup. On an iPhone, iPad or Mac, the Keychain can keep them after Top Guard is deleted.</li>
+      </ul>
+      <p>No system is perfectly secure. If we learn of a breach that affects you, we will tell you and the authorities as the law requires.</p>
+
+      <h2 id="rights">Your rights</h2>
+      <p>Wherever you live, you can ask us to:</p>
+      <ul>
+        <li>give you a copy of the information we hold about you;</li>
+        <li>correct information that is wrong;</li>
+        <li>delete your information;</li>
+        <li>send your information to you in a format you can move elsewhere;</li>
+        <li>limit how we use your information.</li>
+      </ul>
+      <p>You can also object at any time to the uses we base on our interests, such as security records, crash and error reports and what your child's phone sends. We will stop unless we have strong reasons that override your rights.</p>
+      <p>Email <a href="mailto:support@topguard.io">support@topguard.io</a> from the address you sign in with. We handle these requests by email, as the app has no download button yet, and we reply within one month. If you are in the European Union or the United Kingdom, you can also complain to your data protection authority.</p>
+
+      <h2 id="delete">Deleting your data</h2>
+      <p>A parent can delete their account and the whole family in the app: Settings, then Delete account. This removes the family's rules, places, activity, notices and children's phones from our server, and deletes your sign in email at our sign in provider. If the app says your sign in email could not be deleted yet, email us and we will finish it. Our database provider keeps a restore history for 6 hours, and deleted data drops out of it after that. A school keeps its lesson reports, as the <a href="#schools">Schools</a> section says.</p>
+      <p>Step by step instructions are on <a href="/delete-account">Delete your account</a>. You can also email <a href="mailto:support@topguard.io">support@topguard.io</a> and we will delete your data within 30 days.</p>
+
+      <h2 id="website">This website</h2>
+      <p>This website shows no ads and runs no analytics. It remembers a few choices in your own browser, such as your language, and the <a href="/cookies">Cookies</a> page lists them. The contact forms open your own email app, so nothing you type is stored by the website. Our host, Vercel, processes your internet address to deliver the pages, and keeps logs of these requests for a limited time under its own policy.</p>
+
+      <h2 id="changes">Changes to this policy</h2>
+      <p>If we change this policy, we will update the date at the top. If a change matters, we will tell you before it takes effect, for example with a note in an app update.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>Questions, requests or complaints about privacy: <a href="mailto:support@topguard.io">support@topguard.io</a></p>
