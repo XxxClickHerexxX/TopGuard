@@ -259,7 +259,7 @@ export function MascotBuddy() {
         "1. Download TopGuard from the App Store or Google Play. 2. Open it on your phone and make your family. 3. Add each child's phone by scanning the QR code, and allow access when the phone asks. 4. Pick a ready rule like homework or bedtime.",
         "1. TopGuard-ı App Store və ya Google Play-dən yükləyin. 2. Onu telefonunuzda açın və ailənizi yaradın. 3. Hər uşağın telefonunu QR kodu skan edərək əlavə edin və telefon soruşanda icazə verin. 4. Dərs və ya yuxu kimi hazır qayda seçin.",
         "1. Скачайте TopGuard в App Store или Google Play. 2. Откройте его на своём телефоне и создайте семью. 3. Добавьте телефон каждого ребёнка, отсканировав QR-код, и разрешите доступ, когда телефон спросит. 4. Выберите готовое правило, например уроки или сон."),
-        to: "/#download", go: t("Download the app", "Tətbiqi yüklə", "Скачать приложение") };
+        to: "/#download", go: t("Get the app", "Tətbiqi əldə edin", "Получить приложение") };
       case "join": return { text: t(
         "Open TopGuard on the phone you want to add and choose to join. Scan the QR code on the parent's phone, or type the short code shown under it. A second parent joins the same way.",
         "Əlavə etmək istədiyiniz telefonda TopGuard-ı açın və qoşulmağı seçin. Valideynin telefonundakı QR kodu skan edin və ya altında göstərilən qısa kodu yazın. İkinci valideyn də eyni cür qoşulur.",

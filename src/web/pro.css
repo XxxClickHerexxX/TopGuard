@@ -499,3 +499,4 @@ html body .look-mascot .mx-faq summary:focus-visible { outline: 3px solid var(--
 :root[data-panel-theme="dark"] .look-dusk footer b { color: var(--m-ink, #F5F5F7) !important; }
 :root[data-panel-theme="dark"] .look-dusk .dy-tt-cell:not(.now) small, :root[data-panel-theme="dark"] .look-dusk .dy-tt-cell:not(.now) span:not([class*=open]) { color: #9A9AA2 !important; }
 :root[data-panel-theme="dark"] .look-dusk .sr-note { color: #A3A3A8; }
+.store-btn.soon { opacity: .78; cursor: default; }

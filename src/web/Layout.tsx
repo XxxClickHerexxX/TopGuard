@@ -127,7 +127,7 @@ export function GetApp({ title, sub }: { title?: ReactNode; sub?: ReactNode }) {
     <div className="sr"><section className="sr-sec dark sr-cta" id="get">
       <div className="mx-wrap sr-narrow center">
         <h2 className="sr-h2">{title ?? t("Calmer evenings start tonight.", "Sakit axşamlar bu gün başlayır.", "Спокойные вечера начинаются сегодня.")}</h2>
-        <p className="sr-sub">{sub ?? t("Download TopGuard on iPhone or Android and set up your family in a few minutes.", "TopGuard-ı iPhone və ya Android-də yükləyin və ailənizi bir neçə dəqiqəyə qurun.", "Скачайте TopGuard на iPhone или Android и настройте семью за несколько минут.")}</p>
+        <p className="sr-sub">{sub ?? t("TopGuard is coming to iPhone and Android. Setting up a family takes a few minutes.", "TopGuard tezliklə iPhone və Android-də olacaq. Ailəni qurmaq bir neçə dəqiqə çəkir.", "TopGuard скоро появится на iPhone и Android. Настройка семьи занимает несколько минут.")}</p>
         <StoreButtons className="center" />
         <p className="sr-small">{t("Questions first?", "Əvvəlcə sualınız var?", "Сначала есть вопросы?")} <Link to="/help">{t("Help centre", "Yardım mərkəzi", "Справочный центр")}</Link> · <Link to="/contact">{t("Write to us", "Bizə yazın", "Напишите нам")}</Link></p>
       </div>
@@ -147,10 +147,12 @@ export function StoreButtons({ className = "" }: { className?: string }) {
     <div className={"store-btns " + className}>
       {stores.map(([k, icon, small, big]) => {
         const href = APP_LINKS[k];
-        const inner = <>{icon}<span><small>{small}</small><b>{big}</b></span></>;
+        // Until the apps are released the badges say so, instead of looking like working links.
+        const label = href ? small : t("Coming soon to", "Tezliklə", "Скоро в");
+        const inner = <>{icon}<span><small>{label}</small><b>{big}</b></span></>;
         return href
           ? <a key={k} href={href} className="store-btn" target="_blank" rel="noopener noreferrer">{inner}</a>
-          : <span key={k} className="store-btn" role="img" aria-label={`${small} ${big}`}>{inner}</span>;
+          : <span key={k} className="store-btn soon" role="img" aria-label={`${label} ${big}`}>{inner}</span>;
       })}
     </div>
   );
@@ -414,7 +416,7 @@ export function MxLayout({ children }: { children: ReactNode; photo?: boolean })
               <summary>{t("Log in", "Daxil ol", "Войти")}</summary>
               <div className="mx-login-menu">{logins}</div>
             </details>
-            <Link to="/#download" className="mx-btn sm">{t("Download", "Yüklə", "Скачать")}</Link>
+            <Link to="/#download" className="mx-btn sm">{t("Get the app", "Tətbiqi əldə edin", "Получить приложение")}</Link>
             <button type="button" className="mx-icon-btn mx-burger" aria-label={menu ? t("Close menu", "Menyunu bağla", "Закрыть меню") : t("Open menu", "Menyunu aç", "Открыть меню")} aria-expanded={menu} aria-controls="mx-mobile" onClick={() => setMenu((m) => !m)}>
               <Ico n={menu ? "x" : "menu"} s={24} />
             </button>
@@ -428,21 +430,21 @@ export function MxLayout({ children }: { children: ReactNode; photo?: boolean })
         <div className="sub">{t("Log in", "Daxil ol", "Войти")}</div>
         <div className="sub-links"><Link to="/login/family">{t("Family", "Ailə", "Семья")}</Link><a href={eduHref}>{t("School staff", "Məktəb əməkdaşları", "Сотрудники школы")}</a><Link to="/login/corporations">{t("Companies", "Şirkətlər", "Компании")}</Link></div>
         <Langs />
-        <Link to="/#download" className="mx-btn">{t("Download the app", "Tətbiqi yüklə", "Скачать приложение")}</Link>
+        <Link to="/#download" className="mx-btn">{t("Get the app", "Tətbiqi əldə edin", "Получить приложение")}</Link>
       </div>
 
       <main id="main" className="sr">{children}</main>
 
       <footer className="mx-footer">
         <div className="mx-wrap">
-          <p className="mx-footer-note">{t("TopGuard is available on iPhone and Android, for families and schools. TopGuard for companies is coming soon. App pictures show an example family and example data. iPhone, App Store and Dynamic Island are trademarks of Apple Inc. Android and Google Play are trademarks of Google LLC.",
-            "TopGuard ailələr və məktəblər üçün iPhone və Android-də mövcuddur. Şirkətlər üçün TopGuard tezliklə. Tətbiq şəkillərində nümunə ailə və nümunə məlumatlar göstərilir. iPhone, App Store və Dynamic Island Apple Inc. şirkətinin ticarət nişanlarıdır. Android və Google Play Google LLC şirkətinin ticarət nişanlarıdır.",
-            "TopGuard доступен на iPhone и Android для семей и школ. TopGuard для компаний скоро. На изображениях приложения показаны пример семьи и примерные данные. iPhone, App Store и Dynamic Island являются товарными знаками Apple Inc. Android и Google Play являются товарными знаками Google LLC.")}</p>
+          <p className="mx-footer-note">{t("TopGuard is coming to iPhone and Android, for families and schools. TopGuard for companies is coming soon. App pictures show an example family and example data. iPhone, App Store and Dynamic Island are trademarks of Apple Inc. Android and Google Play are trademarks of Google LLC.",
+            "TopGuard tezliklə ailələr və məktəblər üçün iPhone və Android-də olacaq. Şirkətlər üçün TopGuard tezliklə. Tətbiq şəkillərində nümunə ailə və nümunə məlumatlar göstərilir. iPhone, App Store və Dynamic Island Apple Inc. şirkətinin ticarət nişanlarıdır. Android və Google Play Google LLC şirkətinin ticarət nişanlarıdır.",
+            "TopGuard скоро появится на iPhone и Android для семей и школ. TopGuard для компаний скоро. На изображениях приложения показаны пример семьи и примерные данные. iPhone, App Store и Dynamic Island являются товарными знаками Apple Inc. Android и Google Play являются товарными знаками Google LLC.")}</p>
           <div className="mx-footer-grid dy-foot">
             <div>
               <Link to="/" className="mx-brand" aria-label={t("TopGuard home", "TopGuard ana səhifə", "TopGuard, главная")}><Wordmark height={32} /></Link>
               <p>{t("Pauses distracting apps at the right place and time. Calls, family messages and SOS stay open.", "Yayındıran tətbiqləri doğru yerdə və doğru vaxtda dayandırır. Zənglər, ailə mesajları və SOS açıq qalır.", "Ставит отвлекающие приложения на паузу в нужном месте и в нужное время. Звонки, семейные сообщения и SOS открыты.")}</p>
-              <Link to="/#download" className="mx-btn sm">{t("Download the app", "Tətbiqi yüklə", "Скачать приложение")}</Link>
+              <Link to="/#download" className="mx-btn sm">{t("Get the app", "Tətbiqi əldə edin", "Получить приложение")}</Link>
             </div>
             <div><b>{t("Product", "Məhsul", "Продукт")}</b><nav><Link to="/how-it-works">{t("How it works", "Necə işləyir", "Как работает")}</Link><Link to="/families">{t("Family", "Ailə", "Семья")}</Link><Link to="/education">{t("Education", "Təhsil", "Образование")}</Link><Link to="/industrial">{t("Companies", "Şirkətlər", "Компании")}</Link><Link to="/security">{t("Security", "Təhlükəsizlik", "Безопасность")}</Link><Link to="/pricing">{t("Pricing", "Qiymətlər", "Цены")}</Link></nav></div>
             <div><b>{t("Company", "Şirkət", "Компания")}</b><nav><Link to="/about">{t("About us", "Haqqımızda", "О нас")}</Link><Link to="/investors">{t("Investors", "İnvestorlar", "Инвесторам")}</Link><Link to="/press">{t("Press kit", "Mətbuat üçün", "Для прессы")}</Link><Link to="/whats-new">{t("What's new", "Yeniliklər", "Что нового")}</Link><Link to="/contact">{t("Contact", "Əlaqə", "Контакты")}</Link></nav></div>

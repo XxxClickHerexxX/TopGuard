@@ -55,7 +55,7 @@ export function MxHow() {
           ]}
         >
           <a href="#steps" className="sr-btn">{t("See the three steps", "Üç addıma baxın", "Три шага")}</a>
-          <Link to="/#download" className="sr-btn line">{t("Download the app", "Tətbiqi yükləyin", "Скачать приложение")}</Link>
+          <Link to="/#download" className="sr-btn line">{t("Get the app", "Tətbiqi əldə edin", "Получить приложение")}</Link>
         </PageTop>
 
         <Sec id="steps" title={t("Three steps. Then it runs itself.", "Üç addım. Sonra özü işləyir.", "Три шага. Дальше всё само.")}>

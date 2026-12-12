@@ -87,7 +87,7 @@ export function MxHome() {
               "TopGuard evdə, dərsdə və işdə diqqəti yayındıran tətbiqləri yerə, vaxta və rola görə dayandırır. Zənglər, ailə mesajları və SOS həmişə açıq qalır.",
               "TopGuard приостанавливает отвлекающие приложения дома, на уроках и на работе — по месту, времени и роли. Звонки, семейные сообщения и SOS всегда работают.")}</p>
             <div className="sr-actions">
-              <a href="#download" className="sr-btn">{t("Download the app", "Tətbiqi yüklə", "Скачать приложение")}</a>
+              <a href="#download" className="sr-btn">{t("Get the app", "Tətbiqi əldə edin", "Получить приложение")}</a>
               <Link to="/investors#contact" className="sr-btn line">{t("Book a meeting", "Görüş təyin et", "Назначить встречу")}</Link>
             </div>
           </div>
@@ -253,7 +253,7 @@ export function MxHome() {
               [t("Can both parents manage the family?", "Hər iki valideyn ailəni idarə edə bilərmi?", "Могут ли оба родителя управлять семьёй?"),
                 t("Yes. A second parent joins by scanning a QR code on the first parent's phone. Both parents can set rules and answer requests.", "Bəli. İkinci valideyn birinci valideynin telefonundakı QR kodu skan edərək qoşulur. Hər iki valideyn qaydalar qura və sorğulara cavab verə bilər.", "Да. Второй родитель присоединяется, отсканировав QR-код на телефоне первого. Оба родителя могут задавать правила и отвечать на запросы.")],
               [t("Which phones does it work on?", "Hansı telefonlarda işləyir?", "На каких телефонах работает?"),
-                t("iPhone and Android. Download TopGuard from the App Store or Google Play.", "iPhone və Android. TopGuard-ı App Store və ya Google Play-dən yükləyin.", "iPhone и Android. Скачайте TopGuard в App Store или Google Play.")],
+                t("iPhone and Android. TopGuard is coming to the App Store and Google Play.", "iPhone və Android. TopGuard tezliklə App Store və Google Play-də olacaq.", "iPhone и Android. TopGuard скоро появится в App Store и Google Play.")],
               [t("How much does it cost?", "Bu neçəyə başa gəlir?", "Сколько это стоит?"),
                 t("The family app is free to use today, with every feature and every phone in your family. Schools can book a meeting to get started.", "Ailə tətbiqi hazırda pulsuzdur: bütün funksiyalar və ailənizdəki bütün telefonlar daxildir. Məktəblər başlamaq üçün görüş təyin edə bilər.", "Семейное приложение сейчас бесплатно: все функции и все телефоны в семье. Школы могут записаться на встречу, чтобы начать.")],
               
@@ -266,7 +266,7 @@ export function MxHome() {
         <section className="sr-sec dark sr-cta" id="download">
           <div className="mx-wrap sr-narrow center">
             <h2 className="sr-h2">{t("Bring TopGuard to your family, school or team.", "TopGuard-ı ailənizə, məktəbinizə və ya komandanıza gətirin.", "TopGuard для вашей семьи, школы или команды.")}</h2>
-            <p className="sr-sub">{t("Download TopGuard on iPhone or Android and set up your family in a few minutes.", "TopGuard-ı iPhone və ya Android-də yükləyin və ailənizi bir neçə dəqiqəyə qurun.", "Скачайте TopGuard на iPhone или Android и настройте семью за несколько минут.")}</p>
+            <p className="sr-sub">{t("TopGuard is coming to iPhone and Android. Setting up a family takes a few minutes.", "TopGuard tezliklə iPhone və Android-də olacaq. Ailəni qurmaq bir neçə dəqiqə çəkir.", "TopGuard скоро появится на iPhone и Android. Настройка семьи занимает несколько минут.")}</p>
             <StoreButtons className="center" />
             <p className="sr-small">{t("A school, company or investor?", "Məktəb, şirkət və ya investor?", "Школа, компания или инвестор?")} <Link to="/contact#meeting">{t("Book a meeting", "Görüş təyin edin", "Записаться на встречу")}</Link></p>
           </div>
@@ -274,7 +274,7 @@ export function MxHome() {
     </>),
   };
   const actions = (<>
-    <a href="#download" className="sr-btn">{t("Download the app", "Tətbiqi yüklə", "Скачать приложение")}</a>
+    <a href="#download" className="sr-btn">{t("Get the app", "Tətbiqi əldə edin", "Получить приложение")}</a>
     <Link to="/investors#contact" className="sr-btn line">{t("Book a meeting", "Görüş təyin et", "Назначить встречу")}</Link>
   </>);
   const scenes = [

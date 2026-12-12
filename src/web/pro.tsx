@@ -48,7 +48,7 @@ export function ProHero() {
         "Dərs, şam yeməyi və yuxu vaxtını bir dəfə qurun. Uşaqların telefonları vaxtında dincəlir, vaxtında açılır, zənglər isə həmişə gəlir.",
         "Задайте уроки, ужин и сон один раз. Телефоны детей отдыхают и открываются вовремя, а звонки проходят всегда."),
       cta: <StoreButtons />,
-      note: t("Available on iPhone and Android.", "iPhone və Android-də mövcuddur.", "Доступно на iPhone и Android."),
+      note: t("Coming to iPhone and Android.", "Tezliklə iPhone və Android-də.", "Скоро на iPhone и Android."),
       phones: [<AppShot key="a" src="parent-family" alt={t("A parent's TopGuard: Aysel asks for 15 more minutes, family time running", "Valideynin TopGuard-ı: Aysel 15 dəqiqə istəyir, ailə vaxtı gedir", "TopGuard у родителя: Айсель просит 15 минут, идёт семейное время")} />,
         <AppShot key="b" src="child-home" alt={t("A child's TopGuard during dinner: time to rest, with Ask for time", "Şam yeməyi zamanı uşağın TopGuard-ı: dincəlmə vaxtı, vaxt istə düyməsi", "TopGuard у ребёнка во время ужина: время отдыха и кнопка «Попросить время»")} />,
         <AppShot key="c" src="parent-inbox" alt={t("The family inbox: requests, notices and what happened today", "Ailə gələnləri: sorğular, bildirişlər və bu gün baş verənlər", "Семейные входящие: запросы, объявления и события дня")} />],

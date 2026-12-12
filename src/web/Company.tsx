@@ -32,7 +32,7 @@ function Updated() {
 export function MxContact() {
   const t = useT();
   const ways: [string, string, string, string][] = [
-    ["#family", "users", t("Families", "Ailələr", "Семьи"), t("Download TopGuard on iPhone or Android.", "TopGuard-ı iPhone və ya Android-ə yükləyin.", "Скачайте TopGuard на iPhone или Android.")],
+    ["#family", "users", t("Families", "Ailələr", "Семьи"), t("TopGuard is coming to iPhone and Android.", "TopGuard tezliklə iPhone və Android-də olacaq.", "TopGuard скоро появится на iPhone и Android.")],
     ["#meeting", "book", t("Schools and universities", "Məktəblər və universitetlər", "Школы и вузы"), t("Tell us about your school and we'll set it up with you.", "Məktəbiniz haqqında yazın, onu sizinlə birlikdə quraq.", "Расскажите о школе, и мы настроим всё вместе с вами.")],
     ["#meeting", "nav", t("Investors", "İnvestorlar", "Инвесторам"), t("Book a conversation about what is built and what comes next.", "Nə qurulduğu və sonra nə gələcəyi haqqında görüş təyin edin.", "Договоритесь о разговоре: что уже сделано и что дальше.")],
     ["#meeting", "megaphone", t("Press", "Mətbuat", "Пресса"), t("Questions, interviews and the press kit.", "Suallar, müsahibələr və mətbuat dəsti.", "Вопросы, интервью и пресс-кит.")],
@@ -42,7 +42,7 @@ export function MxContact() {
       <div className="sr">
         <PageTop title={t("Talk to us.", "Bizimlə əlaqə.", "Свяжитесь с нами.")} lead={t("Pick the line that fits. Every message reaches the TopGuard team and we reply by email.", "Sizə uyğun olanı seçin. Hər mesaj TopGuard komandasına çatır, biz e-poçtla cavab veririk.", "Выберите, что вам подходит. Каждое сообщение попадает в команду TopGuard, мы отвечаем по почте.")}
           motif={<div className="dy-cards">{ways.map(([to, i, h, p]) => <a key={h} href={to} className="dy-card"><Ico n={i} s={20} w={2.2} /><b>{h}</b><small>{p}</small></a>)}</div>} />
-        <Band id="family" title={t("Families", "Ailələr", "Семьи")} sub={t("Download TopGuard on iPhone or Android and set up your family in a few minutes.", "TopGuard-ı iPhone və ya Android-ə yükləyin və ailənizi bir neçə dəqiqəyə qurun.", "Скачайте TopGuard на iPhone или Android и настройте семью за пару минут.")} tone="stone"><StoreButtons className="spaced" /></Band>
+        <Band id="family" title={t("Families", "Ailələr", "Семьи")} sub={t("TopGuard is coming to iPhone and Android. Setting up a family takes a few minutes.", "TopGuard tezliklə iPhone və Android-də olacaq. Ailəni qurmaq bir neçə dəqiqə çəkir.", "TopGuard скоро появится на iPhone и Android. Настройка семьи занимает несколько минут.")} tone="stone"><StoreButtons className="spaced" /></Band>
         <Band id="meeting" title={t("Schools, workplaces, investors and press", "Məktəblər, iş yerləri, investorlar və mətbuat", "Школы, предприятия, инвесторы и пресса")} sub={t("Choose who you are, add a few words, and we'll reply by email.", "Kim olduğunuzu seçin, bir neçə söz yazın, biz e-poçtla cavab verəcəyik.", "Выберите, кто вы, напишите пару слов, и мы ответим по почте.")}>
           <div className="dy-form wide"><ContactForm initial="school" /></div>
         </Band>
@@ -57,7 +57,7 @@ export function MxPricing() {
   const plans: [string, string, string, string[], ReactNode][] = [
     [t("Family", "Ailə", "Семья"), t("Free to use today", "Bu gün pulsuzdur", "Сейчас бесплатно"), "#F0483E",
       [t("Every feature in the family app", "Ailə tətbiqinin bütün funksiyaları", "Все функции семейного приложения"), t("Every phone in your family", "Ailənizdəki bütün telefonlar", "Все телефоны в семье"), t("On iPhone and Android", "iPhone və Android-də", "На iPhone и Android")],
-      <Link to="/#download" className="sr-btn">{t("Download the app", "Tətbiqi yükləyin", "Скачать приложение")}</Link>],
+      <Link to="/#download" className="sr-btn">{t("Get the app", "Tətbiqi əldə edin", "Получить приложение")}</Link>],
     [t("Education", "Təhsil", "Образование"), t("Available now", "İndi mövcuddur", "Уже доступно"), "#333333",
       [t("Lesson locks from the timetable", "Cədvələ görə dərs kilidləri", "Блокировка на уроках по расписанию"), t("Phone approval and early leave", "Telefon təsdiqi və erkən çıxış", "Подтверждение телефонов и ранний уход"), t("Admin panel for staff", "Əməkdaşlar üçün idarə paneli", "Панель управления для сотрудников")],
       <Link to="/contact#meeting" className="sr-btn line">{t("Book a meeting", "Görüş təyin edin", "Записаться на встречу")}</Link>],
