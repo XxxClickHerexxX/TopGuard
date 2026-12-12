@@ -1,4 +1,3 @@
-import "./dev/mockPanel";   // DEV only: ?mockpanel=admin shows the panel with example data
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { AuthProvider } from "./lib/auth";

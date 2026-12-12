@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { L, locale } from "../site/i18n";
 import { useSearchParams } from "react-router-dom";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { useAuth } from "../lib/auth";
 import { when } from "../lib/format";
@@ -39,9 +39,9 @@ export function Notices() {
 
   const { data, error, reload } = useAsync(async () => {
     const classes = isTeacher
-      ? check(await supabase.rpc("my_teaching")) as { id: string; name: string }[]
-      : check(await supabase.from("classes").select("id,name").eq("org_id", org.id).order("kind").order("name")) as { id: string; name: string }[];
-    const notices = check(await supabase.rpc("panel_notices", { p_org: org.id })) as PanelNotice[];
+      ? check(await db.rpc("my_teaching")) as { id: string; name: string }[]
+      : check(await db.from("classes").select("id,name").eq("org_id", org.id).order("kind").order("name")) as { id: string; name: string }[];
+    const notices = check(await db.rpc("panel_notices", { p_org: org.id })) as PanelNotice[];
     return { classes, notices };
   }, [org.id, isTeacher], 20_000);
 
@@ -53,12 +53,12 @@ export function Notices() {
     e.preventDefault(); setBusy(true); setMsg({});
     const args = { p_class: chosen === "school" ? null : chosen, p_kind: kind, p_title: title, p_body: body || null, p_for_date: forDate || null };
     // post_notice_for names the school (the platform owner has no school of their own); older servers only have post_notice.
-    let { data: noticeId, error } = await supabase.rpc("post_notice_for", { p_org: org.id, ...args });
+    let { data: noticeId, error } = await db.rpc("post_notice_for", { p_org: org.id, ...args });
     if (error && /post_notice_for|function/i.test(error.message) && /not find|does not exist/i.test(error.message))
-      ({ data: noticeId, error } = await supabase.rpc("post_notice", args));
+      ({ data: noticeId, error } = await db.rpc("post_notice", args));
     if (error) { setBusy(false); return setMsg({ error: error.message }); }
     // Also send a phone notification to the students it's for (best effort: the notice is already in the app).
-    const { data: r } = await supabase.functions.invoke("announce", { body: { notice_id: noticeId } }).catch(() => ({ data: null }));
+    const { data: r } = await db.functions.invoke("announce", { body: { notice_id: noticeId } }).catch(() => ({ data: null }));
     const pushed = r?.push === "sent" ? L(` A notification went to ${r.sent} phone${r.sent === 1 ? "" : "s"}.`, ` ${r.sent} telefona bildiriş getdi.`, ` Уведомление отправлено на телефоны: ${r.sent}.`) : "";
     setBusy(false);
     const cname = data?.classes.find((c) => c.id === chosen)?.name;
@@ -70,7 +70,7 @@ export function Notices() {
 
   async function remove(n: PanelNotice) {
     if (!confirm(L(`Delete the notice "${n.title}"? It disappears from students' phones right away.`, `"${n.title}" bildirişi silinsin? O, şagirdlərin telefonlarından dərhal yox olacaq.`, `Удалить уведомление «${n.title}»? Оно сразу исчезнет с телефонов учеников.`))) return;
-    const { error } = await supabase.from("notices").delete().eq("id", n.id);
+    const { error } = await db.from("notices").delete().eq("id", n.id);
     if (error) setMsg({ error: error.message }); else { setMsg({ ok: L("Notice deleted.", "Bildiriş silindi.", "Уведомление удалено.") }); reload(); }
   }
 

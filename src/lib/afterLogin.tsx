@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth, isPanelRole } from "./auth";
 
 // After signing in, admins should land on their dashboard, not the homepage.
-// The sign-in email link can only return to the site's main address (Supabase Site URL), so we remember
+// The sign-in email link can only return to the site's main address , so we remember
 // that a login was started and finish the trip here.
 const KEY = "tunedout.loginStarted";
 const MAX_AGE_MS = 60 * 60 * 1000; // the email code is valid for an hour
@@ -22,7 +22,7 @@ function loginPending(): boolean {
 function clearLogin() { try { localStorage.removeItem(KEY); } catch { /* ignore */ } }
 
 /** Returning from the email link carries auth data in the address (#access_token=… or ?code=…). */
-/** Read once at page load: Supabase removes these from the address right after reading them. */
+/** Read once at page load: the sign-in step removes these from the address right after reading them. */
 let cameFromAuthLink = /access_token=|refresh_token=|type=magiclink|type=signup/.test(window.location.hash)
   || /[?&]code=/.test(window.location.search);
 

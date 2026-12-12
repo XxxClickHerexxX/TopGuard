@@ -1,4 +1,4 @@
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { L, locale } from "../site/i18n";
 import { useAsync } from "../lib/useAsync";
 import { ago } from "../lib/format";
@@ -31,25 +31,25 @@ export function Students() {
   const [appsFor, setAppsFor] = useState<{ id: string; name: string; text: string } | null>(null);
   const [appsMsg, setAppsMsg] = useState<string | null>(null);
   const { data, error, loading, reload } = useAsync(async () => {
-    const students = check(await supabase.from("profiles").select("id,email,full_name,extra_allowed_apps").eq("org_id", org.id).eq("role", "student")
+    const students = check(await db.from("profiles").select("id,email,full_name,extra_allowed_apps").eq("org_id", org.id).eq("role", "student")
       .is("removed_at", null).order("email")) as { id: string; email: string; full_name: string | null; extra_allowed_apps: string[] | null }[];
-    const removed = check(await supabase.from("profiles").select("id,email,full_name,removed_at").eq("org_id", org.id).eq("role", "student")
+    const removed = check(await db.from("profiles").select("id,email,full_name,removed_at").eq("org_id", org.id).eq("role", "student")
       .not("removed_at", "is", null).order("removed_at", { ascending: false })) as { id: string; email: string; full_name: string | null; removed_at: string }[];
-    const classes = check(await supabase.from("classes").select("id,name,kind").eq("org_id", org.id).order("name")) as { id: string; name: string; kind: "homeroom" | "subject" }[];
-    const members = classes.length ? check(await supabase.from("class_members").select("class_id,student_id").in("class_id", classes.map((c) => c.id))) as
+    const classes = check(await db.from("classes").select("id,name,kind").eq("org_id", org.id).order("name")) as { id: string; name: string; kind: "homeroom" | "subject" }[];
+    const members = classes.length ? check(await db.from("class_members").select("class_id,student_id").in("class_id", classes.map((c) => c.id))) as
       { class_id: string; student_id: string }[] : [];
     // Students invited by email who haven't signed in yet (admins only; the deputy doesn't manage invitations).
-    const invites = isAdmin ? check(await supabase.rpc("pending_student_invites", { p_org: org.id })) as
+    const invites = isAdmin ? check(await db.rpc("pending_student_invites", { p_org: org.id })) as
       { email: string; class_id: string | null; class_name: string | null; created_at: string }[] : [];
-    const devices = check(await supabase.from("devices").select("*").eq("org_id", org.id).in("status", ["approved", "pending"])) as Device[];
-    const issues = check(await supabase.from("open_issues").select("student_id,type,deadline_at").eq("org_id", org.id).is("resolved_at", null).is("violation_id", null)) as
+    const devices = check(await db.from("devices").select("*").eq("org_id", org.id).in("status", ["approved", "pending"])) as Device[];
+    const issues = check(await db.from("open_issues").select("student_id,type,deadline_at").eq("org_id", org.id).is("resolved_at", null).is("violation_id", null)) as
       { student_id: string; type: IssueType; deadline_at: string }[];
-    const [check0] = check(await supabase.from("daily_checks").select("id,check_date,closed_at").eq("org_id", org.id).order("check_date", { ascending: false }).limit(1)) as
+    const [check0] = check(await db.from("daily_checks").select("id,check_date,closed_at").eq("org_id", org.id).order("check_date", { ascending: false }).limit(1)) as
       { id: string; check_date: string; closed_at: string | null }[];
-    const results = check0 ? check(await supabase.from("daily_check_results").select("device_id,confirmed_at").eq("check_id", check0.id)) as
+    const results = check0 ? check(await db.from("daily_check_results").select("device_id,confirmed_at").eq("check_id", check0.id)) as
       { device_id: string; confirmed_at: string | null }[] : [];
     // Parents linked from the family app (migration 051). Older servers don't have it yet: show nothing.
-    const fl = await supabase.rpc("org_family_links", { p_org: org.id });
+    const fl = await db.rpc("org_family_links", { p_org: org.id });
     const parents = (fl.error ? {} : fl.data ?? {}) as Record<string, { link: string; name: string; relation: string | null; phone: string | null }[]>;
     return { students, removed, classes, members, devices, issues, lastCheck: check0 ?? null, results, invites, parents };
   }, [org.id, isAdmin], 30_000);
@@ -60,7 +60,7 @@ export function Students() {
     const emails = inviteText.split(/[\s,;]+/).map((x) => x.trim()).filter(Boolean);
     if (!emails.length) return;
     setInviting(true); setInviteMsg({});
-    const { data: r, error } = await supabase.rpc("invite_students", { p_org: org.id, p_emails: emails, p_class: inviteClass || null });
+    const { data: r, error } = await db.rpc("invite_students", { p_org: org.id, p_emails: emails, p_class: inviteClass || null });
     if (error) { setInviting(false); return setInviteMsg({ error: error.message }); }
     const res = r as { invited: number; added: number; skipped: { email: string; reason: string }[] };
     // No email is sent from here: a class of 30-500 would hit the sign-in email limits. Students open the
@@ -75,7 +75,7 @@ export function Students() {
     setInviteText(""); reload();
   }
   async function cancelInvite(email: string) {
-    const { error } = await supabase.rpc("cancel_student_invite", { p_org: org.id, p_email: email });
+    const { error } = await db.rpc("cancel_student_invite", { p_org: org.id, p_email: email });
     if (error) alert(error.message); else reload();
   }
 
@@ -85,8 +85,8 @@ export function Students() {
   async function placeStudent(studentId: string, classId: string) {
     setPlacing(studentId);
     const ids = homerooms.map((c) => c.id);
-    const del = ids.length ? await supabase.from("class_members").delete().eq("student_id", studentId).in("class_id", ids) : { error: null };
-    const ins = !del.error && classId ? await supabase.from("class_members").insert({ class_id: classId, student_id: studentId, added_by: "admin" }) : { error: null };
+    const del = ids.length ? await db.from("class_members").delete().eq("student_id", studentId).in("class_id", ids) : { error: null };
+    const ins = !del.error && classId ? await db.from("class_members").insert({ class_id: classId, student_id: studentId, added_by: "admin" }) : { error: null };
     setPlacing(null);
     const err = del.error ?? ins.error;
     if (err) alert(err.message); else { reload(); syncPhones(org.id, "settings"); }
@@ -96,7 +96,7 @@ export function Students() {
   async function saveExtraApps() {
     if (!appsFor) return;
     const apps = appsFor.text.split(",").map((x) => x.trim()).filter(Boolean);
-    const { error } = await supabase.rpc("set_student_extra_apps", { p_student: appsFor.id, p_apps: apps });
+    const { error } = await db.rpc("set_student_extra_apps", { p_student: appsFor.id, p_apps: apps });
     if (error) return setAppsMsg(error.message);
     setAppsMsg(apps.length ? L(`${appsFor.name} can now also pick: ${apps.join(", ")}. They update their picked apps in the app (Settings › Allowed apps).`, `${appsFor.name} indi bunları da seçə bilər: ${apps.join(", ")}. Seçimi tətbiqdə yeniləyir (Ayarlar › İcazəli tətbiqlər).`, `${appsFor.name} теперь может выбрать ещё: ${apps.join(", ")}. Выбор обновляется в приложении (Настройки › Разрешённые приложения).`)
       : L(`${appsFor.name} now has only the school's allowed apps.`, `${appsFor.name} üçün indi yalnız məktəbin icazəli tətbiqləri var.`, `У ${appsFor.name} теперь только разрешённые школой приложения.`));
@@ -105,7 +105,7 @@ export function Students() {
 
   async function unbind(d: Device, who: string) {
     if (!confirm(L(`Unbind ${who}'s phone? They will need to register a phone and get approved again.`, `${who}: telefon ayrılsın? Telefonu yenidən qeydiyyatdan keçirib təsdiq almalı olacaq.`, `Отвязать телефон ${who}? Нужно будет снова зарегистрировать телефон и получить одобрение.`))) return;
-    const { error } = await supabase.rpc("revoke_device", { p_device_id: d.id });
+    const { error } = await db.rpc("revoke_device", { p_device_id: d.id });
     if (error) alert(error.message); else { reload(); syncPhones(org.id, "device"); }
   }
 
@@ -120,7 +120,7 @@ export function Students() {
           `Исключить ${label} из ${org.name}?\n\nТелефон будет отвязан и разблокирован, ученик выйдет из классов. Аккаунт и история сохранятся: ученик может снова войти и вернуться (телефон нужно будет снова одобрить), или вы можете восстановить его.\n\nЧтобы стереть аккаунт полностью, выберите «Удалить навсегда».`);
     if (all) { if (prompt(warning)?.trim().toUpperCase() !== "REMOVE") return; }
     else if (!confirm(warning)) return;
-    const { data: n, error } = await supabase.rpc("remove_students", { p_org: org.id, p_students: ids });
+    const { data: n, error } = await db.rpc("remove_students", { p_org: org.id, p_students: ids });
     if (error) return alert(error.message);
     setNote(L(`${n} student${n === 1 ? "" : "s"} removed. You can restore them below.`, `${n} şagird çıxarıldı. Aşağıda bərpa edə bilərsiniz.`, `Удалено учеников: ${n}. Восстановить можно ниже.`));
     reload(); syncPhones(org.id, "device");
@@ -130,7 +130,7 @@ export function Students() {
       `${label} həmişəlik silinsin?\n\nBu, TopGuard hesabını silir: e-poçt, ad, telefon, davamiyyət, pozuntular və siniflər. Söhbət mesajları «Silinmiş hesab» kimi qalır. Bunu geri qaytarmaq olmaz.\n\nTəsdiq üçün DELETE yazın.`,
       `Удалить ${label} навсегда?\n\nАккаунт TopGuard будет стёрт: почта, имя, телефон, посещаемость, нарушения и классы. Сообщения в чатах останутся с подписью «Удалённый аккаунт». Отменить нельзя.\n\nВведите DELETE для подтверждения.`);
     if (prompt(warning)?.trim().toUpperCase() !== "DELETE") return;
-    const { data: res, error } = await supabase.rpc("delete_students", { p_org: org.id, p_students: ids });
+    const { data: res, error } = await db.rpc("delete_students", { p_org: org.id, p_students: ids });
     if (error) return alert(/delete_students|could not find the function/i.test(error.message)
       ? L("Deleting needs one server update first (migration 054).", "Silmək üçün əvvəlcə bir server yeniləməsi lazımdır (miqrasiya 054).", "Для удаления нужно одно обновление сервера (миграция 054).") : error.message);
     const r = res as { deleted: number; kept: { name: string; reason: string }[] };
@@ -139,7 +139,7 @@ export function Students() {
     reload(); syncPhones(org.id, "device");
   }
   async function restore(id: string, who: string) {
-    const { error } = await supabase.rpc("restore_student", { p_profile: id });
+    const { error } = await db.rpc("restore_student", { p_profile: id });
     if (error) return alert(error.message);
     setNote(L(`${who} restored. They need to register their phone again and get it approved.`, `${who} bərpa olundu. Telefonu yenidən qeydiyyatdan keçirib təsdiq almalıdır.`, `${who} восстановлен. Нужно снова зарегистрировать телефон и получить одобрение.`));
     reload();

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { L, triList } from "../site/i18n";
 import { Link } from "react-router-dom";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { useOrg } from "./SchoolLayout";
 import { WEEKDAYS, terms, type ClassRow, type ScheduleException } from "../lib/types";
@@ -85,14 +85,14 @@ export function Schedule() {
   const toast = useToast();
 
   const { data, error, reload } = useAsync(async () => {
-    const exceptions = check(await supabase.from("schedule_exceptions").select("*").eq("org_id", org.id).order("day")) as ScheduleException[];
+    const exceptions = check(await db.from("schedule_exceptions").select("*").eq("org_id", org.id).order("day")) as ScheduleException[];
     if (!byGroup) {
-      const rows = check(await supabase.from("schedule_blocks").select("id,weekday,start_time,end_time").eq("org_id", org.id).order("start_time")) as
+      const rows = check(await db.from("schedule_blocks").select("id,weekday,start_time,end_time").eq("org_id", org.id).order("start_time")) as
         { id: string; weekday: number; start_time: string; end_time: string }[];
       return { exceptions, classes: [] as ClassRow[], blocks: rows.map((b): Blk => ({ id: b.id, kind: "school", weekday: b.weekday, start: toMin(b.start_time), end: toMin(b.end_time) })) };
     }
-    const classes = check(await supabase.from("classes").select("id,org_id,name,kind,subject,teacher_id").eq("org_id", org.id).order("name")) as ClassRow[];
-    const rows = check(await supabase.from("class_schedule_blocks").select("id,class_id,weekday,start_time,end_time,classes!inner(org_id)")
+    const classes = check(await db.from("classes").select("id,org_id,name,kind,subject,teacher_id").eq("org_id", org.id).order("name")) as ClassRow[];
+    const rows = check(await db.from("class_schedule_blocks").select("id,class_id,weekday,start_time,end_time,classes!inner(org_id)")
       .eq("classes.org_id", org.id).order("start_time")) as unknown as { id: string; class_id: string; weekday: number; start_time: string; end_time: string }[];
     return { exceptions, classes, blocks: rows.map((b): Blk => ({ id: b.id, kind: "class", classId: b.class_id, weekday: b.weekday, start: toMin(b.start_time), end: toMin(b.end_time) })) };
   }, [org.id, byGroup]);
@@ -180,28 +180,28 @@ export function Schedule() {
     const clash = overlaps(rowOf(b), start, end, b.id);
     if (clash) { setMoved((m) => { const n = { ...m }; delete n[b.id]; return n; }); toast({ text: L(`That would overlap ${fmt(clash.start)}–${fmt(clash.end)}. Nothing changed.`, `Bu ${fmt(clash.start)}–${fmt(clash.end)} ilə üst-üstə düşərdi. Heç nə dəyişmədi.`, `Это пересекается с ${fmt(clash.start)}–${fmt(clash.end)}. Ничего не изменено.`), tone: "error" }); return; }
     setMoved((m) => ({ ...m, [b.id]: { start, end } }));
-    const ok = await save(supabase.from(tbl(b.kind)).update({ start_time: fmt(start), end_time: fmt(end) }).eq("id", b.id));
+    const ok = await save(db.from(tbl(b.kind)).update({ start_time: fmt(start), end_time: fmt(end) }).eq("id", b.id));
     if (!ok) { setMoved((m) => { const n = { ...m }; delete n[b.id]; return n; }); return; }
     toast({ text: `${whoText(b)}: ${fmt(start)}–${fmt(end)}`, undo: async () => {
       setMoved((m) => ({ ...m, [b.id]: before }));
-      if (await save(supabase.from(tbl(b.kind)).update({ start_time: fmt(before.start), end_time: fmt(before.end) }).eq("id", b.id))) toast({ text: L(`Back to ${fmt(before.start)}–${fmt(before.end)}`, `Geri qaytarıldı: ${fmt(before.start)}–${fmt(before.end)}`, `Возвращено: ${fmt(before.start)}–${fmt(before.end)}`) });
+      if (await save(db.from(tbl(b.kind)).update({ start_time: fmt(before.start), end_time: fmt(before.end) }).eq("id", b.id))) toast({ text: L(`Back to ${fmt(before.start)}–${fmt(before.end)}`, `Geri qaytarıldı: ${fmt(before.start)}–${fmt(before.end)}`, `Возвращено: ${fmt(before.start)}–${fmt(before.end)}`) });
     } });
   }
   const rowFor = (b: Blk) => (b.kind === "school" ? { org_id: org.id } : { class_id: b.classId });
   async function removeBlock(b: Blk) {
-    if (!(await save(supabase.from(tbl(b.kind)).delete().eq("id", b.id)))) return;
+    if (!(await save(db.from(tbl(b.kind)).delete().eq("id", b.id)))) return;
     setSheet(null);
     toast({ text: L(`Removed ${fmt(b.start)}–${fmt(b.end)} (${whoText(b).toLowerCase()})`, `Silindi: ${fmt(b.start)}–${fmt(b.end)} (${whoText(b)})`, `Удалено: ${fmt(b.start)}–${fmt(b.end)} (${whoText(b)})`), undo: async () => {
-      if (await save(supabase.from(tbl(b.kind)).insert({ ...rowFor(b), weekday: b.weekday, start_time: fmt(b.start), end_time: fmt(b.end) }))) toast({ text: L("Restored", "Bərpa olundu", "Восстановлено") });
+      if (await save(db.from(tbl(b.kind)).insert({ ...rowFor(b), weekday: b.weekday, start_time: fmt(b.start), end_time: fmt(b.end) }))) toast({ text: L("Restored", "Bərpa olundu", "Восстановлено") });
     } });
   }
   async function joinBreak(a: Blk, b: Blk) {
     // Removing a break = the first block runs until the second one ends.
-    if (!(await save(supabase.from(tbl(a.kind)).update({ end_time: fmt(b.end) }).eq("id", a.id)))) return;
-    await save(supabase.from(tbl(b.kind)).delete().eq("id", b.id));
+    if (!(await save(db.from(tbl(a.kind)).update({ end_time: fmt(b.end) }).eq("id", a.id)))) return;
+    await save(db.from(tbl(b.kind)).delete().eq("id", b.id));
     toast({ text: L(`Break ${fmt(a.end)}–${fmt(b.start)} removed on ${WEEKDAYS[a.weekday]}s`, `Fasilə ${fmt(a.end)}–${fmt(b.start)} silindi (${WEEKDAYS[a.weekday]})`, `Перемена ${fmt(a.end)}–${fmt(b.start)} удалена (${WEEKDAYS[a.weekday]})`), undo: async () => {
-      await save(supabase.from(tbl(a.kind)).update({ end_time: fmt(a.end) }).eq("id", a.id));
-      if (await save(supabase.from(tbl(b.kind)).insert({ ...rowFor(b), weekday: b.weekday, start_time: fmt(b.start), end_time: fmt(b.end) }))) toast({ text: L("Break is back", "Fasilə qaytarıldı", "Перемена возвращена") });
+      await save(db.from(tbl(a.kind)).update({ end_time: fmt(a.end) }).eq("id", a.id));
+      if (await save(db.from(tbl(b.kind)).insert({ ...rowFor(b), weekday: b.weekday, start_time: fmt(b.start), end_time: fmt(b.end) }))) toast({ text: L("Break is back", "Fasilə qaytarıldı", "Перемена возвращена") });
     } });
   }
 
@@ -263,7 +263,7 @@ export function Schedule() {
             <p>{L(<>Create them on the <Link to="../classes?view=manage">{t.groups} page</Link>, then add their lesson times here.</>, <>Onları <Link to="../classes?view=manage">{t.groups} səhifəsində</Link> yaradın, sonra dərs vaxtlarını burada əlavə edin.</>, <>Создайте их на <Link to="../classes?view=manage">странице «{t.groups}»</Link>, затем добавьте время занятий здесь.</>)}</p></div>}
           {data && !byGroup && data.blocks.length === 0 && <div className="notice" style={{ marginBottom: 14, alignItems: "center" }}>
             <span style={{ flex: 1 }}>{L(`No ${t.school.toLowerCase()} hours yet, so phones never lock. Click a day below to add hours, or start with the usual week.`, "Hələ dərs saatları yoxdur, ona görə telefonlar kilidlənmir. Saat əlavə etmək üçün aşağıda günə klikləyin və ya adi həftə ilə başlayın.", "Учебных часов пока нет, поэтому телефоны не блокируются. Нажмите на день ниже, чтобы добавить часы, или начните с обычной недели.")}</span>
-            <button onClick={() => save(supabase.from("schedule_blocks").insert([1, 2, 3, 4, 5].map((d) => ({ org_id: org.id, weekday: d, start_time: "08:00", end_time: "15:00" }))))}>{L("Use Mon–Fri, 08:00–15:00", "B.e.–C., 08:00–15:00 istifadə et", "Пн–Пт, 08:00–15:00")}</button></div>}
+            <button onClick={() => save(db.from("schedule_blocks").insert([1, 2, 3, 4, 5].map((d) => ({ org_id: org.id, weekday: d, start_time: "08:00", end_time: "15:00" }))))}>{L("Use Mon–Fri, 08:00–15:00", "B.e.–C., 08:00–15:00 istifadə et", "Пн–Пт, 08:00–15:00")}</button></div>}
           {byGroup && selEx && <div className={"notice " + (selEx.closed ? "warn" : "")} style={{ marginBottom: 14 }}>
             <Icon name="calendar" size={18} /><span style={{ flex: 1 }}>{dayMonth(sel)}: {selEx.closed ? L("no school, phones stay unlocked", "dərs yoxdur, telefonlar açıq qalır", "уроков нет, телефоны не блокируются")
               : L(`special hours ${fmt(toMin(selEx.start_time!))}–${fmt(toMin(selEx.end_time!))}, only lessons inside them lock phones`, `xüsusi saatlar ${fmt(toMin(selEx.start_time!))}–${fmt(toMin(selEx.end_time!))}, yalnız bu aralıqdakı dərslər telefonları kilidləyir`, `особые часы ${fmt(toMin(selEx.start_time!))}–${fmt(toMin(selEx.end_time!))}, блокируют только уроки внутри них`)}{selEx.note ? ` (${selEx.note})` : ""}.</span>
@@ -564,13 +564,13 @@ function ScheduleSheet({ sheet, onClose, org, byGroup, classes, blocks, groupWor
     }
     const rows = days.map((d) => ({ ...(byGroup ? { class_id: classId } : { org_id: org.id }), weekday: d, start_time: start, end_time: end }));
     const tblName = byGroup ? "class_schedule_blocks" : "schedule_blocks";
-    const res = await supabase.from(tblName).insert(rows).select("id");
+    const res = await db.from(tblName).insert(rows).select("id");
     if (res.error) return setErr(friendly(res.error.message));
     await save(Promise.resolve({ error: null }));
     const ids = (res.data ?? []).map((x: { id: string }) => x.id);
     onClose();
     toast({ text: L(`Added ${start}–${end} on ${days.length === 1 ? WEEKDAYS[days[0]] + "s" : `${days.length} days`}`, `Əlavə olundu: ${start}–${end}, ${days.length === 1 ? WEEKDAYS[days[0]] : `${days.length} gün`}`, `Добавлено ${start}–${end}: ${days.length === 1 ? WEEKDAYS[days[0]].toLowerCase() : `${days.length} дн.`}`), undo: async () => {
-      if (await save(supabase.from(tblName).delete().in("id", ids))) toast({ text: REMOVED_AGAIN() });
+      if (await save(db.from(tblName).delete().in("id", ids))) toast({ text: REMOVED_AGAIN() });
     } });
   }
 
@@ -584,19 +584,19 @@ function ScheduleSheet({ sheet, onClose, org, byGroup, classes, blocks, groupWor
       ...(b.start < s ? [{ org_id: org.id, weekday: b.weekday, start_time: fmt(b.start), end_time: bStart }] : []),
       ...(b.end > en ? [{ org_id: org.id, weekday: b.weekday, start_time: bEnd, end_time: fmt(b.end) }] : []),
     ]);
-    const del = await supabase.from("schedule_blocks").delete().in("id", hit.map((b) => b.id));
+    const del = await db.from("schedule_blocks").delete().in("id", hit.map((b) => b.id));
     if (del.error) return setErr(del.error.message);
     let ids: string[] = [];
     if (parts.length) {
-      const ins = await supabase.from("schedule_blocks").insert(parts).select("id");
-      if (ins.error) { await supabase.from("schedule_blocks").insert(hit.map((b) => ({ org_id: org.id, weekday: b.weekday, start_time: fmt(b.start), end_time: fmt(b.end) }))); return setErr(ins.error.message); }
+      const ins = await db.from("schedule_blocks").insert(parts).select("id");
+      if (ins.error) { await db.from("schedule_blocks").insert(hit.map((b) => ({ org_id: org.id, weekday: b.weekday, start_time: fmt(b.start), end_time: fmt(b.end) }))); return setErr(ins.error.message); }
       ids = (ins.data ?? []).map((x: { id: string }) => x.id);
     }
     await save(Promise.resolve({ error: null }));
     onClose();
     toast({ text: L(`Break ${bStart}–${bEnd} added`, `Fasilə ${bStart}–${bEnd} əlavə olundu`, `Перемена ${bStart}–${bEnd} добавлена`), undo: async () => {
-      if (ids.length) await supabase.from("schedule_blocks").delete().in("id", ids);
-      if (await save(supabase.from("schedule_blocks").insert(hit.map((b) => ({ org_id: org.id, weekday: b.weekday, start_time: fmt(b.start), end_time: fmt(b.end) }))))) toast({ text: L("Break removed", "Fasilə silindi", "Перемена убрана") });
+      if (ids.length) await db.from("schedule_blocks").delete().in("id", ids);
+      if (await save(db.from("schedule_blocks").insert(hit.map((b) => ({ org_id: org.id, weekday: b.weekday, start_time: fmt(b.start), end_time: fmt(b.end) }))))) toast({ text: L("Break removed", "Fasilə silindi", "Перемена убрана") });
     } });
   }
 
@@ -606,22 +606,22 @@ function ScheduleSheet({ sheet, onClose, org, byGroup, classes, blocks, groupWor
     if (!closed && toMin(xe) <= toMin(xs)) return setErr(END_AFTER());
     const row = { org_id: org.id, day, closed, start_time: closed ? null : xs, end_time: closed ? null : xe, note: note.trim() || null };
     // A different date than before: the old date is removed (it is a move).
-    if (ex0 && ex0.day !== day) { const d = await supabase.from("schedule_exceptions").delete().eq("id", ex0.id); if (d.error) return setErr(d.error.message); }
-    if (!(await save(supabase.from("schedule_exceptions").upsert(row, { onConflict: "org_id,day" })))) return;
+    if (ex0 && ex0.day !== day) { const d = await db.from("schedule_exceptions").delete().eq("id", ex0.id); if (d.error) return setErr(d.error.message); }
+    if (!(await save(db.from("schedule_exceptions").upsert(row, { onConflict: "org_id,day" })))) return;
     onClose();
     toast({ text: `${dayMonth(day)}: ${closed ? NO_SCHOOL().toLowerCase() : `${SPECIAL().toLowerCase()} ${xs}–${xe}`}`, undo: ex0 ? async () => {
-      if (ex0.day !== day) await supabase.from("schedule_exceptions").delete().eq("org_id", org.id).eq("day", day);
-      if (await save(supabase.from("schedule_exceptions").upsert({ org_id: org.id, day: ex0.day, closed: ex0.closed, start_time: ex0.start_time, end_time: ex0.end_time, note: ex0.note }, { onConflict: "org_id,day" }))) toast({ text: L("Changes undone", "Dəyişikliklər geri alındı", "Изменения отменены") });
+      if (ex0.day !== day) await db.from("schedule_exceptions").delete().eq("org_id", org.id).eq("day", day);
+      if (await save(db.from("schedule_exceptions").upsert({ org_id: org.id, day: ex0.day, closed: ex0.closed, start_time: ex0.start_time, end_time: ex0.end_time, note: ex0.note }, { onConflict: "org_id,day" }))) toast({ text: L("Changes undone", "Dəyişikliklər geri alındı", "Изменения отменены") });
     } : async () => {
-      if (await save(supabase.from("schedule_exceptions").delete().eq("org_id", org.id).eq("day", day))) toast({ text: REMOVED_AGAIN() });
+      if (await save(db.from("schedule_exceptions").delete().eq("org_id", org.id).eq("day", day))) toast({ text: REMOVED_AGAIN() });
     } });
   }
   async function removeDay() {
     if (!ex0) return;
-    if (!(await save(supabase.from("schedule_exceptions").delete().eq("id", ex0.id)))) return;
+    if (!(await save(db.from("schedule_exceptions").delete().eq("id", ex0.id)))) return;
     onClose();
     toast({ text: L(`${dayMonth(ex0.day)} back to normal hours`, `${dayMonth(ex0.day)} adi saatlara qayıtdı`, `${dayMonth(ex0.day)}: снова обычные часы`), undo: async () => {
-      if (await save(supabase.from("schedule_exceptions").upsert({ org_id: org.id, day: ex0.day, closed: ex0.closed, start_time: ex0.start_time, end_time: ex0.end_time, note: ex0.note }, { onConflict: "org_id,day" }))) toast({ text: L("Restored", "Bərpa olundu", "Восстановлено") });
+      if (await save(db.from("schedule_exceptions").upsert({ org_id: org.id, day: ex0.day, closed: ex0.closed, start_time: ex0.start_time, end_time: ex0.end_time, note: ex0.note }, { onConflict: "org_id,day" }))) toast({ text: L("Restored", "Bərpa olundu", "Восстановлено") });
     } });
   }
   async function saveBlock(e: React.FormEvent) {

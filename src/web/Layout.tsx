@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Wordmark } from "../components/Logo";
 import { useAuth, isPanelRole, dashboardPath } from "../lib/auth";
-import { supabase } from "../lib/supabase";
+import { db } from "../lib/data";
 import { storedTheme } from "../lib/motion";
 import { Ico } from "../site/mocks";
 import { L, LANGS, useLang, useT } from "../site/i18n";
@@ -97,7 +97,7 @@ export function Faq({ items }: { items: [string, ReactNode][] }) {
   );
 }
 
-/* ---------- Forms: both go to the TopGuard team (request_meeting, stored and emailed to the owner) ---------- */
+/* ---------- Forms: both go to the TopGuard team (they open the visitor's email app with the message ready to send) ---------- */
 type Audience = "family" | "school" | "university" | "industrial" | "investor";
 const audiences = (): { id: Audience; title: string; sub: string; color: string }[] => [
   { id: "family", title: L("A family", "Ailə", "Семья"), sub: L("Questions about the family app", "Ailə tətbiqi ilə bağlı suallar", "Вопросы о семейном приложении"), color: "#F0483E" },
@@ -167,7 +167,7 @@ export function InviteForm() {
     if (name.trim().length < 2) { setError(t("Please write your name (at least 2 letters).", "Adınızı yazın (ən azı 2 hərf).", "Напишите имя (не меньше 2 букв).")); return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) { setError(t("Please write a valid email address, like you@example.com.", "Düzgün e-poçt ünvanı yazın, məsələn you@example.com.", "Укажите правильный адрес, например you@example.com.")); return; }
     setBusy(true);
-    const { error } = await supabase.rpc("request_meeting", { p_name: name, p_email: email, p_organization: "", p_org_type: "family",
+    const { error } = await db.rpc("request_meeting", { p_name: name, p_email: email, p_organization: "", p_org_type: "family",
       p_role: "Parent", p_size: null, p_preferred: null, p_message: "Family test invite (home page)" + (ages.trim() ? ` · children: ${ages.trim()}` : ""), p_website: hp || null });
     setBusy(false);
     if (error) setError(friendly(error.message)); else setDone(true);
@@ -175,8 +175,8 @@ export function InviteForm() {
   if (done) return (
     <div className="mx-invite-done" role="status">
       <span className="mx-sent-mark" style={{ width: 36, height: 36 }}><Check s={18} /></span>
-      <div><b>{t(`Thanks, ${name.split(" ")[0]}. You're on the list.`, `Təşəkkürlər, ${name.split(" ")[0]}. Siyahıdasınız.`, `Спасибо, ${name.split(" ")[0]}! Вы в списке.`)}</b>
-        <p className="mx-muted mx-small">{t(`We'll email ${email} when a place in the family test opens.`, `Ailə testində yer açılanda ${email} ünvanına yazacağıq.`, `Мы напишем на ${email}, когда освободится место в семейном тесте.`)}</p></div>
+      <div><b>{t("One more step.", "Daha bir addım.", "Ещё один шаг.")}</b>
+        <p className="mx-muted mx-small">{t("Your email app opened with your message. Press Send there to reach us.", "E-poçt tətbiqiniz mesajla açıldı. Bizə çatması üçün orada Göndər düyməsini basın.", "Открылось ваше почтовое приложение с готовым письмом. Нажмите «Отправить», чтобы оно дошло до нас.")}</p></div>
     </div>
   );
   return (
@@ -206,7 +206,7 @@ export function ContactForm({ initial = "family" }: { initial?: Audience }) {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setError(null);
-    const { error } = await supabase.rpc("request_meeting", {
+    const { error } = await db.rpc("request_meeting", {
       p_name: f.name, p_email: f.email, p_organization: f.org, p_org_type: isInvestor ? "other" : aud,
       p_role: (isInvestor ? `Investor${f.role ? " · " + f.role : ""}` : f.role) || null, p_size: f.size || null,
       p_preferred: f.preferred || null, p_message: (isInvestor ? "[Investor] " : "") + (f.message || "") || null, p_website: f.hp || null,
@@ -234,8 +234,8 @@ export function ContactForm({ initial = "family" }: { initial?: Audience }) {
         {done ? (
           <div className="mx-sent" role="status">
             <span className="mx-sent-mark" aria-hidden="true"><Check s={24} /></span>
-            <h3>{t(`Thanks, ${f.name.split(" ")[0]}. Your request is in.`, `Təşəkkürlər, ${f.name.split(" ")[0]}. Sorğunuz alındı.`, `Спасибо, ${f.name.split(" ")[0]}! Запрос получен.`)}</h3>
-            <p className="mx-muted">{t("We'll write to", "Cavabı bu ünvana yazacağıq:", "Мы напишем на")} <b>{f.email}</b>. {t("You can reply to that email with anything you'd like us to know first.", "Əvvəlcədən bilməyimizi istədiyiniz hər şeyi həmin məktuba cavab olaraq yaza bilərsiniz.", "В ответ на это письмо можно написать всё, что нам стоит знать заранее.")}</p>
+            <h3>{t("One more step.", "Daha bir addım.", "Ещё один шаг.")}</h3>
+            <p className="mx-muted">{t("Your email app opened with your message. Press Send there to reach us.", "E-poçt tətbiqiniz mesajla açıldı. Bizə çatması üçün orada Göndər düyməsini basın.", "Открылось ваше почтовое приложение с готовым письмом. Нажмите «Отправить», чтобы оно дошло до нас.")}</p>
             <button type="button" className="mx-btn ghost sm" onClick={() => { setDone(false); setF({ ...f, message: "" }); }}>{t("Send another request", "Başqa sorğu göndər", "Отправить ещё запрос")}</button>
           </div>
         ) : (

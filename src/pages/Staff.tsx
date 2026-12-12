@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { L } from "../site/i18n";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { useOrg } from "./SchoolLayout";
 import { useAuth } from "../lib/auth";
@@ -21,7 +21,7 @@ export function Staff() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok?: string; error?: string }>({});
   const { data, error, reload } = useAsync(async () =>
-    check(await supabase.rpc("org_staff", { p_org: org.id })) as Member[], [org.id]);
+    check(await db.rpc("org_staff", { p_org: org.id })) as Member[], [org.id]);
   const roleName = (r: StaffRole) => staffRoleName(r, org.edu_type) ?? r;
   // Only the principal (or the platform owner) adds, changes or removes the principal and IT admins.
   // An IT admin may add the first principal when the school has none yet. The server enforces the same rules.
@@ -32,14 +32,14 @@ export function Staff() {
   const choices = STAFF_ROLES.filter(canGive);
 
   async function sendCode(addr: string) {
-    const { error } = await supabase.auth.signInWithOtp({
+    const { error } = await db.auth.signInWithOtp({
       email: addr.trim().toLowerCase(), options: { shouldCreateUser: true, emailRedirectTo: window.location.origin } });
     return error?.message;
   }
 
   async function invite(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setMsg({});
-    const { data: result, error } = await supabase.rpc("invite_staff",
+    const { data: result, error } = await db.rpc("invite_staff",
       { p_org: org.id, p_email: email, p_role: role, p_full_name: name || null, p_phone: phone || null });
     if (error) { setBusy(false); return setMsg({ error: error.message }); }
     const mailErr = await sendCode(email);
@@ -57,7 +57,7 @@ export function Staff() {
   async function changeRole(m: Member, r: StaffRole) {
     if (!m.id || r === m.role) return;
     if (!confirm(L(`Make ${m.full_name || m.email} ${roleName(r)}?`, `${m.full_name || m.email} üçün rol: ${roleName(r)}?`, `Назначить ${m.full_name || m.email}: ${roleName(r)}?`) + `\n\n${STAFF_ROLE_DETAIL[r]}`)) return reload();
-    const { error } = await supabase.rpc("set_staff_role", { p_profile: m.id, p_role: r });
+    const { error } = await db.rpc("set_staff_role", { p_profile: m.id, p_role: r });
     if (error) setMsg({ error: error.message }); else setMsg({ ok: L(`${m.full_name || m.email} is now ${roleName(r)}.`, `${m.full_name || m.email} indi: ${roleName(r)}.`, `${m.full_name || m.email} теперь: ${roleName(r)}.`) });
     reload();
   }
@@ -66,13 +66,13 @@ export function Staff() {
     const who = m.full_name || m.email;
     if (m.status === "invited") {
       if (!confirm(L(`Cancel the invitation for ${who}?`, `${who} üçün dəvət ləğv edilsin?`, `Отменить приглашение для ${who}?`))) return;
-      const { error } = await supabase.rpc("cancel_staff_invite", { p_org: org.id, p_email: m.email });
+      const { error } = await db.rpc("cancel_staff_invite", { p_org: org.id, p_email: m.email });
       if (error) return setMsg({ error: error.message });
     } else {
       if (!confirm(L(`Remove ${who} from ${org.name}? They lose access to the panel and TopGuard Admin. Classes they lead keep their students but have no teacher until you assign one.`,
         `${who} ${org.name} heyətindən çıxarılsın? Panelə və TopGuard Admin-ə girişi itəcək. Rəhbərlik etdiyi siniflər şagirdlərini saxlayır, amma yeni müəllim təyin edilənə qədər müəllimsiz qalır.`,
         `Убрать ${who} из ${org.name}? Доступ к панели и TopGuard Admin будет закрыт. Ученики в его классах останутся, но без учителя, пока вы не назначите нового.`))) return;
-      const { error } = await supabase.rpc("remove_staff", { p_profile: m.id });
+      const { error } = await db.rpc("remove_staff", { p_profile: m.id });
       if (error) return setMsg({ error: error.message });
     }
     setMsg({ ok: L(`${who} removed.`, `${who} çıxarıldı.`, `${who} удалён.`) }); reload();

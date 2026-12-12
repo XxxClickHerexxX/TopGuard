@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { L } from "../site/i18n";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { when } from "../lib/format";
 import { useOrg } from "./SchoolLayout";
@@ -23,7 +23,7 @@ export function Violations() {
   const [error2, setError2] = useState<string | null>(null);
 
   const { data, error, reload } = useAsync(async () => {
-    let q = supabase.from("violations")
+    let q = db.from("violations")
       .select("*,student:profiles!violations_student_id_fkey(email,full_name,parent_name,parent_phone)")
       .eq("org_id", org.id).order("recorded_at", { ascending: false }).limit(300);
     if (type) q = q.eq("type", type);
@@ -36,7 +36,7 @@ export function Violations() {
 
   async function move(v: Row, next: ViolationStatus) {
     setBusy(v.id); setError2(null);
-    const { error } = await supabase.rpc("set_violation_status", { p_violation: v.id, p_status: next, p_note: notes[v.id] ?? null });
+    const { error } = await db.rpc("set_violation_status", { p_violation: v.id, p_status: next, p_note: notes[v.id] ?? null });
     setBusy(null);
     if (error) setError2(error.message); else { setNotes({ ...notes, [v.id]: "" }); reload(); }
   }

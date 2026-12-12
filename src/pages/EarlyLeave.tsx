@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { L, locale, tri } from "../site/i18n";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { useOrg } from "./SchoolLayout";
 import { PageHeader } from "../components/Help";
@@ -33,13 +33,13 @@ export function EarlyLeave() {
   const [msg, setMsg] = useState<{ ok?: string; error?: string }>({});
   const [busy, setBusy] = useState(false);
   const { data, error, reload } = useAsync(async () =>
-    check(await supabase.rpc("staff_early_leaves", { p_org: org.id })) as Pass[], [org.id], 10_000);
+    check(await db.rpc("staff_early_leaves", { p_org: org.id })) as Pass[], [org.id], 10_000);
 
   const t = (iso: string | null) => iso ? new Date(iso).toLocaleTimeString(locale(), { timeZone: org.timezone, hour: "numeric", minute: "2-digit" }) : "—";
 
   async function lookup(raw: string) {
     setMsg({}); setFound(null);
-    const { data, error } = await supabase.rpc("early_leave_lookup", { p_code: raw });
+    const { data, error } = await db.rpc("early_leave_lookup", { p_code: raw });
     if (error) return setMsg({ error: error.message });
     setFound(data as Pass); setNote("");
   }
@@ -51,7 +51,7 @@ export function EarlyLeave() {
   async function decide(approve: boolean) {
     if (!found) return;
     setBusy(true);
-    const { data, error } = await supabase.rpc("early_leave_decide", { p_pass: found.id, p_approve: approve, p_note: note || null });
+    const { data, error } = await db.rpc("early_leave_decide", { p_pass: found.id, p_approve: approve, p_note: note || null });
     setBusy(false);
     if (error) return setMsg({ error: error.message });
     const who = found.student?.name ?? L("The student", "Şagird", "Ученик");

@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { L, locale } from "../site/i18n";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { when } from "../lib/format";
 import { loadLive, schoolClock, initialsOf, STATE_LABEL, type LiveStudent } from "../lib/live";
@@ -24,17 +24,17 @@ export function Overview() {
     const count = async (q: PromiseLike<{ count: number | null }>) => (await q).count ?? 0;
     // Group mode: lesson times live on each class/group instead of the school-wide weekly hours.
     const hours = org.schedule_by_group
-      ? await count(supabase.from("class_schedule_blocks").select("id,classes!inner(org_id)", { count: "exact", head: true }).eq("classes.org_id", org.id))
-      : await count(supabase.from("schedule_blocks").select("id", { count: "exact", head: true }).eq("org_id", org.id));
-    const apps = await count(supabase.from("school_apps").select("id", { count: "exact", head: true }).eq("org_id", org.id));
-    const recent = check(await supabase.from("violations").select("id,type,occurred_at,status,student:profiles!violations_student_id_fkey(email,full_name)")
+      ? await count(db.from("class_schedule_blocks").select("id,classes!inner(org_id)", { count: "exact", head: true }).eq("classes.org_id", org.id))
+      : await count(db.from("schedule_blocks").select("id", { count: "exact", head: true }).eq("org_id", org.id));
+    const apps = await count(db.from("school_apps").select("id", { count: "exact", head: true }).eq("org_id", org.id));
+    const recent = check(await db.from("violations").select("id,type,occurred_at,status,student:profiles!violations_student_id_fkey(email,full_name)")
       .eq("org_id", org.id).order("recorded_at", { ascending: false }).limit(5)) as unknown as
       { id: string; type: IssueType; occurred_at: string; status: string; student: { email: string; full_name: string | null } | null }[];
     // The school day at a glance (each part is optional: older servers or roles without access just leave it out).
-    const roster = await supabase.rpc("staff_students", { p_org: org.id, p_class: null });
-    const notices = await supabase.rpc("panel_notices", { p_org: org.id });
-    const chats = await supabase.rpc("school_chat_v2", { p_org: org.id });
-    const reports = await supabase.rpc("school_chat_reports_list", { p_org: org.id });
+    const roster = await db.rpc("staff_students", { p_org: org.id, p_class: null });
+    const notices = await db.rpc("panel_notices", { p_org: org.id });
+    const chats = await db.rpc("school_chat_v2", { p_org: org.id });
+    const reports = await db.rpc("school_chat_reports_list", { p_org: org.id });
     return { live, hours, apps, recent,
       roster: (roster.error ? null : roster.data) as StaffStudent[] | null,
       notices: ((notices.error ? [] : notices.data) as PanelNotice[]).slice(0, 3),

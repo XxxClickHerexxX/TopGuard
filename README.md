@@ -16,8 +16,7 @@ npm install        # first time only
 npm run dev        # then open the address it prints
 ```
 
-The app reads `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` from `.env` in the folder **above** this one (see `vite.config.ts`).
-`.env` is never committed. The build refuses to expose any secret key to the browser.
+The site needs no settings and no keys. The school panel shows an example school (`src/lib/data.ts`) until it is connected to the Top Guard server.
 
 ## Check it
 
@@ -31,5 +30,5 @@ npm run build      # production build into dist/
 - `src/web/`: the website pages, layout, header, footer and styles (`pro.css` loads last).
 - `src/site/`: language switch (`i18n.ts`), legal pages, shared website parts.
 - `src/pages/`: the admin panel and login pages.
-- `src/lib/`: sign-in and the Supabase client.
+- `src/lib/`: sign-in and the example school data (`data.ts`).
 - `public/app/shots/{en,az,ru}/`: app screenshots shown on the website.

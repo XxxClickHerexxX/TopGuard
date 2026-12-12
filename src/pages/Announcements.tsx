@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { L } from "../site/i18n";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { when } from "../lib/format";
 import { useOrg } from "./SchoolLayout";
@@ -16,18 +16,18 @@ export function Announcements() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok?: string; error?: string }>({});
   const { data, reload } = useAsync(async () =>
-    check(await supabase.from("announcements").select("id,title,body,created_at,push_status,push_sent").eq("org_id", org.id)
+    check(await db.from("announcements").select("id,title,body,created_at,push_status,push_sent").eq("org_id", org.id)
       .order("created_at", { ascending: false }).limit(50)) as Ann[], [org.id]);
 
   async function send(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true); setMsg({});
     // 1) Save it: students see it in the app right away.
-    const { data: ann, error } = await supabase.rpc("post_announcement_for", { p_org: org.id, p_title: title, p_body: body });
+    const { data: ann, error } = await db.rpc("post_announcement_for", { p_org: org.id, p_title: title, p_body: body });
     if (error) { setBusy(false); return setMsg({ error: error.message }); }
     // 2) Try to also send a phone notification (works once Apple push keys are set up).
     let pushNote = "";
-    const { data: r, error: pushErr } = await supabase.functions.invoke("announce", { body: { announcement_id: (ann as { id: string }).id } });
+    const { data: r, error: pushErr } = await db.functions.invoke("announce", { body: { announcement_id: (ann as { id: string }).id } });
     if (!pushErr && r?.push === "sent") pushNote = L(` A notification was sent to ${r.sent} phone${r.sent === 1 ? "" : "s"}.`, ` ${r.sent} telefona bildiriş göndərildi.`, ` Уведомление отправлено на телефоны: ${r.sent}.`);
     else pushNote = L(" Phone notifications aren't switched on yet, so students will see it when they open TopGuard.", " Telefon bildirişləri hələ qoşulmayıb, şagirdlər bunu TopGuard-ı açanda görəcək.", " Уведомления на телефоны ещё не включены, ученики увидят это, когда откроют TopGuard.");
     setBusy(false);
@@ -39,7 +39,7 @@ export function Announcements() {
     if (!confirm(L(`Delete the announcement "${a.title}"? It disappears from students' phones right away. Notifications already delivered stay on their lock screen.`,
       `"${a.title}" elanı silinsin? O, şagirdlərin telefonlarından dərhal yox olacaq. Artıq çatdırılmış bildirişlər kilid ekranında qalır.`,
       `Удалить объявление «${a.title}»? Оно сразу исчезнет с телефонов учеников. Уже доставленные уведомления останутся на экране блокировки.`))) return;
-    const { error } = await supabase.from("announcements").delete().eq("id", a.id);
+    const { error } = await db.from("announcements").delete().eq("id", a.id);
     if (error) setMsg({ error: error.message }); else { setMsg({ ok: L("Announcement deleted.", "Elan silindi.", "Объявление удалено.") }); reload(); }
   }
 

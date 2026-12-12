@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { L } from "../site/i18n";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { useOrg } from "./SchoolLayout";
 import { PageHeader, Help } from "../components/Help";
@@ -27,13 +27,13 @@ export function Apps() {
   const [url, setUrl] = useState("https://");
   const [msg, setMsg] = useState<{ ok?: string; error?: string }>({});
   const { data: apps, reload } = useAsync(async () =>
-    check(await supabase.from("school_apps").select("*").eq("org_id", org.id).order("position").order("name")) as SchoolApp[], [org.id]);
+    check(await db.from("school_apps").select("*").eq("org_id", org.id).order("position").order("name")) as SchoolApp[], [org.id]);
 
   async function saveAllowed(list: string[]) {
     setMsg({});
-    const { error } = await supabase.from("organizations").update({ allowed_app_names: list }).eq("id", org.id);
+    const { error } = await db.from("organizations").update({ allowed_app_names: list }).eq("id", org.id);
     if (error) return setMsg({ error: error.message });
-    const { data } = await supabase.from("organizations").select("allowed_app_names").eq("id", org.id).single();
+    const { data } = await db.from("organizations").select("allowed_app_names").eq("id", org.id).single();
     setAllowed((data as { allowed_app_names: string[] }).allowed_app_names); org.refresh(); syncPhones(org.id, "apps");
     setMsg({ ok: L("Allowed apps saved. Students will be asked to pick exactly these during setup.", "İcazəli tətbiqlər saxlanıldı. Quraşdırma zamanı şagirdlərdən məhz bunları seçmək istəniləcək.", "Разрешённые приложения сохранены. При настройке ученики выберут именно их.") });
   }
@@ -41,16 +41,16 @@ export function Apps() {
     setMsg({});
     const clean = u.trim();
     if (!/^https:\/\/[^\s/$.?#].[^\s]*$/i.test(clean)) return setMsg({ error: L("The address must start with https:// — for example https://www.desmos.com/calculator", "Ünvan https:// ilə başlamalıdır, məsələn https://www.desmos.com/calculator", "Адрес должен начинаться с https://, например https://www.desmos.com/calculator") });
-    const { error } = await supabase.from("school_apps").insert({ org_id: org.id, name: n.trim(), url: clean, color, position: apps?.length ?? 0 });
+    const { error } = await db.from("school_apps").insert({ org_id: org.id, name: n.trim(), url: clean, color, position: apps?.length ?? 0 });
     if (error) return setMsg({ error: error.message });
     setName(""); setUrl("https://"); reload(); syncPhones(org.id, "apps"); setMsg({ ok: L(`${n} added. Students see it in the Apps tab right away.`, `${n} əlavə olundu. Şagirdlər onu dərhal Tətbiqlər bölməsində görəcək.`, `${n} добавлено. Ученики сразу увидят его во вкладке «Приложения».`) });
   }
   async function toggle(a: SchoolApp) {
-    await supabase.from("school_apps").update({ enabled: !a.enabled }).eq("id", a.id); reload(); syncPhones(org.id, "apps");
+    await db.from("school_apps").update({ enabled: !a.enabled }).eq("id", a.id); reload(); syncPhones(org.id, "apps");
   }
   async function remove(a: SchoolApp) {
     if (!confirm(L(`Remove ${a.name} from the Apps tab?`, `${a.name} Tətbiqlər bölməsindən çıxarılsın?`, `Убрать ${a.name} из вкладки «Приложения»?`))) return;
-    await supabase.from("school_apps").delete().eq("id", a.id); reload(); syncPhones(org.id, "apps");
+    await db.from("school_apps").delete().eq("id", a.id); reload(); syncPhones(org.id, "apps");
   }
 
   const existing = new Set((apps ?? []).map((a) => a.url));

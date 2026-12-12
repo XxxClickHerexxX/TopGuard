@@ -1,15 +1,15 @@
 import { Link } from "react-router-dom";
 import { L } from "../site/i18n";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { EDU_TYPE_NAME, type Organization } from "../lib/types";
 import { PageHeader } from "../components/Help";
 
 export function Schools() {
   const { data, error, loading } = useAsync(async () => {
-    const orgs = check(await supabase.from("organizations").select("*").order("name")) as Organization[];
-    const students = check(await supabase.from("profiles").select("org_id").eq("role", "student")) as { org_id: string }[];
-    const admins = check(await supabase.from("profiles").select("org_id").in("role", ["admin", "principal"])) as { org_id: string }[];
+    const orgs = check(await db.from("organizations").select("*").order("name")) as Organization[];
+    const students = check(await db.from("profiles").select("org_id").eq("role", "student")) as { org_id: string }[];
+    const admins = check(await db.from("profiles").select("org_id").in("role", ["admin", "principal"])) as { org_id: string }[];
     const count = (rows: { org_id: string }[], id: string) => rows.filter((r) => r.org_id === id).length;
     return orgs.map((o) => ({ ...o, students: count(students, o.id), admins: count(admins, o.id) }));
   }, []);

@@ -1,4 +1,4 @@
-import { supabase, check } from "./supabase";
+import { db, check } from "./data";
 import { ago } from "./format";
 import { L, locale, tri } from "../site/i18n";
 import type { Device, IssueType, Organization } from "./types";
@@ -71,12 +71,12 @@ export const initialsOf = (name: string) =>
 export async function loadLive(org: Organization): Promise<LiveSchool> {
   const clock = schoolClock(org.timezone);
   const [studentsRes, devicesRes, issuesRes, classesRes, blocksRes, exRes] = await Promise.all([
-    supabase.from("profiles").select("id,email,full_name").eq("org_id", org.id).eq("role", "student").is("removed_at", null).order("full_name"),
-    supabase.from("devices").select("*").eq("org_id", org.id).in("status", ["approved", "pending"]),
-    supabase.from("open_issues").select("student_id,type,deadline_at").eq("org_id", org.id).is("resolved_at", null).is("violation_id", null),
-    supabase.from("classes").select("id,name,kind,subject,teacher:profiles!classes_teacher_id_fkey(full_name,email)").eq("org_id", org.id).order("name"),
-    supabase.from("schedule_blocks").select("weekday,start_time,end_time").eq("org_id", org.id).eq("weekday", clock.weekday).order("start_time"),
-    supabase.from("schedule_exceptions").select("day,closed,start_time,end_time").eq("org_id", org.id).eq("day", clock.date),
+    db.from("profiles").select("id,email,full_name").eq("org_id", org.id).eq("role", "student").is("removed_at", null).order("full_name"),
+    db.from("devices").select("*").eq("org_id", org.id).in("status", ["approved", "pending"]),
+    db.from("open_issues").select("student_id,type,deadline_at").eq("org_id", org.id).is("resolved_at", null).is("violation_id", null),
+    db.from("classes").select("id,name,kind,subject,teacher:profiles!classes_teacher_id_fkey(full_name,email)").eq("org_id", org.id).order("name"),
+    db.from("schedule_blocks").select("weekday,start_time,end_time").eq("org_id", org.id).eq("weekday", clock.weekday).order("start_time"),
+    db.from("schedule_exceptions").select("day,closed,start_time,end_time").eq("org_id", org.id).eq("day", clock.date),
   ]);
   const students = check(studentsRes) as { id: string; email: string; full_name: string | null }[];
   const devices = check(devicesRes) as Device[];
@@ -86,7 +86,7 @@ export async function loadLive(org: Organization): Promise<LiveSchool> {
   const blocks = check(blocksRes) as { start_time: string; end_time: string }[];
   const exception = (check(exRes) as { closed: boolean; start_time: string | null; end_time: string | null }[])[0];
   const members = classes.length
-    ? check(await supabase.from("class_members").select("class_id,student_id").in("class_id", classes.map((c) => c.id))) as { class_id: string; student_id: string }[]
+    ? check(await db.from("class_members").select("class_id,student_id").in("class_id", classes.map((c) => c.id))) as { class_id: string; student_id: string }[]
     : [];
 
   // Today's hours (a special day replaces the weekly hours).

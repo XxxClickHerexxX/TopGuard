@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { L } from "../site/i18n";
 import { Link } from "react-router-dom";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { useAuth } from "../lib/auth";
 import { useOrg } from "./SchoolLayout";
@@ -22,22 +22,22 @@ export function Teaching() {
   const [phone, setPhone] = useState(profile?.phone ?? "");
   const [msg, setMsg] = useState<{ ok?: string; error?: string }>({});
   const t = terms(org.edu_type);
-  const { data, error } = useAsync(async () => check(await supabase.rpc("my_teaching")) as MyClass[], [org.id], 30_000);
+  const { data, error } = useAsync(async () => check(await db.rpc("my_teaching")) as MyClass[], [org.id], 30_000);
   // Today at a glance for this teacher's own students (the server returns only students they teach).
-  const today = useAsync(async () => check(await supabase.rpc("staff_students", { p_org: org.id, p_class: null })) as StaffStudent[], [org.id], 30_000);
+  const today = useAsync(async () => check(await db.rpc("staff_students", { p_org: org.id, p_class: null })) as StaffStudent[], [org.id], 30_000);
 
   useEffect(() => { setPhone(profile?.phone ?? ""); }, [profile?.phone]);
 
   async function toggle(c: MyClass) {
     if (open === c.id) { setOpen(null); return; }
     setOpen(c.id); setRoster(null);
-    const { data: rows, error } = await supabase.rpc("class_roster", { p_class: c.id });
+    const { data: rows, error } = await db.rpc("class_roster", { p_class: c.id });
     if (error) setMsg({ error: error.message }); else setRoster(rows as RosterRow[]);
   }
 
   async function savePhone(e: React.FormEvent) {
     e.preventDefault(); setMsg({});
-    const { error } = await supabase.rpc("set_my_phone", { p_phone: phone });
+    const { error } = await db.rpc("set_my_phone", { p_phone: phone });
     if (error) return setMsg({ error: error.message });
     setMsg({ ok: L("Phone number saved.", "Telefon nömrəsi saxlanıldı.", "Номер телефона сохранён.") }); reloadProfile();
   }

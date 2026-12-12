@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { L, locale } from "../site/i18n";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { useAuth } from "../lib/auth";
 import { useOrg } from "./SchoolLayout";
@@ -57,10 +57,10 @@ export function Chats() {
   const [params, setParams] = useSearchParams();
   const tab = params.get("tab") === "reports" ? "reports" : "chats";
   const list = useAsync(async () => {
-    const o = check(await supabase.rpc("school_chat_v2", { p_org: org.id })) as ChatList;
+    const o = check(await db.rpc("school_chat_v2", { p_org: org.id })) as ChatList;
     return o;
   }, [org.id], 15_000);
-  const reports = useAsync(async () => check(await supabase.rpc("school_chat_reports_list", { p_org: org.id })) as Report[], [org.id], 30_000);
+  const reports = useAsync(async () => check(await db.rpc("school_chat_reports_list", { p_org: org.id })) as Report[], [org.id], 30_000);
   const threads = list.data?.threads ?? [];
   const [openId, setOpenId] = useState<string | null>(params.get("chat"));
   const [starting, setStarting] = useState(false);
@@ -141,7 +141,7 @@ function ThreadPane({ t, me, orgId, onChange, onLeft }: { t: Thread; me: string;
   const lastCount = useRef(0);
 
   async function load() {
-    const { data, error } = await supabase.rpc("school_chat_thread", { p_thread: t.thread, p_after: null, p_org: orgId });
+    const { data, error } = await db.rpc("school_chat_thread", { p_thread: t.thread, p_after: null, p_org: orgId });
     if (error) return setErr(error.message);
     const d = data as { messages: Msg[]; room: Room };
     setMsgs(d.messages); setRoom(d.room); setErr(null);
@@ -159,29 +159,29 @@ function ThreadPane({ t, me, orgId, onChange, onLeft }: { t: Thread; me: string;
     e.preventDefault();
     if (!text.trim()) return;
     setBusy(true);
-    const { error } = await supabase.rpc("school_chat_send_v3", { p_thread: t.thread, p_body: text, p_org: orgId });
+    const { error } = await db.rpc("school_chat_send_v3", { p_thread: t.thread, p_body: text, p_org: orgId });
     setBusy(false);
     if (error) return setErr(error.message);
     setText(""); load(); onChange();
   }
   async function remove(m: Msg) {
     if (!confirm(L("Remove this message for everyone? It shows as “Removed by the school”.", "Bu mesaj hamı üçün silinsin? “Məktəb tərəfindən silindi” kimi görünəcək.", "Удалить это сообщение для всех? Оно будет показано как «Удалено школой».")) ) return;
-    const { error } = await supabase.rpc("school_chat_remove", { p_id: m.id });
+    const { error } = await db.rpc("school_chat_remove", { p_id: m.id });
     if (error) setErr(error.message); else load();
   }
   async function pin(m: Msg) {
-    const { error } = await supabase.rpc("school_chat_pin", { p_id: m.id, p_on: !m.pinned });
+    const { error } = await db.rpc("school_chat_pin", { p_id: m.id, p_on: !m.pinned });
     if (error) setErr(error.message); else load();
   }
   async function setting(patch: Partial<Pick<Room, "students_write" | "quiet_in_lessons" | "students_media">>) {
-    const { error } = await supabase.rpc("school_chat_set_room", { p_thread: t.thread, p_students_write: patch.students_write ?? null,
+    const { error } = await db.rpc("school_chat_set_room", { p_thread: t.thread, p_students_write: patch.students_write ?? null,
       p_quiet_in_lessons: patch.quiet_in_lessons ?? null, p_students_media: patch.students_media ?? null });
     if (error) setErr(error.message); else { load(); onChange(); }
   }
 
   async function leave() {
     if (!confirm(L("Leave this group? You won't see its messages any more.", "Bu qrupdan çıxılsın? Mesajlarını artıq görməyəcəksiniz.", "Выйти из группы? Вы больше не увидите её сообщения."))) return;
-    const { error } = await supabase.rpc("school_chat_leave", { p_thread: t.thread });
+    const { error } = await db.rpc("school_chat_leave", { p_thread: t.thread });
     if (error) setErr(error.message); else onLeft();
   }
 
@@ -318,17 +318,17 @@ function groupByDay(msgs: Msg[]): [string, Msg[]][] {
 function Reports({ orgId, data, error, reload, isLead, settings, onSettings }: { orgId: string; data: Report[] | null | undefined;
   error: string | null | undefined; reload: () => void; isLead: boolean; settings?: ChatList["settings"]; onSettings: () => void }) {
   const [msg, setMsg] = useState<string | null>(null);
-  const bans = useAsync(async () => isLead ? check(await supabase.rpc("school_chat_bans_list", { p_org: orgId })) as { id: string; name: string; since: string }[] : [], [orgId, isLead]);
+  const bans = useAsync(async () => isLead ? check(await db.rpc("school_chat_bans_list", { p_org: orgId })) as { id: string; name: string; since: string }[] : [], [orgId, isLead]);
   async function act(r: Report, action: "remove" | "dismiss" | "ban") {
     if (action === "ban" && !confirm(L(`Remove the message and stop ${r.sender_name} from writing in chats? They can still read. You can undo this below.`,
       `Mesaj silinsin və ${r.sender_name} söhbətlərdə yaza bilməsin? Oxuya biləcək. Bunu aşağıda geri qaytara bilərsiniz.`,
       `Удалить сообщение и запретить ${r.sender_name} писать в чатах? Читать можно. Это можно отменить ниже.`))) return;
-    const { error } = await supabase.rpc("school_chat_moderate", { p_message: r.message_id, p_action: action });
+    const { error } = await db.rpc("school_chat_moderate", { p_message: r.message_id, p_action: action });
     setMsg(error ? error.message : null);
     reload(); bans.reload();
   }
   async function unban(id: string) {
-    const { error } = await supabase.rpc("school_chat_set_ban", { p_org: orgId, p_user: id, p_on: false });
+    const { error } = await db.rpc("school_chat_set_ban", { p_org: orgId, p_user: id, p_on: false });
     setMsg(error ? error.message : null); bans.reload();
   }
   if (missing(error ?? undefined)) return null;
@@ -400,7 +400,7 @@ function ChatRules({ orgId, s, onChange }: { orgId: string; s: NonNullable<ChatL
   const [err, setErr] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   async function save(patch: { p_private_chats?: boolean; p_quiet_from?: string; p_quiet_to?: string; p_quiet_off?: boolean }) {
-    const { error } = await supabase.rpc("school_chat_set_settings", { p_org: orgId, p_private_chats: null, p_quiet_from: null, p_quiet_to: null, p_quiet_off: false, ...patch });
+    const { error } = await db.rpc("school_chat_set_settings", { p_org: orgId, p_private_chats: null, p_quiet_from: null, p_quiet_to: null, p_quiet_off: false, ...patch });
     setErr(error ? error.message : null); setSaved(!error); onChange();
   }
   const quietOn = !!s.quiet_from && !!s.quiet_to;
@@ -430,7 +430,7 @@ function ChatRules({ orgId, s, onChange }: { orgId: string; s: NonNullable<ChatL
 }
 
 function usePeople(orgId: string) {
-  return useAsync(async () => check(await supabase.rpc("school_chat_people", { p_org: orgId })) as Person[], [orgId]);
+  return useAsync(async () => check(await db.rpc("school_chat_people", { p_org: orgId })) as Person[], [orgId]);
 }
 
 function PersonPicker({ people, chosen, onToggle, single }: { people: Person[]; chosen: Set<string>; onToggle: (p: Person) => void; single?: boolean }) {
@@ -486,8 +486,8 @@ function NewChat({ orgId, onCancel, onStarted }: { orgId: string; onCancel: () =
     setBusy(true); setErr(null);
     const ids = [...chosen];
     const res = mode === "direct"
-      ? await supabase.rpc("school_chat_start_direct", { p_user: ids[0], p_org: orgId })
-      : await supabase.rpc("school_chat_create_group", { p_title: name, p_members: ids, p_emoji: null, p_org: orgId });
+      ? await db.rpc("school_chat_start_direct", { p_user: ids[0], p_org: orgId })
+      : await db.rpc("school_chat_create_group", { p_title: name, p_members: ids, p_emoji: null, p_org: orgId });
     setBusy(false);
     if (res.error) return setErr(res.error.message);
     onStarted(res.data as string);
@@ -530,7 +530,7 @@ function GroupPeople({ t, orgId, onChange }: { t: Thread; orgId: string; onChang
   const [err, setErr] = useState<string | null>(null);
   async function toggle(p: Person) {
     const on = members.has(p.id);
-    const { error } = await supabase.rpc("school_chat_group_edit", { p_thread: t.thread, p_add: on ? [] : [p.id], p_remove: on ? [p.id] : [], p_title: null });
+    const { error } = await db.rpc("school_chat_group_edit", { p_thread: t.thread, p_add: on ? [] : [p.id], p_remove: on ? [p.id] : [], p_title: null });
     if (error) return setErr(error.message);
     setMembers((m) => { const n = new Set(m); if (on) n.delete(p.id); else n.add(p.id); return n; });
     onChange();

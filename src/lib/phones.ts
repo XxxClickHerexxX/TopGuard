@@ -1,4 +1,4 @@
-import { supabase } from "./supabase";
+import { db } from "./data";
 
 export type SyncReason = "schedule" | "settings" | "apps" | "device";
 
@@ -6,5 +6,5 @@ export type SyncReason = "schedule" | "settings" | "apps" | "device";
  *  Phones with the app open already got it instantly over the live connection; this reaches the rest.
  *  Best effort: never blocks or fails the save (works once Apple push is set up). */
 export function syncPhones(orgId: string, reason: SyncReason) {
-  supabase.functions.invoke("sync", { body: { org_id: orgId, reason } }).catch(() => undefined);
+  db.functions.invoke("sync", { body: { org_id: orgId, reason } }).catch(() => undefined);
 }

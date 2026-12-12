@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { L } from "../site/i18n";
-import { supabase } from "../lib/supabase";
+import { db } from "../lib/data";
 import { useAuth } from "../lib/auth";
 import { GeofenceMap, type Geofence } from "../components/GeofenceMap";
 import { hhmm } from "../lib/format";
@@ -20,7 +20,7 @@ export function Settings() {
 
   async function save() {
     setMsg({});
-    const { error } = await supabase.from("organizations").update({
+    const { error } = await db.from("organizations").update({
       geofence_radius_m: fence?.radius ?? org.geofence_radius_m,
       daily_check_time: useStart ? null : checkTime,
     }).eq("id", org.id);

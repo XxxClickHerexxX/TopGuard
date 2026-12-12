@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { L } from "../site/i18n";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { useOrg } from "./SchoolLayout";
 import { PageHeader, Help } from "../components/Help";
@@ -18,17 +18,17 @@ export function Teachers() {
   const [msg, setMsg] = useState<{ ok?: string; error?: string }>({});
   const [editing, setEditing] = useState<{ id: string; name: string; phone: string } | null>(null);
   const { data, error, reload } = useAsync(async () =>
-    check(await supabase.rpc("org_teachers", { p_org: org.id })) as TeacherRow[], [org.id]);
+    check(await db.rpc("org_teachers", { p_org: org.id })) as TeacherRow[], [org.id]);
 
   async function sendLink(addr: string) {
-    const { error } = await supabase.auth.signInWithOtp({
+    const { error } = await db.auth.signInWithOtp({
       email: addr.trim().toLowerCase(), options: { shouldCreateUser: true, emailRedirectTo: window.location.origin } });
     return error?.message;
   }
 
   async function invite(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setMsg({});
-    const { data: result, error } = await supabase.rpc("invite_teacher", { p_org: org.id, p_email: email, p_full_name: name || null, p_phone: phone || null });
+    const { data: result, error } = await db.rpc("invite_teacher", { p_org: org.id, p_email: email, p_full_name: name || null, p_phone: phone || null });
     if (error) { setBusy(false); return setMsg({ error: error.message }); }
     const mailErr = await sendLink(email);
     setBusy(false);
@@ -43,7 +43,7 @@ export function Teachers() {
 
   async function save() {
     if (!editing) return;
-    const { error } = await supabase.rpc("update_teacher", { p_profile: editing.id, p_full_name: editing.name, p_phone: editing.phone });
+    const { error } = await db.rpc("update_teacher", { p_profile: editing.id, p_full_name: editing.name, p_phone: editing.phone });
     if (error) return setMsg({ error: error.message });
     setEditing(null); setMsg({ ok: L("Saved.", "Yadda saxlanıldı.", "Сохранено.") }); reload();
   }
@@ -52,11 +52,11 @@ export function Teachers() {
     const who = t.full_name || t.email;
     if (t.status === "invited") {
       if (!confirm(L(`Cancel the invitation for ${who}?`, `${who} üçün dəvət ləğv edilsin?`, `Отменить приглашение для ${who}?`))) return;
-      const { error } = await supabase.rpc("cancel_teacher_invite", { p_org: org.id, p_email: t.email });
+      const { error } = await db.rpc("cancel_teacher_invite", { p_org: org.id, p_email: t.email });
       if (error) return setMsg({ error: error.message });
     } else {
       if (!confirm(L(`Remove ${who} as a teacher? Their classes keep their students but will have no teacher until you assign one. Notices they posted stay.`, `${who} müəllimlikdən çıxarılsın? Sinifləri şagirdlərini saxlayır, amma yeni müəllim təyin edilənə qədər müəllimsiz qalır. Yazdığı bildirişlər qalır.`, `Убрать ${who} из учителей? Ученики в классах останутся, но без учителя, пока вы не назначите нового. Уведомления останутся.`))) return;
-      const { error } = await supabase.rpc("remove_teacher", { p_profile: t.id });
+      const { error } = await db.rpc("remove_teacher", { p_profile: t.id });
       if (error) return setMsg({ error: error.message });
     }
     setMsg({ ok: L(`${who} removed.`, `${who} çıxarıldı.`, `${who} удалён.`) }); reload();

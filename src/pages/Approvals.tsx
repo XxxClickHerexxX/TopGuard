@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { L } from "../site/i18n";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { when } from "../lib/format";
 import { useOrg } from "./SchoolLayout";
@@ -15,7 +15,7 @@ interface LeaveRequest { id: string; student_name: string | null; student_email:
 function LeavingRequests({ orgId, timezone }: { orgId: string; timezone: string }) {
   const [msg, setMsg] = useState<{ ok?: string; error?: string }>({});
   const { data, reload } = useAsync(async () => {
-    const { data, error } = await supabase.rpc("school_leave_requests_list", { p_org: orgId });
+    const { data, error } = await db.rpc("school_leave_requests_list", { p_org: orgId });
     if (error) throw error;
     return (data ?? []) as LeaveRequest[];
   }, [orgId], 15_000);
@@ -24,7 +24,7 @@ function LeavingRequests({ orgId, timezone }: { orgId: string; timezone: string 
 
   async function decide(r: LeaveRequest, approve: boolean) {
     setMsg({});
-    const { error } = await supabase.rpc("decide_leave_school", { p_request_id: r.id, p_approve: approve, p_note: null });
+    const { error } = await db.rpc("decide_leave_school", { p_request_id: r.id, p_approve: approve, p_note: null });
     if (error) return setMsg({ error: error.message });
     const name = r.student_name || r.student_email;
     setMsg({ ok: approve ? L(`${name}'s phone is released. TopGuard no longer locks it for the school.`, `${name}: telefon azad edildi. TopGuard onu artıq məktəb üçün kilidləmir.`, `Телефон ${name} освобождён. TopGuard больше не блокирует его для школы.`)
@@ -62,12 +62,12 @@ export function Approvals() {
   const [codes, setCodes] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<{ ok?: string; error?: string }>({});
   const { data, error, reload } = useAsync(async () =>
-    check(await supabase.from("devices").select("id,model,created_at,student:profiles!devices_student_id_fkey(email,full_name)")
+    check(await db.from("devices").select("id,model,created_at,student:profiles!devices_student_id_fkey(email,full_name)")
       .eq("org_id", org.id).eq("status", "pending").order("created_at")) as unknown as Pending[], [org.id], 15_000);
 
   async function approve(p: Pending) {
     setMsg({});
-    const { error } = await supabase.rpc("approve_device", { p_device_id: p.id, p_code: (codes[p.id] ?? "").trim() });
+    const { error } = await db.rpc("approve_device", { p_device_id: p.id, p_code: (codes[p.id] ?? "").trim() });
     if (error) return setMsg({ error: error.message });
     const who = p.student?.full_name || p.student?.email;
     setMsg({ ok: L(`${who}'s phone is approved and bound to their account.`, `${who}: telefon təsdiqləndi və hesabına bağlandı.`, `Телефон ${who} одобрен и привязан к аккаунту.`) });
@@ -79,7 +79,7 @@ export function Approvals() {
     setMsg({});
     const done: string[] = []; const failed: string[] = [];
     for (const p of ready) {
-      const { error } = await supabase.rpc("approve_device", { p_device_id: p.id, p_code: codes[p.id] });
+      const { error } = await db.rpc("approve_device", { p_device_id: p.id, p_code: codes[p.id] });
       (error ? failed : done).push(p.student?.full_name || p.student?.email || L("a student", "bir şagird", "ученик"));
     }
     setMsg(failed.length ? { error: L(`Approved ${done.length}. Wrong code for: ${failed.join(", ")}.`, `${done.length} təsdiqləndi. Kod səhvdir: ${failed.join(", ")}.`, `Одобрено: ${done.length}. Неверный код: ${failed.join(", ")}.`) }

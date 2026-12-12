@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { L } from "../site/i18n";
 import { useNavigate, useParams } from "react-router-dom";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { GeofenceMap, type Geofence } from "../components/GeofenceMap";
 import { SchoolAdmins } from "./SchoolAdmins";
 import { EDU_TYPE_NAME, type EduType, type Organization } from "../lib/types";
@@ -29,7 +29,7 @@ export function SchoolForm() {
 
   useEffect(() => {
     if (isNew) return;
-    supabase.from("organizations").select("*").eq("id", orgId).single().then(({ data, error }) => {
+    db.from("organizations").select("*").eq("id", orgId).single().then(({ data, error }) => {
       if (error) return setError(error.message);
       const o = data as Organization;
       setName(o.name); setDomain(o.email_domain ?? ""); setTimezone(o.timezone); setJoinBy(o.email_domain ? "domain" : "list");
@@ -56,10 +56,10 @@ export function SchoolForm() {
       geofence_lat: fence.lat, geofence_lng: fence.lng, geofence_radius_m: fence.radius };
     try {
       if (isNew) {
-        const created = check(await supabase.from("organizations").insert(row).select("id").single()) as { id: string };
+        const created = check(await db.from("organizations").insert(row).select("id").single()) as { id: string };
         nav(`/schools/${created.id}/setup`);
       } else {
-        check(await supabase.from("organizations").update(row).eq("id", orgId));
+        check(await db.from("organizations").update(row).eq("id", orgId));
         setSaved(true);
       }
     } catch (err) {

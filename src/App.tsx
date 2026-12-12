@@ -1,7 +1,6 @@
 import { Fragment, Suspense, lazy, useEffect, type ComponentType } from "react";
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { useAuth, signOut, isPanelRole, isSchoolAdmin, isSchoolLead, dashboardPath } from "./lib/auth";
-import { configError } from "./lib/supabase";
 import { Shell } from "./components/Shell";
 import { Login, FamilyLogin, CorporationsLogin } from "./pages/Login";
 import { NotFound, Privacy, Terms } from "./site/Pages";
@@ -191,7 +190,6 @@ function DashboardRedirect() {
 }
 
 export default function App() {
-  if (configError) return <div className="center-page"><div className="card narrow"><h1>Setup needed</h1><p className="error">{configError}</p></div></div>;
   return (
     <BrowserRouter>
       <AfterLogin />

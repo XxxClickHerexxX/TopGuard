@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { supabase } from "../lib/supabase";
+import { db } from "../lib/data";
 import { useT } from "./i18n";
 import { Ico } from "./mocks";
 
@@ -25,7 +25,7 @@ export function BookMeeting({ defaultType = "school", cta }: { defaultType?: str
 
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setError(null);
-    const { error } = await supabase.rpc("request_meeting", {
+    const { error } = await db.rpc("request_meeting", {
       p_name: f.name, p_email: f.email, p_organization: f.organization, p_org_type: f.org_type,
       p_role: f.role || null, p_size: f.size || null, p_preferred: f.preferred || null, p_message: f.message || null,
       p_website: f.website || null,
@@ -39,10 +39,8 @@ export function BookMeeting({ defaultType = "school", cta }: { defaultType?: str
     return (
       <div className="site-book-card done">
         <div className="site-done-mark"><Ico n="check" s={24} w={2.6} /></div>
-        <h3>{t(`Thanks, ${sentTo}. Your request is in.`, `Təşəkkürlər, ${sentTo}. Sorğunuz qəbul olundu.`, `Спасибо, ${sentTo}! Заявка отправлена.`)}</h3>
-        <p className="muted">{t(<>Our team will email you at <b>{f.email}</b> to set a time. You can reply to that email with any questions.</>,
-          <>Komandamız vaxt təyin etmək üçün <b>{f.email}</b> ünvanına yazacaq. Suallarınızı həmin məktuba cavab olaraq göndərə bilərsiniz.</>,
-          <>Наша команда напишет вам на <b>{f.email}</b>, чтобы договориться о времени. На это письмо можно ответить с любыми вопросами.</>)}</p>
+        <h3>{t("One more step.", "Daha bir addım.", "Ещё один шаг.")}</h3>
+        <p className="muted">{t("Your email app opened with your message. Press Send there to reach us.", "E-poçt tətbiqiniz mesajla açıldı. Bizə çatması üçün orada Göndər düyməsini basın.", "Открылось ваше почтовое приложение с готовым письмом. Нажмите «Отправить», чтобы оно дошло до нас.")}</p>
       </div>
     );
   }

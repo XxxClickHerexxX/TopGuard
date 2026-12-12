@@ -2,7 +2,7 @@ import { useState } from "react";
 import { L } from "../site/i18n";
 import { useSearchParams } from "react-router-dom";
 import { LiveClasses } from "./LiveClasses";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { useOrg } from "./SchoolLayout";
 import { Help } from "../components/Help";
@@ -55,17 +55,17 @@ function LessonTimes({ c }: { c: ClassRow }) {
   const [end, setEnd] = useState("10:30");
   const [err, setErr] = useState<string | null>(null);
   const { data, reload } = useAsync(async () =>
-    check(await supabase.from("class_schedule_blocks").select("id,class_id,weekday,start_time,end_time").eq("class_id", c.id)
+    check(await db.from("class_schedule_blocks").select("id,class_id,weekday,start_time,end_time").eq("class_id", c.id)
       .order("weekday").order("start_time")) as ClassScheduleBlock[], [c.id]);
   async function add(e: React.FormEvent) {
     e.preventDefault(); setErr(null);
     if (end <= start) return setErr(L("The end time must be after the start time.", "Bitmə vaxtı başlama vaxtından sonra olmalıdır.", "Время окончания должно быть позже начала."));
-    const { error } = await supabase.from("class_schedule_blocks").insert({ class_id: c.id, weekday: day, start_time: start, end_time: end });
+    const { error } = await db.from("class_schedule_blocks").insert({ class_id: c.id, weekday: day, start_time: start, end_time: end });
     if (error) return setErr(error.message.includes("duplicate") ? L("A lesson already starts at that time on that day.", "Həmin gün bu vaxtda artıq dərs başlayır.", "В этот день в это время уже есть урок.") : error.message);
     reload(); syncPhones(c.org_id, "schedule");
   }
   async function remove(b: ClassScheduleBlock) {
-    const { error } = await supabase.from("class_schedule_blocks").delete().eq("id", b.id);
+    const { error } = await db.from("class_schedule_blocks").delete().eq("id", b.id);
     if (error) setErr(error.message); else { reload(); syncPhones(c.org_id, "schedule"); }
   }
   const hm = (x: string) => x.slice(0, 5);
@@ -101,11 +101,11 @@ function ManageClasses() {
   const [subject, setSubject] = useState({ name: "", subject: "", teacher: "" });
   const [open, setOpen] = useState<string | null>(null);
   const { data, error, reload } = useAsync(async () => {
-    const classes = check(await supabase.from("classes").select("id,org_id,name,kind,subject,teacher_id").eq("org_id", org.id).order("name")) as ClassRow[];
-    const teachers = check(await supabase.from("profiles").select("id,full_name,email").eq("org_id", org.id).eq("role", "teacher").order("full_name")) as Person[];
-    const students = check(await supabase.from("profiles").select("id,full_name,email").eq("org_id", org.id).eq("role", "student")
+    const classes = check(await db.from("classes").select("id,org_id,name,kind,subject,teacher_id").eq("org_id", org.id).order("name")) as ClassRow[];
+    const teachers = check(await db.from("profiles").select("id,full_name,email").eq("org_id", org.id).eq("role", "teacher").order("full_name")) as Person[];
+    const students = check(await db.from("profiles").select("id,full_name,email").eq("org_id", org.id).eq("role", "student")
       .is("removed_at", null).order("email")) as Person[];
-    const members = classes.length ? check(await supabase.from("class_members").select("class_id,student_id,added_by")
+    const members = classes.length ? check(await db.from("class_members").select("class_id,student_id,added_by")
       .in("class_id", classes.map((c) => c.id))) as Member[] : [];
     return { classes, teachers, students, members };
   }, [org.id], 30_000);
@@ -119,27 +119,27 @@ function ManageClasses() {
     const names = [...new Set(homeroomNames.split(/[,\n]/).map((n) => n.trim()).filter(Boolean))];
     const fresh = names.filter((n) => !existing.has(n.toLowerCase()));
     if (!fresh.length) return fail(names.length ? L("Those classes already exist.", "Bu siniflər artıq var.", "Такие классы уже есть.") : L("Type at least one class name, e.g. 11A.", "Ən azı bir sinif adı yazın, məs. 11A.", "Введите хотя бы одно название, напр. 11А."));
-    const { error } = await supabase.from("classes").insert(fresh.map((name) => ({ org_id: org.id, name, kind: "homeroom" })));
+    const { error } = await db.from("classes").insert(fresh.map((name) => ({ org_id: org.id, name, kind: "homeroom" })));
     if (error) return fail(error.message);
     setMsg({ ok: L(`Added ${fresh.join(", ")}. Now choose a class leader for each.`, `Əlavə olundu: ${fresh.join(", ")}. İndi hər biri üçün sinif rəhbəri seçin.`, `Добавлено: ${fresh.join(", ")}. Теперь выберите классного руководителя для каждого.`) }); reload();
   }
 
   async function addSubject(e: React.FormEvent) {
     e.preventDefault(); setMsg({});
-    const { error } = await supabase.from("classes").insert({
+    const { error } = await db.from("classes").insert({
       org_id: org.id, name: subject.name.trim(), kind: "subject", subject: subject.subject.trim() || null, teacher_id: subject.teacher || null });
     if (error) return fail(error.message.includes("duplicate") ? L("A class with that name already exists.", "Bu adda sinif artıq var.", "Класс с таким названием уже есть.") : error.message);
     setMsg({ ok: L(`Added ${subject.name.trim()}.`, `Əlavə olundu: ${subject.name.trim()}.`, `Добавлено: ${subject.name.trim()}.`) }); setSubject({ name: "", subject: "", teacher: "" }); reload();
   }
 
   async function setTeacher(c: ClassRow, teacherId: string) {
-    const { error } = await supabase.from("classes").update({ teacher_id: teacherId || null }).eq("id", c.id);
+    const { error } = await db.from("classes").update({ teacher_id: teacherId || null }).eq("id", c.id);
     if (error) fail(error.message); else reload();
   }
 
   async function deleteClass(c: ClassRow) {
     if (!confirm(L(`Delete ${c.name}? Students leave this class and its notices are deleted.`, `${c.name} silinsin? Şagirdlər bu sinifdən çıxır və bildirişləri silinir.`, `Удалить ${c.name}? Ученики выйдут из класса, его уведомления удалятся.`))) return;
-    const { error } = await supabase.from("classes").delete().eq("id", c.id);
+    const { error } = await db.from("classes").delete().eq("id", c.id);
     if (error) fail(error.message); else { setMsg({ ok: L(`${c.name} deleted.`, `${c.name} silindi.`, `${c.name} удалён.`) }); reload(); }
   }
 
@@ -149,27 +149,27 @@ function ManageClasses() {
       // One homeroom per student: take them out of any other homeroom first.
       const others = (data?.classes ?? []).filter((x) => x.kind === "homeroom" && x.id !== c.id).map((x) => x.id);
       if (others.length) {
-        const { error } = await supabase.from("class_members").delete().eq("student_id", studentId).in("class_id", others);
+        const { error } = await db.from("class_members").delete().eq("student_id", studentId).in("class_id", others);
         if (error) return fail(error.message);
       }
     }
-    const { error } = await supabase.from("class_members").upsert({ class_id: c.id, student_id: studentId, added_by: "admin" });
+    const { error } = await db.from("class_members").upsert({ class_id: c.id, student_id: studentId, added_by: "admin" });
     if (error) fail(error.message); else reload();
   }
 
   async function confirmMember(m: Member) {
-    const { error } = await supabase.from("class_members").update({ added_by: "admin" }).eq("class_id", m.class_id).eq("student_id", m.student_id);
+    const { error } = await db.from("class_members").update({ added_by: "admin" }).eq("class_id", m.class_id).eq("student_id", m.student_id);
     if (error) fail(error.message); else reload();
   }
 
   async function confirmAll(c: ClassRow) {
-    const { error } = await supabase.from("class_members").update({ added_by: "admin" }).eq("class_id", c.id).eq("added_by", "student");
+    const { error } = await db.from("class_members").update({ added_by: "admin" }).eq("class_id", c.id).eq("added_by", "student");
     if (error) fail(error.message); else reload();
   }
 
   async function removeMember(m: Member, who: string, cls: string) {
     if (!confirm(L(`Take ${who} out of ${cls}?`, `${who} ${cls} sinfindən çıxarılsın?`, `Убрать ${who} из ${cls}?`))) return;
-    const { error } = await supabase.from("class_members").delete().eq("class_id", m.class_id).eq("student_id", m.student_id);
+    const { error } = await db.from("class_members").delete().eq("class_id", m.class_id).eq("student_id", m.student_id);
     if (error) fail(error.message); else reload();
   }
 

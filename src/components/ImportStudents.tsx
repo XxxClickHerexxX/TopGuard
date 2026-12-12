@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { L } from "../site/i18n";
-import { supabase } from "../lib/supabase";
+import { db } from "../lib/data";
 import { Icon } from "./Icon";
 
 /**
@@ -81,7 +81,7 @@ export function ImportStudents({ orgId, usesClasses, classes, onDone }: {
   async function send() {
     setBusy(true); setResult({});
     const payload = good.map((r) => ({ email: r.email, name: r.name || null, class: usesClasses ? r.cls || null : null }));
-    let { data, error } = await supabase.rpc("invite_students_rows", { p_org: orgId, p_rows: payload, p_create_classes: createClasses });
+    let { data, error } = await db.rpc("invite_students_rows", { p_org: orgId, p_rows: payload, p_create_classes: createClasses });
     if (error && /invite_students_rows|could not find/i.test(error.message)) {
       // Older server: one invite per existing class.
       const byClass = new Map<string | null, string[]>();
@@ -92,7 +92,7 @@ export function ImportStudents({ orgId, usesClasses, classes, onDone }: {
       const total = { invited: 0, added: 0, skipped: [] as { email: string; reason: string }[], classes_created: [] as string[] };
       error = null;
       for (const [cls, emails] of byClass) {
-        const r = await supabase.rpc("invite_students", { p_org: orgId, p_emails: emails, p_class: cls });
+        const r = await db.rpc("invite_students", { p_org: orgId, p_emails: emails, p_class: cls });
         if (r.error) { error = r.error; break; }
         const d = r.data as typeof total;
         total.invited += d.invited; total.added += d.added; total.skipped.push(...d.skipped);

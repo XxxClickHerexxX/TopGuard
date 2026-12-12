@@ -200,7 +200,7 @@ const DETAILS: [string, string, string[]][] = [
             ["users", "Who can see it", [
               "Your school's administrators. Teachers see only the class lists for their own classes, not phone status.",
               "The TopGuard team, only to run and support the service.",
-              "Service providers that run parts of it for us: Supabase (database and sign-in), Apple (Screen Time and notifications) and Resend (emails, once email sending is switched on).",
+              "Service providers that run parts of it for us: Neon (database and sign-in), Apple (Screen Time and notifications) and Resend (emails, once email sending is switched on).",
               "We don't sell data and don't show ads.",
             ]],
             ["clock", "How long we keep it", [

@@ -1,4 +1,4 @@
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { L, tri } from "../site/i18n";
 import { useAsync } from "../lib/useAsync";
 import { PageHeader } from "../components/Help";
@@ -17,11 +17,11 @@ const STATUS_TONE: Record<MeetingRequest["status"], string> = { new: "warn", con
 /** Platform owner only: "Book a Meeting" requests from the website. */
 export function Meetings() {
   const { data, error, loading, reload } = useAsync(async () =>
-    check(await supabase.from("meeting_requests").select("*").order("created_at", { ascending: false }).limit(200)) as MeetingRequest[],
+    check(await db.from("meeting_requests").select("*").order("created_at", { ascending: false }).limit(200)) as MeetingRequest[],
   [], 30000);
 
   async function setStatus(id: string, status: MeetingRequest["status"]) {
-    await supabase.from("meeting_requests").update({ status }).eq("id", id);
+    await db.from("meeting_requests").update({ status }).eq("id", id);
     reload();
   }
 

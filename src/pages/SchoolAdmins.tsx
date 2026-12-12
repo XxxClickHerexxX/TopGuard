@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { L, tri } from "../site/i18n";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { when } from "../lib/format";
 
@@ -14,17 +14,17 @@ export function SchoolAdmins({ orgId }: { orgId: string }) {
   const [role, setRole] = useState<ManagerRole>("principal");
   const [msg, setMsg] = useState<{ ok?: string; error?: string }>({});
   const { data, reload } = useAsync(async () => {
-    const admins = check(await supabase.from("profiles").select("id,email,full_name,role,created_at").eq("org_id", orgId).in("role", ["principal", "admin"]).order("role", { ascending: false }).order("email")) as
+    const admins = check(await db.from("profiles").select("id,email,full_name,role,created_at").eq("org_id", orgId).in("role", ["principal", "admin"]).order("role", { ascending: false }).order("email")) as
       { id: string; email: string; full_name: string | null; role: ManagerRole; created_at: string }[];
     // Only the principal / IT admin invitations: the school's own staff and student invitations are managed in the panel.
-    const invites = check(await supabase.from("invitations").select("email,role,created_at").eq("org_id", orgId).in("role", ["principal", "admin"]).is("accepted_at", null).order("email")) as
+    const invites = check(await db.from("invitations").select("email,role,created_at").eq("org_id", orgId).in("role", ["principal", "admin"]).is("accepted_at", null).order("email")) as
       { email: string; role: ManagerRole; created_at: string }[];
     return { admins, invites };
   }, [orgId]);
 
   async function invite(e: React.FormEvent) {
     e.preventDefault(); setMsg({});
-    const { data: result, error } = await supabase.rpc("invite_school_admin", { p_org: orgId, p_email: email, p_full_name: fullName || null, p_role: role });
+    const { data: result, error } = await db.rpc("invite_school_admin", { p_org: orgId, p_email: email, p_full_name: fullName || null, p_role: role });
     if (error) return setMsg({ error: error.message });
     const sent = await sendInviteEmail(email);
     const as = ROLE_LABEL[role];
@@ -38,7 +38,7 @@ export function SchoolAdmins({ orgId }: { orgId: string }) {
   }
   /** Emails a sign-in link to the address (does not affect your own session). */
   async function sendInviteEmail(addr: string): Promise<{ error?: string }> {
-    const { error } = await supabase.auth.signInWithOtp({
+    const { error } = await db.auth.signInWithOtp({
       email: addr.trim().toLowerCase(), options: { shouldCreateUser: true, emailRedirectTo: window.location.origin } });
     return error ? { error: error.message } : {};
   }
@@ -48,11 +48,11 @@ export function SchoolAdmins({ orgId }: { orgId: string }) {
   }
   async function remove(id: string, who: string) {
     if (!confirm(L(`Remove ${who} from this school's leadership? They lose access to the panel.`, `${who} məktəb rəhbərliyindən çıxarılsın? Panelə girişi itəcək.`, `Убрать ${who} из руководства школы? Доступ к панели будет закрыт.`))) return;
-    const { error } = await supabase.rpc("remove_school_admin", { p_profile: id });
+    const { error } = await db.rpc("remove_school_admin", { p_profile: id });
     if (error) setMsg({ error: error.message }); else reload();
   }
   async function cancelInvite(addr: string) {
-    const { error } = await supabase.from("invitations").delete().eq("org_id", orgId).eq("email", addr);
+    const { error } = await db.from("invitations").delete().eq("org_id", orgId).eq("email", addr);
     if (error) setMsg({ error: error.message }); else reload();
   }
 

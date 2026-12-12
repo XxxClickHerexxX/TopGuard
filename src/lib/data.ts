@@ -1,28 +1,22 @@
-/* DEV ONLY (2026-12-07): open the panel with example data, without signing in, to check its design.
-   Turn on: http://localhost:5173/?mockpanel=admin (or =teacher). Turn off: ?mockpanel=off.
-   Nothing here is in the built website: the whole file is inside `if (import.meta.env.DEV)`. */
-if (import.meta.env.DEV) {
-  const q = new URLSearchParams(location.search).get("mockpanel");
-  if (q === "off") {
-    sessionStorage.removeItem("mockpanel");
-    for (const k of Object.keys(localStorage)) if (k.startsWith("sb-") && localStorage.getItem(k)?.includes('"access_token":"mock"')) localStorage.removeItem(k);
-  }
-  else if (q) sessionStorage.setItem("mockpanel", q);
-  const role = sessionStorage.getItem("mockpanel");
-  if (role) install(role);
-}
+/* The panel's data, kept in the browser. There is no outside service: the website opens with nothing set up,
+   and the school panel shows an example school until it is connected to the Top Guard server.
+   `db` keeps the small part of the query style the panel pages were written in (from, select, eq, rpc...). */
 
-function install(role: string) {
+export type Role = "admin" | "teacher";
+export interface Session { user: { id: string; email: string } }
+type Row = Record<string, unknown>;
+interface Result<T = any> { data: T; error: { message: string } | null; count: number | null }
+
+const KEY = "tg.example-school";
+const SUPPORT = "support@topguard.io";
+
+function build(role: string) {
   const ORG = "00000000-0000-4000-8000-00000000d3a0";
   const ME = "00000000-0000-4000-8000-0000000000aa";
   const now = Date.now();
   const iso = (minAgo: number) => new Date(now - minAgo * 60_000).toISOString();
-  const url = (import.meta.env.SUPABASE_URL as string).trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
-  const ref = new URL(url).hostname.split(".")[0];
   const user = { id: ME, aud: "authenticated", role: "authenticated", email: `demo-${role}@wardio-demo.test`, app_metadata: {}, user_metadata: {}, created_at: iso(9999) };
-  localStorage.setItem(`sb-${ref}-auth-token`, JSON.stringify({
-    access_token: "mock", refresh_token: "mock", token_type: "bearer", expires_in: 360000,
-    expires_at: Math.floor(now / 1000) + 360000, user }));
+
 
   const org = { id: ORG, name: "TopGuard Demo School", kind: "school", email_domain: "wardio-demo.test", timezone: "Asia/Baku", edu_type: "school",
     schedule_by_group: false, geofence_lat: 40.3777, geofence_lng: 49.892, geofence_radius_m: 180, daily_check_time: "08:30", grace_minutes: 5,
@@ -106,32 +100,98 @@ function install(role: string) {
     my_teaching: [{ class_id: "c1", name: "9B", kind: "homeroom", subject: null, students: 6 }, { class_id: "c3", name: "Physics 10", kind: "subject", subject: "Physics", students: 6 }],
   };
 
-  const real = window.fetch.bind(window);
-  window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
-    const u = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url);
-    if (!u.href.startsWith(url)) return real(input, init);
-    const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined));
-    const json = (body: unknown, extra: Record<string, string> = {}) =>
-      new Response(body === undefined ? null : JSON.stringify(body), { status: 200, headers: { "content-type": "application/json", ...extra } });
-    if (u.pathname.startsWith("/auth/v1/user")) return json(user);
-    if (u.pathname.startsWith("/auth/v1/logout")) { sessionStorage.removeItem("mockpanel"); return new Response(null, { status: 204 }); }
-    if (u.pathname.startsWith("/auth/")) return json({});
-    if (u.pathname.startsWith("/functions/")) return json({});
-    const m = u.pathname.match(/\/rest\/v1\/(rpc\/)?([a-z0-9_]+)/);
-    if (!m) return json([]);
-    if (m[1]) return json(rpcs[m[2]] ?? []);
-    let rows: unknown[] = tables[m[2]] ?? [];
-    if (m[2] === "profiles") {
-      const id = u.searchParams.get("id");
-      rows = id === `eq.${ME}` ? [me] : u.searchParams.get("role") === "eq.student"
-        ? (u.searchParams.get("removed_at") === "not.is.null" ? [] : students) : [me];
-    }
-    const method = (init?.method ?? "GET").toUpperCase();
-    const range = { "content-range": `0-${Math.max(rows.length - 1, 0)}/${rows.length}` };
-    if (method === "HEAD") return new Response(null, { status: 200, headers: range });
-    if (method !== "GET") return json(null);
-    if ((headers.get("accept") ?? "").includes("vnd.pgrst.object")) return json(rows[0] ?? null);
-    return json(rows, range);
-  };
+  return { user, me, students, tables, rpcs };
 }
-export {};
+
+let built: ReturnType<typeof build> | null = null;
+let builtFor = "";
+function current() {
+  const role = roleNow();
+  if (!role) return null;
+  if (!built || builtFor !== role) { built = build(role); builtFor = role; }
+  return built;
+}
+function roleNow(): string | null { try { return sessionStorage.getItem(KEY); } catch { return null; } }
+
+/** A request from a website form goes out as an email from the visitor's own mail app. Nothing is stored here. */
+function mailRequest(a: Row) {
+  const line = (label: string, v: unknown) => (v ? `${label}: ${String(v)}\n` : "");
+  const body = line("Name", a.p_name) + line("Email", a.p_email) + line("Organisation", a.p_organization) + line("Type", a.p_org_type) +
+    line("Role", a.p_role) + line("Size", a.p_size) + line("Preferred time", a.p_preferred) + line("Message", a.p_message);
+  window.location.href = `mailto:${SUPPORT}?subject=${encodeURIComponent("Top Guard request")}&body=${encodeURIComponent(body)}`;
+}
+
+/** One query. Filters are applied when the rows have that column; writes change the example data for this visit only. */
+class Query implements PromiseLike<Result> {
+  private filters: ((r: Row) => boolean)[] = [];
+  private one = false; private write: "insert" | "update" | "delete" | "upsert" | null = null; private payload: Row[] = []; private max = Infinity; private head = false;
+  constructor(private table: string) {}
+  select(_cols?: string, opts?: { head?: boolean; count?: string }) { if (opts?.head) this.head = true; return this; }
+  private on(col: string, test: (v: unknown) => boolean) { this.filters.push((r) => !(col in r) || test(r[col])); return this; }
+  eq(col: string, v: unknown) { return this.on(col, (x) => x === v); }
+  neq(col: string, v: unknown) { return this.on(col, (x) => x !== v); }
+  in(col: string, vs: unknown[]) { return this.on(col, (x) => vs.includes(x)); }
+  is(col: string, v: unknown) { return this.on(col, (x) => (x ?? null) === v); }
+  filter(..._a: unknown[]) { return this; } not(..._a: unknown[]) { return this; } gte(..._a: unknown[]) { return this; } lte(..._a: unknown[]) { return this; } gt(..._a: unknown[]) { return this; } lt(..._a: unknown[]) { return this; }
+  order(..._a: unknown[]) { return this; }
+  limit(n: number) { this.max = n; return this; }
+  single() { this.one = true; return this; } maybeSingle() { this.one = true; return this; }
+  insert(rows: Row | Row[], _o?: unknown) { this.write = "insert"; this.payload = Array.isArray(rows) ? rows : [rows]; return this; }
+  upsert(rows: Row | Row[], _o?: unknown) { this.write = "upsert"; this.payload = Array.isArray(rows) ? rows : [rows]; return this; }
+  update(row: Row) { this.write = "update"; this.payload = [row]; return this; }
+  delete(_o?: unknown) { this.write = "delete"; return this; }
+  private run(): Result {
+    const d = current();
+    if (!d) return { data: this.one ? null : [], error: null, count: 0 };
+    const all = ((d.tables[this.table] ??= []) as Row[]);
+    let rows: Row[];
+    if (this.table === "profiles" && !this.write) {
+      const asked = this.filters.length ? [d.me as Row, ...(d.students as Row[])].filter((r) => this.filters.every((f) => f(r))) : [d.me as Row];
+      rows = asked;
+    } else if (this.write === "insert" || this.write === "upsert") {
+      rows = this.payload.map((r, i) => ({ id: `new-${Date.now()}-${i}`, created_at: new Date().toISOString(), ...r }));
+      all.push(...rows);
+    } else {
+      rows = all.filter((r) => this.filters.every((f) => f(r)));
+      if (this.write === "update") rows.forEach((r) => Object.assign(r, this.payload[0]));
+      if (this.write === "delete") { for (const r of rows) all.splice(all.indexOf(r), 1); }
+    }
+    const count = rows.length;
+    if (this.head) return { data: null, error: null, count };
+    rows = rows.slice(0, this.max);
+    return { data: this.one ? (rows[0] ?? null) : rows, error: null, count };
+  }
+  then<A = Result, B = never>(ok?: ((v: Result) => A | PromiseLike<A>) | null, bad?: ((e: unknown) => B | PromiseLike<B>) | null): PromiseLike<A | B> {
+    return Promise.resolve().then(() => this.run()).then(ok, bad);
+  }
+}
+
+const listeners = new Set<(event: string, s: Session | null) => void>();
+const session = (): Session | null => { const d = current(); return d ? { user: { id: d.user.id, email: d.user.email } } : null; };
+const NOT_YET = { message: "Staff sign in is not switched on yet. You can open the example school to look around." };
+
+export const db = {
+  from: (table: string) => new Query(table),
+  async rpc(name: string, args: Row = {}): Promise<Result> {
+    if (name === "request_meeting") { mailRequest(args); return { data: null, error: null, count: null }; }
+    const d = current();
+    return { data: d ? (d.rpcs[name] ?? []) : [], error: null, count: null };
+  },
+  functions: { async invoke(_name: string, _opts?: unknown): Promise<Result> { return { data: {}, error: null, count: null }; } },
+  auth: {
+    async getSession() { return { data: { session: session() } }; },
+    onAuthStateChange(fn: (event: string, s: Session | null) => void) { listeners.add(fn); return { data: { subscription: { unsubscribe: () => { listeners.delete(fn); } } } }; },
+    async signInWithOtp(_a: unknown): Promise<Result> { return { data: null, error: NOT_YET, count: null }; },
+    async verifyOtp(_a: unknown): Promise<Result> { return { data: null, error: NOT_YET, count: null }; },
+    async signInWithPassword(_a: unknown): Promise<Result> { return { data: null, error: NOT_YET, count: null }; },
+    async signOut() { try { sessionStorage.removeItem(KEY); } catch { /* private window */ } built = null; listeners.forEach((f) => f("SIGNED_OUT", null)); return { error: null }; },
+    /** Opens the example school as a school admin or a teacher. */
+    openExample(role: Role) { try { sessionStorage.setItem(KEY, role); } catch { /* private window */ } listeners.forEach((f) => f("SIGNED_IN", session())); },
+  },
+};
+
+/** Throws a readable error for any response with an error. */
+export function check<T>(res: { data: T; error: { message: string } | null }): T {
+  if (res.error) throw new Error(res.error.message);
+  return res.data;
+}

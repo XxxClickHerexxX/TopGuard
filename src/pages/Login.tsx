@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Logo } from "../components/Logo";
 import { Link } from "react-router-dom";
-import { supabase } from "../lib/supabase";
+import { db } from "../lib/data";
 import { SiteLayout } from "../site/SiteLayout";
 import { markLoginStarted } from "../lib/afterLogin";
 import { useT } from "../site/i18n";
@@ -50,25 +50,25 @@ export function Login({ signedInAs = null, variant = "admin" }: { signedInAs?: s
   async function sendCode(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setError(null);
     markLoginStarted();   // so the email link (which lands on the homepage) still ends on the dashboard
-    const { error } = await supabase.auth.signInWithOtp({
+    const { error } = await db.auth.signInWithOtp({
       email: email.trim().toLowerCase(),
-      options: { shouldCreateUser: true, emailRedirectTo: window.location.origin },  // Site URL (always allowed by Supabase)
+      options: { shouldCreateUser: true, emailRedirectTo: window.location.origin },
     });
     setBusy(false);
     if (error) setError(error.message); else setStep("code");
   }
   async function verify(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setError(null);
-    const { error } = await supabase.auth.verifyOtp({ email: email.trim().toLowerCase(), token: code.trim(), type: "email" });
+    const { error } = await db.auth.verifyOtp({ email: email.trim().toLowerCase(), token: code.trim(), type: "email" });
     setBusy(false);
     if (error) setError(error.message);
   }
 
-  /** Email + password (Supabase's own sign-in). Only accounts that were given a password, such as the demo accounts, can use it. */
+  /** Email + password . Only accounts that were given a password, such as the demo accounts, can use it. */
   async function signInWithPassword(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setError(null);
     markLoginStarted();
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
+    const { error } = await db.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
     setBusy(false);
     if (error) setError(/invalid/i.test(error.message)
       ? t("Wrong email or password. Most accounts sign in with an email code instead.", "E-poçt və ya şifrə səhvdir. Əksər hesablar e-poçt kodu ilə daxil olur.", "Неверная почта или пароль. Большинство аккаунтов входят по коду из письма.")
@@ -85,7 +85,7 @@ export function Login({ signedInAs = null, variant = "admin" }: { signedInAs?: s
         {signedInAs && (
           <div className="notice" style={{ gap: 10 }}>
             <p>{t("You're signed in as", "Siz bu hesabla daxil olmusunuz:", "Вы вошли как")} <strong>{signedInAs}</strong>{t(", ", " — ", " ")}{copy.wrong}</p>
-            <button type="button" className="fk-btn ghost sm" onClick={() => supabase.auth.signOut()}>{t("Sign out and use another email", "Çıxın və başqa e-poçtdan istifadə edin", "Выйти и войти с другой почтой")}</button>
+            <button type="button" className="fk-btn ghost sm" onClick={() => db.auth.signOut()}>{t("Sign out and use another email", "Çıxın və başqa e-poçtdan istifadə edin", "Выйти и войти с другой почтой")}</button>
           </div>
         )}
         {signedInAs ? null : step === "email" ? (
@@ -112,6 +112,7 @@ export function Login({ signedInAs = null, variant = "admin" }: { signedInAs?: s
           </form>
         )}
         {error && <p className="error">{error}</p>}
+        {signedInAs ? null : <button type="button" className="fk-btn ghost" style={{ marginTop: 12 }} onClick={() => { markLoginStarted(); db.auth.openExample("admin"); }}>{t("Open the example school", "Nümunə məktəbi açın", "Открыть пример школы")}</button>}
         <p className="muted small" style={{ marginTop: 14 }}>
           {variant === "education" ? t("Students: sign in in the TopGuard app on your phone. ", "Şagirdlər: telefonunuzdakı TopGuard tətbiqində daxil olun. ", "Ученики: входите в приложении TopGuard на телефоне. ") : null}
           {t("Not a customer yet?", "Hələ müştəri deyilsiniz?", "Ещё не клиент?")} <Link to="/contact" className="fk-link">{t("Contact us", "Bizimlə əlaqə", "Связаться с нами")}</Link>.</p>

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { L, locale } from "../site/i18n";
 import { useSearchParams } from "react-router-dom";
-import { supabase, check } from "../lib/supabase";
+import { db, check } from "../lib/data";
 import { useAsync } from "../lib/useAsync";
 import { ago } from "../lib/format";
 import { useOrg } from "./SchoolLayout";
@@ -28,7 +28,7 @@ export function Attendance() {
   const [q, setQ] = useState("");
   const [err, setErr] = useState<string | null>(null);
   const { data, error, reload } = useAsync(async () =>
-    check(await supabase.rpc("staff_students", { p_org: org.id, p_class: null })) as Row[], [org.id], 15_000);
+    check(await db.rpc("staff_students", { p_org: org.id, p_class: null })) as Row[], [org.id], 15_000);
 
   const tzDay = (d: Date) => dayIn(org.timezone, d);
   const today = tzDay(new Date());
@@ -47,7 +47,7 @@ export function Attendance() {
 
   async function mark(r: Row, status: Mark | "clear") {
     setErr(null);
-    const { error } = await supabase.rpc("attendance_mark", { p_student: r.id, p_status: status, p_note: null });
+    const { error } = await db.rpc("attendance_mark", { p_student: r.id, p_status: status, p_note: null });
     if (error) setErr(error.message); else reload();
   }
 

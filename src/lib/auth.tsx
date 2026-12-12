@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import type { Session } from "@supabase/supabase-js";
-import { supabase } from "./supabase";
+import { db, type Session } from "./data";
 import type { Profile } from "./types";
 
 interface AuthState { session: Session | null; profile: Profile | null; loading: boolean; reload: () => void }
@@ -14,8 +13,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [checked, setChecked] = useState(false);   // first session lookup finished
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => { setSession(data.session); setChecked(true); });
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    db.auth.getSession().then(({ data }) => { setSession(data.session); setChecked(true); });
+    const { data: sub } = db.auth.onAuthStateChange((_e, s) => setSession(s));
     return () => sub.subscription.unsubscribe();
   }, []);
 
@@ -25,7 +24,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     (async () => {
       setLoading(true);
       if (!session) { setProfile(null); setLoading(false); return; }
-      const { data } = await supabase.from("profiles").select("*").eq("id", session.user.id).maybeSingle();
+      const { data } = await db.from("profiles").select("*").eq("id", session.user.id).maybeSingle();
       if (!cancelled) { setProfile((data as Profile) ?? null); setLoading(false); }
     })();
     return () => { cancelled = true; };
@@ -34,7 +33,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={{ session, profile, loading, reload: () => setTick((t) => t + 1) }}>{children}</Ctx.Provider>;
 }
 export const useAuth = () => useContext(Ctx);
-export const signOut = () => supabase.auth.signOut();
+export const signOut = () => db.auth.signOut();
 
 /** Who can use the panel: the platform owner, school admins, and teachers (a smaller teacher area). */
 export const isPanelRole = (role?: string | null) =>
