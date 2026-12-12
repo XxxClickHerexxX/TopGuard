@@ -15,7 +15,8 @@ import "./night.css";
 import "./iphone.css";
 import "./mascot-gen.css";   // day.css colours mapped to the mascot palette (scripts/gen-mascot-css.py)
 import "./mascot.css";   // concept brand book look with the lock mascot (2026-12-09)
-import "./pro.css";   // calmer, grown-up look for families, schools and companies (2026-12-11), loaded last
+import "./pro.css";   // calmer, grown-up look for families, schools and companies (2026-12-11)
+import "./mix.css";   // blocks from the 2026-12-12 morning redesign, loaded last
 import { DayHeader, useReveal } from "./day";
 
 /* ---------- Resources menu ---------- */
@@ -455,6 +456,7 @@ export function MxLayout({ children }: { children: ReactNode; photo?: boolean })
           <div className="mx-footer-base">
             <span>© {new Date().getFullYear()} TopGuard. {t("All rights reserved.", "Bütün hüquqlar qorunur.", "Все права защищены.")}</span>
           </div>
+          <div className="mix-foot-big" aria-hidden="true"><Wordmark height={300} /></div>
         </div>
       </footer>
     </div>

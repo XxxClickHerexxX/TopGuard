@@ -9,6 +9,7 @@ import { DuskHomework, ParentPanel } from "./day";
 import { EveningStrip, FourFaces, MascotHero, PeachBand, SetupSteps } from "./mascot";
 import "./showroom.css";
 import { ProCloser, ProHero, ProPlaces, ProStatus, ProSteps } from "./pro";
+import { MixAlwaysOpen, MixPrivacy, MixSteps } from "./mix";
 
 /* Home, "Showroom" direction (2026-12-05). The owner's references: Apple product pages (centred hero, product as the hero,
    white tiles), Samsung (bold type, black pill buttons, tabbed product switcher), LockedIn (warm stone ground, child and
@@ -306,7 +307,9 @@ export function MxHome() {
   void MascotHero; void FourFaces; void EveningStrip; void SetupSteps; void PeachBand;
   // EA 2026-12-11 "too long and boring for consumers": six short sections; the try-it demo is back.
   void ProStatus; void ProSteps;
-  const order: ReactNode[] = [<ProHero key="hero" />, <ProCloser key="closer" />, S.demo, <ProPlaces key="places" />, S.faq, S.invite];
+  // EA 2026-12-12 "make the website look a mix of this and our version": the always-open strip, the three steps and the
+  // privacy rows come from the morning redesign (mix.tsx); the rest is the tested site.
+  const order: ReactNode[] = [<ProHero key="hero" />, <MixAlwaysOpen key="open" />, <MixSteps key="steps" />, <ProCloser key="closer" />, S.demo, <ProPlaces key="places" />, <MixPrivacy key="privacy" />, S.faq, S.invite];
   return (
     <MxLayout>
       <div className="sr">
