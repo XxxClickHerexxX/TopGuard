@@ -32,7 +32,7 @@ export function MxHow() {
   const gets: [string, string, string][] = [
     ["clock", t("Runs on time by itself", "Vaxtında özü işləyir", "Работает вовремя само"),
       t("Dinner, homework and bedtime start and end on their own. Nobody has to take a phone away.", "Şam yeməyi, dərs və yuxu vaxtı özü başlayır və bitir. Heç kim telefonu əlindən almalı deyil.", "Ужин, уроки и сон начинаются и заканчиваются сами. Никому не нужно отбирать телефон.")],
-    ["phone", t("Calls and SOS always work", "Zənglər və SOS həmişə işləyir", "Звонки и SOS работают всегда"),
+    ["phone", t("Calls and SOS keep working", "Zənglər və SOS işləyir", "Звонки и SOS работают"),
       t("Phone calls, messages to family and Emergency SOS stay open during every lock.", "Telefon zəngləri, ailəyə mesajlar və təcili SOS hər kilid zamanı açıq qalır.", "Звонки, сообщения семье и экстренный SOS открыты при любой блокировке.")],
     ["check", t("Ask instead of sneak", "Gizlətmək yox, istəmək", "Просить, а не хитрить"),
       t("Children ask for more time with a reason. A parent answers in one tap.", "Uşaqlar səbəb yazaraq əlavə vaxt istəyir. Valideyn bir toxunuşla cavab verir.", "Дети просят больше времени и пишут причину. Родитель отвечает одним касанием.")],
@@ -110,7 +110,7 @@ export function MxSecurity() {
       <div className="sr">
         <PageTop
           title={t("Safe by default.", "Standart olaraq təhlükəsiz.", "Безопасно по умолчанию.")}
-          lead={t("Calls and SOS always work, families see only their own data, and the map forgets where you have been.", "Zənglər və SOS həmişə işləyir, ailələr yalnız öz məlumatlarını görür, xəritə harada olduğunuzu unudur.", "Звонки и SOS работают всегда, семьи видят только свои данные, а карта забывает, где вы были.")}
+          lead={t("Calls and SOS keep working, families see only their own data, and the map forgets where you have been.", "Zənglər və SOS işləyir, ailələr yalnız öz məlumatlarını görür, xəritə harada olduğunuzu unudur.", "Звонки и SOS работают, семьи видят только свои данные, а карта забывает, где вы были.")}
           art={<LockedHome />}
         />
         <Sec title={t("Calm, not punitive. Open, not spying.", "Sakit, cəzasız. Açıq, izləmədən.", "Спокойно, без наказаний. Открыто, без слежки.")} tone="stone">
@@ -120,7 +120,7 @@ export function MxSecurity() {
               <li><Ico n="check" s={16} w={2.6} />{t("Answer requests from anywhere", "Sorğulara istənilən yerdən cavab verin", "Отвечайте на запросы откуда угодно")}</li>
               <li><Ico n="check" s={16} w={2.6} />{t("See where a phone is now, nothing more", "Telefonun indi harada olduğunu görün, artıq heç nə", "Видно, где телефон сейчас, и ничего больше")}</li></ul></div>
             <div><h3>{t("For children and students", "Uşaqlar və şagirdlər üçün", "Для детей и учеников")}</h3><ul>
-              <li><Ico n="check" s={16} w={2.6} />{t("Calls, family messages and SOS always work", "Zənglər, ailə mesajları və SOS həmişə işləyir", "Звонки, сообщения семье и SOS всегда работают")}</li>
+              <li><Ico n="check" s={16} w={2.6} />{t("Calls, family messages and SOS keep working", "Zənglər, ailə mesajları və SOS işləyir", "Звонки, сообщения семье и SOS работают")}</li>
               <li><Ico n="check" s={16} w={2.6} />{t("Every lock shows when it ends", "Hər kilid nə vaxt bitdiyini göstərir", "Каждая блокировка показывает, когда закончится")}</li>
               <li><Ico n="check" s={16} w={2.6} />{t("Their phone says when its location is shared", "Telefon mövqeyin paylaşıldığını bildirir", "Телефон сообщает, когда делится местоположением")}</li></ul></div>
           </div>
@@ -174,9 +174,9 @@ export function MxResources() {
         </div></section>
         <Sec id="faq" title={t("Questions.", "Suallar.", "Вопросы.")} tone="stone" center>
           <Faq items={[
-            [t("Can my child still call me during a lock?", "Kilid zamanı uşağım mənə zəng edə bilərmi?", "Сможет ли ребёнок позвонить мне во время блокировки?"), t("Yes. Phone calls, Messages to family and Emergency SOS always stay open, whatever rule is running.", "Bəli. Hansı qayda işləsə də, telefon zəngləri, ailəyə mesajlar və təcili SOS həmişə açıq qalır.", "Да. Звонки, сообщения семье и экстренный SOS работают всегда, какое бы правило ни действовало.")],
+            [t("Can my child still call me during a lock?", "Kilid zamanı uşağım mənə zəng edə bilərmi?", "Сможет ли ребёнок позвонить мне во время блокировки?"), t("Yes. Phone calls, Messages to family and Emergency SOS stay open, whatever rule is running.", "Bəli. Hansı qayda işləsə də, telefon zəngləri, ailəyə mesajlar və təcili SOS açıq qalır.", "Да. Звонки, сообщения семье и экстренный SOS работают, какое бы правило ни действовало.")],
             [t("Which phones does it work on?", "Hansı telefonlarda işləyir?", "На каких телефонах работает?"), t("iPhone and Android.", "iPhone və Android.", "iPhone и Android.")],
-            [t("How is this different from phone pouches or lockers?", "Bu telefon kisələrindən və şkaflardan nə ilə fərqlənir?", "Чем это отличается от чехлов и шкафчиков?"), t("The phone stays with its owner and can always call or use SOS. Locks start by place and timetable, so nobody has to collect, seal or unlock anything.", "Telefon sahibində qalır və həmişə zəng və SOS mümkündür. Kilidlər yerə və cədvələ görə başlayır, heç kim nəyisə yığmalı, bağlamalı və ya açmalı deyil.", "Телефон остаётся у владельца, звонки и SOS доступны всегда. Блокировки включаются по месту и расписанию, никому не нужно ничего собирать, запечатывать или открывать.")],
+            [t("How is this different from phone pouches or lockers?", "Bu telefon kisələrindən və şkaflardan nə ilə fərqlənir?", "Чем это отличается от чехлов и шкафчиков?"), t("The phone stays with its owner and can still call or use SOS. Locks start by place and timetable, so nobody has to collect, seal or unlock anything.", "Telefon sahibində qalır və zəng və SOS mümkündür. Kilidlər yerə və cədvələ görə başlayır, heç kim nəyisə yığmalı, bağlamalı və ya açmalı deyil.", "Телефон остаётся у владельца, звонки и SOS доступны. Блокировки включаются по месту и расписанию, никому не нужно ничего собирать, запечатывать или открывать.")],
             [t("When can our school start?", "Məktəbimiz nə vaxt başlaya bilər?", "Когда наша школа сможет начать?"), t("Now. Book a meeting and we'll set up your school with you.", "İndi. Görüş təyin edin, məktəbinizi sizinlə birlikdə quraq.", "Уже сейчас. Запишитесь на встречу, и мы настроим школу вместе с вами.")],
             [t("Does it work for workplaces?", "İş yerləri üçün işləyirmi?", "Подходит ли для компаний?"), t("TopGuard for companies is coming soon.", "Şirkətlər üçün TopGuard tezliklə.", "TopGuard для компаний скоро.")],
             [t("What does it cost?", "Qiyməti nədir?", "Сколько это стоит?"), t("There is no price yet, and it's free to use today.", "Hələ qiymət yoxdur, bu gün istifadəsi pulsuzdur.", "Цены пока нет, сейчас им можно пользоваться бесплатно.")],
@@ -219,7 +219,7 @@ export function MxAbout() {
           <div className="sr-funcs four">
             {[
               ["sparkle", t("Honest about status", "Vəziyyət barədə dürüst", "Честно о статусе"), t("Families and schools today, companies soon. We say which is which.", "Bu gün ailələr və məktəblər, tezliklə şirkətlər. Hansının hansı olduğunu deyirik.", "Семьи и школы — уже сейчас, компании — скоро. Мы говорим, что есть что.")],
-              ["clock", t("Calm, never punitive", "Sakit, cəzasız", "Спокойно, без наказаний"), t("Pauses with a clear end. Calls and SOS always work.", "Aydın sonu olan fasilələr. Zənglər və SOS həmişə işləyir.", "Паузы с понятным концом. Звонки и SOS работают всегда.")],
+              ["clock", t("Calm, never punitive", "Sakit, cəzasız", "Спокойно, без наказаний"), t("Pauses with a clear end. Calls and SOS keep working.", "Aydın sonu olan fasilələr. Zənglər və SOS işləyir.", "Паузы с понятным концом. Звонки и SOS работают.")],
               ["users", t("Open, not spying", "Açıq, izləmədən", "Открыто, без слежки"), t("Kids ask, parents decide, and only the family sees the map.", "Uşaq soruşur, valideyn qərar verir, xəritəni yalnız ailə görür.", "Дети просят, родители решают, карту видит только семья.")],
               ["globe", t("One system for every role", "Hər rol üçün bir sistem", "Одна система для всех ролей"), t("The same rules engine at home, in school and at work.", "Evdə, məktəbdə və işdə eyni qaydalar mexanizmi.", "Один механизм правил дома, в школе и на работе.")],
             ].map(([i, h, p]) => <div key={h} className="sr-func"><span className="sr-func-ic"><Ico n={i} s={22} w={2.2} /></span><h3>{h}</h3><p>{p}</p></div>)}

@@ -126,7 +126,7 @@ export function FamilyLogin() {
   const title = t("Family", "Ailə", "Семья");
   return (
     <AuthShell eyebrow={title} icon="users" art={<ParentHome />}
-      points={t(["Parents stay in charge", "Calls always work", "Kids can ask for time"], ["Nəzarət valideynlərdədir", "Zənglər həmişə işləyir", "Uşaqlar əlavə vaxt istəyə bilər"], ["Решают родители", "Звонки работают всегда", "Дети могут попросить время"])}>
+      points={t(["Parents stay in charge", "Calls keep working", "Kids can ask for time"], ["Nəzarət valideynlərdədir", "Zənglər işləyir", "Uşaqlar əlavə vaxt istəyə bilər"], ["Решают родители", "Звонки работают", "Дети могут попросить время"])}>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}><Logo /><h1>{title}</h1></div>
       <p className="muted">{t(<>There's no website log-in for families. Your family lives in the <strong>TopGuard</strong> app on iPhone, iPad and Android.</>,
         <>Ailələr üçün saytda giriş yoxdur. Ailəniz iPhone, iPad və Android üçün <strong>TopGuard</strong> tətbiqindədir.</>,
@@ -149,7 +149,7 @@ export function CorporationsLogin() {
   const title = t("Companies", "Şirkətlər", "Компании");
   return (
     <AuthShell eyebrow={title} icon="laptop"
-      points={t(["Coming soon", "Calls always work"], ["Tezliklə", "Zənglər həmişə işləyir"], ["Скоро", "Звонки работают всегда"])}>
+      points={t(["Coming soon", "Calls keep working"], ["Tezliklə", "Zənglər işləyir"], ["Скоро", "Звонки работают"])}>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}><Logo /><h1>{title}</h1></div>
       <p className="muted">{t("TopGuard for companies is coming soon. Company log-in opens when it launches.",
         "Şirkətlər üçün TopGuard tezliklə. Şirkət girişi istifadəyə veriləndə açılacaq.",

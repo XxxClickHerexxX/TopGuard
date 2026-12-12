@@ -40,7 +40,7 @@ export function Apps() {
   async function addApp(n: string, u: string, color = "#37905F") {
     setMsg({});
     const clean = u.trim();
-    if (!/^https:\/\/[^\s/$.?#].[^\s]*$/i.test(clean)) return setMsg({ error: L("The address must start with https:// — for example https://www.desmos.com/calculator", "Ünvan https:// ilə başlamalıdır, məsələn https://www.desmos.com/calculator", "Адрес должен начинаться с https://, например https://www.desmos.com/calculator") });
+    if (!/^https:\/\/[^\s/$.?#].[^\s]*$/i.test(clean)) return setMsg({ error: L("The address must start with https://, for example https://www.desmos.com/calculator", "Ünvan https:// ilə başlamalıdır, məsələn https://www.desmos.com/calculator", "Адрес должен начинаться с https://, например https://www.desmos.com/calculator") });
     const { error } = await db.from("school_apps").insert({ org_id: org.id, name: n.trim(), url: clean, color, position: apps?.length ?? 0 });
     if (error) return setMsg({ error: error.message });
     setName(""); setUrl("https://"); reload(); syncPhones(org.id, "apps"); setMsg({ ok: L(`${n} added. Students see it in the Apps tab right away.`, `${n} əlavə olundu. Şagirdlər onu dərhal Tətbiqlər bölməsində görəcək.`, `${n} добавлено. Ученики сразу увидят его во вкладке «Приложения».`) });
@@ -62,10 +62,10 @@ export function Apps() {
 
       <div className="card stack">
         <div className="row"><h2>{L("Allowed phone apps", "İcazəli telefon tətbiqləri", "Разрешённые приложения")}</h2>
-          <Help>{L("These apps stay open during school. During setup, each student picks exactly these in Apple's app list, and TopGuard checks the choice with a quick screen check. Phone and Messages are always included.",
+          <Help>{L("These apps stay open during school. During setup, each student picks exactly these in Apple's app list, and TopGuard checks the choice with a quick screen check. Phone and Messages are included.",
             "Bu tətbiqlər dərs zamanı açıq qalır. Quraşdırma zamanı hər şagird Apple-ın siyahısında məhz bunları seçir, TopGuard isə seçimi qısa ekran yoxlaması ilə təsdiqləyir. Telefon və Mesajlar həmişə daxildir.",
             "Эти приложения открыты во время уроков. При настройке каждый ученик выбирает именно их в списке Apple, а TopGuard проверяет выбор быстрой проверкой экрана. Телефон и Сообщения всегда включены.")}</Help></div>
-        <p className="muted">{L("Phone and Messages are always allowed. Add others only if your school permits them (for example WhatsApp).", "Telefon və Mesajlar həmişə icazəlidir. Digərlərini yalnız məktəbiniz icazə verirsə əlavə edin (məsələn WhatsApp).", "Телефон и Сообщения разрешены всегда. Добавляйте другие, только если школа это разрешает (например WhatsApp).")}</p>
+        <p className="muted">{L("Phone and Messages are allowed. Add others only if your school permits them (for example WhatsApp).", "Telefon və Mesajlar icazəlidir. Digərlərini yalnız məktəbiniz icazə verirsə əlavə edin (məsələn WhatsApp).", "Телефон и Сообщения разрешены. Добавляйте другие, только если школа это разрешает (например WhatsApp).")}</p>
         <div>{allowed.map((n) => (
           <span key={n} className={"chip" + (n === "Phone" || n === "Messages" ? " locked" : "")}>{n}
             {n !== "Phone" && n !== "Messages" && <button className="link danger" title={L(`Remove ${n}`, `${n} çıxar`, `Убрать ${n}`)} onClick={() => saveAllowed(allowed.filter((x) => x !== n))}><Icon name="x" size={14} /></button>}

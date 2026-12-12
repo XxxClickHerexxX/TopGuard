@@ -106,7 +106,7 @@ const index = (t: T): [string, [string, string][]][] => [
     [t("This week", "Bu həftə", "На этой неделе"), t("Minutes locked and tries to open paused apps", "Kilidli dəqiqələr və dayandırılmış tətbiqləri açma cəhdləri", "Минуты блокировки и попытки открыть приложения на паузе")],
   ]],
   [t("Safety", "Təhlükəsizlik", "Безопасность"), [
-    [t("Always open", "Həmişə açıq", "Всегда открыто"), t("Phone, Messages to family and Emergency SOS", "Telefon, ailəyə mesajlar və təcili SOS", "Телефон, сообщения семье и экстренный SOS")],
+    [t("Open during locks", "Kilid zamanı açıq", "Открыто при блокировке"), t("Phone, Messages to family and Emergency SOS", "Telefon, ailəyə mesajlar və təcili SOS", "Телефон, сообщения семье и экстренный SOS")],
     [t("Emergency screen", "Təcili ekran", "Экран экстренной помощи"), t("Parents' numbers and the emergency number, one tap away", "Valideynlərin nömrələri və təcili nömrə, bir toxunuşla", "Номера родителей и экстренный номер в одно касание")],
     [t("Removal alerts", "Silinmə bildirişləri", "Оповещения об удалении"), t("Parents hear if TopGuard is removed or a phone goes quiet", "TopGuard silinsə və ya telefon susarsa, valideynlər xəbər tutur", "Родители узнают, если TopGuard удалят или телефон замолчит")],
     [t("Leaving needs a parent", "Çıxmaq üçün valideyn lazımdır", "Выход только с разрешения родителя"), t("A phone can't quietly leave the family", "Telefon ailədən xəbərsiz çıxa bilməz", "Телефон не может тихо выйти из семьи")],
@@ -204,9 +204,9 @@ export function MxFamilies() {
               "Xeyr. TopGuard tətbiqləri dayandırır, amma onların içində nə olduğunu heç vaxt görmür. Ailə çatı yalnız ailənizin daxilində qalır.",
               "Нет. TopGuard ставит приложения на паузу и никогда не видит, что внутри них. Семейный чат остаётся внутри семьи.")],
           [t("What happens in an emergency?", "Təcili vəziyyətdə nə olur?", "Что будет в экстренной ситуации?"),
-            t("Calls, Messages to family and Emergency SOS always work. The Emergency screen lists the parents' numbers and the local emergency number.",
+            t("Calls, Messages to family and Emergency SOS keep working. The Emergency screen lists the parents' numbers and the local emergency number.",
               "Zənglər, ailəyə mesajlar və təcili SOS həmişə işləyir. Təcili ekranda valideynlərin nömrələri və yerli təcili yardım nömrəsi var.",
-              "Звонки, сообщения семье и экстренный SOS работают всегда. На экране экстренной помощи есть номера родителей и местный экстренный номер.")],
+              "Звонки, сообщения семье и экстренный SOS работают. На экране экстренной помощи есть номера родителей и местный экстренный номер.")],
         ]} />
       </Section>
 

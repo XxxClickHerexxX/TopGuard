@@ -251,7 +251,7 @@ export function MascotBuddy() {
   const answer = (id: Topic) => {
     switch (id) {
       case "how": return { text: t(
-        "You set the rules once: days, hours and the people. At those times distracting apps rest on the phone, by themselves. Calls, family messages and SOS always stay open, and children can ask for more time.",
+        "You set the rules once: days, hours and the people. At those times distracting apps rest on the phone, by themselves. Calls, family messages and SOS stay open, and children can ask for more time.",
         "Qaydaları bir dəfə qurursunuz: günlər, saatlar və insanlar. O vaxtlarda diqqəti yayındıran tətbiqlər telefonda özü dincəlir. Zənglər, ailə mesajları və SOS həmişə açıqdır, uşaqlar əlavə vaxt istəyə bilər.",
         "Вы один раз задаёте правила: дни, часы и людей. В это время отвлекающие приложения на телефоне отдыхают сами. Звонки, сообщения семье и SOS всегда открыты, а дети могут попросить ещё времени."),
         to: "/how-it-works", go: t("See how it works", "Necə işlədiyinə bax", "Как это работает") };

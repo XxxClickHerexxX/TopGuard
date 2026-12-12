@@ -229,7 +229,7 @@ export function AyselPhone({ state, left = 600 }: { state: AskState; left?: numb
         ? <TimerCard tone="places" icon="unlock" title={t("Extra time from Mum", "Anadan əlavə vaxt", "Дополнительное время от мамы")} sub={t("Apps open · then Dinner again", "Tətbiqlər açıqdır · sonra yenə Şam yeməyi", "Приложения открыты · потом снова Ужин")} time={mm} done={Math.ceil((left / 600) * 10)} pill={t("+10 min", "+10 dəq", "+10 мин")} live={false} />
         : <TimerCard tone="meals" icon="meals" title={t("Dinner · Locked", "Şam yeməyi · Kilidli", "Ужин · Заблокировано")} sub={t("Apps open at 20:00", "Tətbiqlər 20:00-da açılır", "Приложения откроются в 20:00")} time="48:12" done={5} />}
       <div className="m-card m-apps">
-        <small className="m-label">{t("Always open", "Həmişə açıq", "Всегда открыты")}</small>
+        <small className="m-label">{t("Open during locks", "Kilid zamanı açıq", "Открыты при блокировке")}</small>
         <div className="m-app-row">
           {([[t("Phone", "Telefon", "Телефон"), "phone", "#34C759"], [t("Messages", "Mesajlar", "Сообщения"), "chat", "#30B0FF"], [t("Maps", "Xəritələr", "Карты"), "map", "#5AC8A8"], [t("Calc", "Kalkulyator", "Калькулятор"), "plus", "#8E8E93"]] as [string, string, string][]).map(([n, i, c]) => (
             <span key={i}><b style={{ background: c }}><Ico n={i} s={14} w={2.4} /></b><small>{n}</small></span>

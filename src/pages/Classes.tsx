@@ -111,7 +111,7 @@ function ManageClasses() {
   }, [org.id], 30_000);
 
   const fail = (m: string) => setMsg({ error: m });
-  const NOT_ASSIGNED = L("— Not assigned —", "— Təyin olunmayıb —", "— Не назначен —");
+  const NOT_ASSIGNED = L("Not assigned", "Təyin olunmayıb", "Не назначен");
 
   async function addHomerooms(e: React.FormEvent) {
     e.preventDefault(); setMsg({});

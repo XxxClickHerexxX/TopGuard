@@ -44,7 +44,7 @@ export function ProHero() {
   ];
   const copy: Record<Who, { lead: string; cta: ReactNode; note: string; phones: ReactNode[]; banners: ReactNode }> = {
     family: {
-      lead: t("Set homework, dinner and bedtime once. Children's phones rest on time and open on time, and calls always ring.",
+      lead: t("Set homework, dinner and bedtime once. Children's phones rest on time and open on time, and calls still ring.",
         "Dərs, şam yeməyi və yuxu vaxtını bir dəfə qurun. Uşaqların telefonları vaxtında dincəlir, vaxtında açılır, zənglər isə həmişə gəlir.",
         "Задайте уроки, ужин и сон один раз. Телефоны детей отдыхают и открываются вовремя, а звонки проходят всегда."),
       cta: <StoreButtons />,
@@ -107,7 +107,7 @@ export function ProHero() {
       </div>
       <div className="mx-wrap">
         <ul className="pr-facts">
-          <li><Ico n="phone" s={16} w={2.2} />{t("Calls and Emergency SOS always open", "Zənglər və təcili SOS həmişə açıq", "Звонки и экстренный SOS всегда открыты")}</li>
+          <li><Ico n="phone" s={16} w={2.2} />{t("Calls and Emergency SOS stay open", "Zənglər və təcili SOS açıq", "Звонки и экстренный SOS открыты")}</li>
           <li><Ico n="shield" s={16} w={2.2} />{t("Works on iPhone and Android", "iPhone və Android-də işləyir", "Работает на iPhone и Android")}</li>
           <li><Ico n="map" s={16} w={2.2} />{t("Latest position only, no history", "Yalnız son mövqe, tarixçə yoxdur", "Только последнее место, без истории")}</li>
           <li><Ico n="globe" s={16} w={2.2} />{t("English, Azərbaycanca, Русский", "English, Azərbaycanca, Русский", "English, Azərbaycanca, Русский")}</li>
@@ -220,7 +220,7 @@ export function ProPlaces() {
     { id: "school", ic: "book", title: t("Schools", "Məktəblər", "Школы"), to: "/education", go: t("For schools", "Məktəblər üçün", "Для школ"),
       lead: t("Lessons without phones, run by the timetable.", "Cədvəllə idarə olunan telefonsuz dərslər.", "Уроки без телефонов по расписанию."),
       points: [t("Class lists, early leave and attendance", "Sinif siyahıları, erkən çıxış və davamiyyət", "Списки классов, ранний уход и посещаемость"),
-        t("Private staff–student chats", "Müəllim–şagird şəxsi söhbətləri", "Личные чаты сотрудников и учеников"),
+        t("Private staff and student chats", "Müəllim–şagird şəxsi söhbətləri", "Личные чаты сотрудников и учеников"),
         t("Families can link a child's school account", "Ailələr uşağın məktəb hesabını bağlaya bilər", "Семья может привязать школьный аккаунт ребёнка")] },
     { id: "work", ic: "shield", title: t("Companies", "Şirkətlər", "Компании"), to: "/industrial", go: t("For companies", "Şirkətlər üçün", "Для компаний"), tag: t("Coming soon", "Tezliklə", "Скоро"),
       lead: t("Focused shifts and safe zones on site.", "Obyektdə diqqətli növbələr və təhlükəsiz zonalar.", "Сосредоточенные смены и безопасные зоны на объекте."),

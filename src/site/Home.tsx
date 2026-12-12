@@ -140,7 +140,7 @@ export function EveningStory() {
           <div className="fk-wrap">
             <h1 id="story-title">Phones rest<Dot /> <span className="fk-h-accent">Family time stays<Dot /></span></h1>
             <p className="fk-lead">TopGuard lets parents pause distracting apps on the family's iPhones for dinner, homework, bedtime
-              or a car trip. Calls always work, and everything opens again on time.</p>
+              or a car trip. Calls keep working, and everything opens again on time.</p>
             <div className="fk-actions">
               <Link to="/#join" className="fk-btn">Join the family test <Ico n="arrow" s={17} w={2.2} /></Link>
               <Link to="/#platform" className="fk-btn ghost">For schools and investors</Link>
@@ -157,7 +157,7 @@ export function EveningStory() {
             <p className="fk-story-rest fk-story-lead">A parent starts family time. Apps pause on the phones nearby, the countdown
               stays on every Lock Screen, and at eight everything opens again by itself.</p>
             <ul className="fk-story-rest fk-story-facts">
-              <li><Ico n="phone" s={18} /><span>Calls and Emergency SOS always work</span></li>
+              <li><Ico n="phone" s={18} /><span>Calls and Emergency SOS keep working</span></li>
               <li><Ico n="clock" s={18} /><span>Ends on time, with no one to remember</span></li>
               <li><Ico n="help" s={18} /><span>Children can ask for more time</span></li>
             </ul>
@@ -270,7 +270,7 @@ export function Safety() {
         <div className="fk-safety">
           <ul className="fk-promises">
             {([
-              ["phone", "Calls and SOS always work", "Phone calls and Emergency SOS work during every lock, and Messages to your family stays open. A parent can choose more apps to keep open."],
+              ["phone", "Calls and SOS keep working", "Phone calls and Emergency SOS work during every lock, and Messages to your family stays open. A parent can choose more apps to keep open."],
               ["device", "You know every phone", "Before a phone joins, you see its model and iOS version. Not the phone you expect? Don't add it."],
               ["bell", "Told when it matters", "If TopGuard is removed from a child's phone, or a phone goes quiet for a day, parents get a notification."],
               ["shield", "Only parents decide", "Children can ask, but only parents lock, unlock and change rules. Other adults, like grandparents, join without those powers."],
@@ -333,7 +333,7 @@ const FAQ: { q: string; a: ReactNode }[] = [
   { q: "Which phones does it work on?",
     a: "Locks use Apple's Screen Time, so they work on iPhone and iPad. Everyone who should be locked needs TopGuard on their own iPhone or iPad." },
   { q: "Do calls still work when apps are paused?",
-    a: "Yes. Phone calls and Emergency SOS always work, and Messages to your family stays open. A parent can choose more apps to keep open." },
+    a: "Yes. Phone calls and Emergency SOS keep working, and Messages to your family stays open. A parent can choose more apps to keep open." },
   { q: "Who can see where we are?",
     a: "Only your family. The family map shows where each family phone is to the members of your family. Family time also uses location to lock only the phones that are near the parent who started it." },
   { q: "Can a child just delete the app?",

@@ -40,7 +40,7 @@ export function ChildPhone() {
         <span className="mz-b red">{t("Ask for time", "Vaxt istə", "Попросить время")}</span>
         <span className="mz-b">{t("Message", "Mesaj", "Сообщение")}</span>
       </div>
-      <small className="mz-eyebrow">{t("Always open", "Həmişə açıq", "Всегда открыто")}</small>
+      <small className="mz-eyebrow">{t("Open during locks", "Kilid zamanı açıq", "Открыто при блокировке")}</small>
       <div className="mz-apps">
         <span><i className="g"><Ico n="phone" s={14} w={2.4} /></i>{t("Phone", "Telefon", "Телефон")}</span>
         <span><i className="g"><Ico n="chat" s={14} w={2.4} /></i>{t("Messages", "Mesajlar", "Сообщения")}</span>
@@ -70,7 +70,7 @@ export function MascotHero() {
           <span className="mz-chip">{t("For families", "Ailələr üçün", "Для семей")}</span>
           <h1>{t("Lock from afar.", "Uzaqdan kilidləyin.", "Блокируйте издалека.")}<br />{t("Stay close.", "Yaxın qalın.", "Будьте рядом.")}</h1>
           <p className="mz-lead">{t(
-            "TopGuard locks your children's phones at homework, dinner and bedtime, from wherever you are. They can always call you and ask for more time.",
+            "TopGuard locks your children's phones at homework, dinner and bedtime, from wherever you are. They can still call you and ask for more time.",
             "TopGuard harada olmağınızdan asılı olmayaraq uşaqlarınızın telefonlarını dərs, şam yeməyi və yuxu vaxtı kilidləyir. Onlar sizə həmişə zəng edə və əlavə vaxt istəyə bilərlər.",
             "TopGuard блокирует телефоны ваших детей во время уроков, ужина и сна, где бы вы ни были. Они всегда могут позвонить вам и попросить ещё времени.")}</p>
           <div className="mz-actions">
@@ -105,7 +105,7 @@ export function FourFaces() {
   return (
     <section className="mz-sec white" id="faces">
       <div className="mx-wrap">
-        <h2 className="mz-h2 center">{t("Four faces. You always know.", "Dörd sifət. Həmişə bilirsiniz.", "Четыре лица. Вы всегда в курсе.")}</h2>
+        <h2 className="mz-h2 center">{t("Four faces. You know at a glance.", "Dörd sifət. bilirsiniz.", "Четыре лица. Вы в курсе.")}</h2>
         <p className="mz-sub center">{t("The lock in our logo shows each phone's status, in the app, on the Lock Screen and in the Dynamic Island.",
           "Loqomuzdakı kilid hər telefonun vəziyyətini göstərir: tətbiqdə, kilid ekranında və Dynamic Island-da.",
           "Замок из нашего логотипа показывает состояние каждого телефона: в приложении, на экране блокировки и в Dynamic Island.")}</p>

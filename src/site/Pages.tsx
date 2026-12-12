@@ -117,7 +117,7 @@ export function About() {
         <div className="fk-grid three">
           {([
             ["clock", "brand", "Rest, then open on time", "A pause should have a clear end. Everyone can see when apps open again."],
-            ["phone", "places", "Never cut off", "Calls and Emergency SOS always work. A parent is always reachable."],
+            ["phone", "places", "Never cut off", "Calls and Emergency SOS keep working. A parent stays reachable."],
             ["users", "family", "Ask, don't sneak", "Kids can ask for more time with a reason. Parents decide, openly."],
           ] as [string, Tone, string, string][]).map(([i, t, h, p], k) => (
             <Reveal key={h} className="fk-card" delay={k * 70} style={tone(t)}><span className="fk-ico solid"><Ico n={i} s={19} /></span><h3>{h}</h3><p>{p}</p></Reveal>
@@ -291,7 +291,7 @@ const TERMS: [string, string[]][] = [
     "By using TopGuard you agree to these terms. If you use it for a school or company, you agree on its behalf.",
   ]],
   ["Pilot and early access", [
-    "TopGuard is in an early pilot. Features may change, may not always work, and may be removed.",
+    "TopGuard is in an early pilot. Features may change, may not work as expected, and may be removed.",
     "We'll tell pilot schools about important changes before they happen.",
   ]],
   ["Accounts", [

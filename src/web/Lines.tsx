@@ -45,7 +45,7 @@ export function MxSchools() {
     <MxLayout>
       <PageHero status="now" statusText={t("Schools · available now", "Məktəblər · artıq mövcuddur", "Школы · уже доступно")}
         title={<>{t("Lessons without phones.", "Telefonsuz dərslər.", "Уроки без телефонов.")} <span className="tone">{t("No pouches.", "Kisəsiz.", "Без чехлов.")}</span></>}
-        lead={t("Phones rest in lessons, inside the school zone. Calls home always work.", "Telefonlar dərslərdə, məktəb ərazisində dincəlir. Evə zənglər həmişə işləyir.", "Телефоны отдыхают на уроках, на территории школы. Звонки домой работают всегда.")}
+        lead={t("Phones rest in lessons, inside the school zone. Calls home keep working.", "Telefonlar dərslərdə, məktəb ərazisində dincəlir. Evə zənglər işləyir.", "Телефоны отдыхают на уроках, на территории школы. Звонки домой работают.")}
         cta={t("Book a meeting", "Görüş təyin edin", "Записаться на встречу")} second={[t("See a school day", "Məktəb gününə baxın", "Посмотреть школьный день"), "#day"]} phones={[<StaffToday key="a" />, <StudentLesson key="b" />, <StudentEarlyLeave key="c" />]} />
 
       <Section id="day" title={t("A school day with TopGuard.", "TopGuard ilə bir məktəb günü.", "Школьный день с TopGuard.")}
@@ -147,7 +147,7 @@ export function MxSchools() {
               "Şagirdin telefonu həm ailədə, həm də məktəbdə olduqda, dərs saatlarında məktəbin kilidi və dərs tətbiqləri üstündür. Dərsdən kənarda ailə qaydaları işləyir.",
               "Если телефон ученика есть и в семье, и в школе, во время уроков действуют блокировка и учебные приложения школы. Вне уроков работают семейные правила.")}</p></div></div>
           <div className="mx-principle"><Ico n="shield" s={24} /><div><h3>{t("Each side sees only its own", "Hər tərəf yalnız özününkünü görür", "Каждая сторона видит только своё")}</h3>
-            <p>{t("The school never sees family data. Calls, Messages and SOS stay open for everyone, always.", "Məktəb ailə məlumatlarını heç vaxt görmür. Zənglər, Mesajlar və SOS hər kəs üçün həmişə açıqdır.", "Школа никогда не видит данные семьи. Звонки, Сообщения и SOS всегда открыты для всех.")}</p></div></div>
+            <p>{t("The school never sees family data. Calls, Messages and SOS stay open for everyone.", "Məktəb ailə məlumatlarını heç vaxt görmür. Zənglər, Mesajlar və SOS hər kəs üçün açıqdır.", "Школа никогда не видит данные семьи. Звонки, Сообщения и SOS открыты для всех.")}</p></div></div>
         </div>
       </Section>
 
@@ -155,7 +155,7 @@ export function MxSchools() {
         <Faq items={[
           [t("When can we start?", "Nə vaxt başlaya bilərik?", "Когда можно начать?"), t("Now. Book a meeting and we'll set up your school with you.", "İndi. Görüş təyin edin, məktəbinizi sizinlə birlikdə quraq.", "Сейчас. Запишитесь на встречу, и мы вместе настроим вашу школу.")],
           [t("Does every student need an iPhone?", "Hər şagirdin iPhone-u olmalıdırmı?", "Нужен ли каждому ученику iPhone?"), t("No. TopGuard works on iPhone and Android.", "Xeyr. TopGuard iPhone və Android-də işləyir.", "Нет. TopGuard работает на iPhone и Android.")],
-          [t("Can students still call home?", "Şagirdlər evə zəng edə bilərmi?", "Смогут ли ученики позвонить домой?"), t("Yes. The Phone app and Messages are never paused, and Emergency SOS always works.", "Bəli. Telefon və Mesajlar heç vaxt dayandırılmır, təcili SOS isə həmişə işləyir.", "Да. Телефон и Сообщения никогда не ставятся на паузу, а экстренный SOS работает всегда.")],
+          [t("Can students still call home?", "Şagirdlər evə zəng edə bilərmi?", "Смогут ли ученики позвонить домой?"), t("Yes. The Phone app and Messages are never paused, and Emergency SOS keeps working.", "Bəli. Telefon və Mesajlar heç vaxt dayandırılmır, təcili SOS isə işləyir.", "Да. Телефон и Сообщения никогда не ставятся на паузу, а экстренный SOS работает.")],
           [t("Do we need new hardware?", "Yeni avadanlıq lazımdırmı?", "Нужно ли новое оборудование?"), t("No pouches, lockers or scanners. Students use their own phones and staff use the app and the web panel.", "Kisə, şkaf və ya skaner lazım deyil. Şagirdlər öz telefonlarından, əməkdaşlar isə tətbiqdən və veb paneldən istifadə edir.", "Никаких чехлов, шкафчиков и сканеров. Ученики пользуются своими телефонами, сотрудники — приложением и веб-панелью.")],
         ]} />
       </Section>
@@ -191,7 +191,7 @@ export function MxWorkplaces() {
         <div className="mx-principles">
           {[
             ["shield", t("Construction sites", "Tikinti obyektləri", "Стройплощадки"), t("Lock phones inside the site and near cranes during a shift; open them in the cabin at lunch.", "Növbə zamanı obyektdə və kranların yanında telefonları kilidləyin; nahar vaxtı kabinədə açın.", "Блокируйте телефоны на площадке и у кранов во время смены; открывайте их в бытовке на обеде.")],
-            ["sos", t("Hospitals", "Xəstəxanalar", "Больницы"), t("Quiet phones in theatres and on ward rounds, while on-call calls always ring.", "Əməliyyatxanalarda və palata gəzişlərində telefonlar susur, növbətçi zənglər isə həmişə gəlir.", "Тишина в операционных и на обходах, а звонки дежурным всегда проходят.")],
+            ["sos", t("Hospitals", "Xəstəxanalar", "Больницы"), t("Quiet phones in theatres and on ward rounds, while on-call calls still ring.", "Əməliyyatxanalarda və palata gəzişlərində telefonlar susur, növbətçi zənglər isə gəlir.", "Тишина в операционных и на обходах, а звонки дежурным проходят.")],
             ["lock", t("Banking and secure floors", "Bank və qorunan mərtəbələr", "Банки и охраняемые этажи"), t("Rest personal phones on trading floors and in secure rooms, by place and hours.", "Ticarət zallarında və qorunan otaqlarda şəxsi telefonları yerə və saata görə dincəldin.", "Личные телефоны отдыхают в торговых залах и защищённых комнатах, по месту и часам.")],
             ["settings", t("Manufacturing", "İstehsalat", "Производство"), t("Keep attention on the line during shifts, with breaks that open phones on time.", "Növbə zamanı diqqət xəttdə qalsın, fasilələrdə telefonlar vaxtında açılsın.", "Внимание на линии во время смены, а на перерывах телефоны открываются вовремя.")],
           ].map(([i, h, p]) => <div key={i} className="mx-principle"><Ico n={i} s={22} /><div><h3>{h}</h3><p>{p}</p></div></div>)}
@@ -205,7 +205,7 @@ export function MxWorkplaces() {
             ["pin", t("Places and zones", "Məkanlar və zonalar", "Места и зоны"), t("Locks inside a circle on a map, checked on the phone itself.", "Xəritədə dairənin içində kilid, telefonun özündə yoxlanılır.", "Блокировка внутри круга на карте, проверяется на самом телефоне.")],
             ["clock", t("Times and schedules", "Vaxtlar və cədvəllər", "Время и расписания"), t("Shifts, breaks and exceptions, running even offline.", "Növbələr, fasilələr və istisnalar, internet olmadan da işləyir.", "Смены, перерывы и исключения, работают даже без интернета.")],
             ["users", t("Roles and approvals", "Rollar və təsdiqlər", "Роли и подтверждения"), t("Different people see different things; phones are approved in person.", "Fərqli insanlar fərqli şeylər görür; telefonlar üzbəüz təsdiqlənir.", "Разные люди видят разное; телефоны подтверждают лично.")],
-            ["phone", t("Calls always work", "Zənglər həmişə işləyir", "Звонки работают всегда"), t("Phone calls and Emergency SOS stay open during every lock.", "Hər kilid zamanı telefon zəngləri və təcili SOS açıq qalır.", "Звонки и экстренный SOS открыты во время любой блокировки.")],
+            ["phone", t("Calls keep working", "Zənglər işləyir", "Звонки работают"), t("Phone calls and Emergency SOS stay open during every lock.", "Hər kilid zamanı telefon zəngləri və təcili SOS açıq qalır.", "Звонки и экстренный SOS открыты во время любой блокировки.")],
           ].map(([i, h, p]) => <div key={i} className="mx-principle"><Ico n={i} s={24} /><div><h3>{h}</h3><p>{p}</p></div></div>)}
         </div>
       </Section>

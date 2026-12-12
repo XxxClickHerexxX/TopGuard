@@ -83,7 +83,7 @@ export function MxHome() {
           <div className="mx-wrap sr-hero-copy">
             <p className="sr-name">TopGuard</p>
             <h1>{t("Focus has a place.", "Fokusun öz yeri var.", "У фокуса есть место.")}</h1>
-            <p className="sr-lead">{t("TopGuard pauses distracting apps at home, in class and at work, by place, time and role. Calls, family messages and SOS always stay open.",
+            <p className="sr-lead">{t("TopGuard pauses distracting apps at home, in class and at work, by place, time and role. Calls, family messages and SOS stay open.",
               "TopGuard evdə, dərsdə və işdə diqqəti yayındıran tətbiqləri yerə, vaxta və rola görə dayandırır. Zənglər, ailə mesajları və SOS həmişə açıq qalır.",
               "TopGuard приостанавливает отвлекающие приложения дома, на уроках и на работе — по месту, времени и роли. Звонки, семейные сообщения и SOS всегда работают.")}</p>
             <div className="sr-actions">
@@ -108,7 +108,7 @@ export function MxHome() {
         {/* 2. Plain facts (SOCAR-style figures, all true today) */}
         <section className="sr-facts" aria-label={t("TopGuard in short", "Qısaca TopGuard", "Коротко о TopGuard")}>
           <div className="mx-wrap sr-facts-row">
-            <div><b>{t("Always", "Həmişə", "Всегда")}</b><span>{t("Calls, family messages and SOS stay open", "Zənglər, ailə mesajları və SOS açıqdır", "Звонки, сообщения семье и SOS открыты")}</span></div>
+            <div><b>{t("During locks", "Kilid zamanı", "При блокировке")}</b><span>{t("Calls, family messages and SOS stay open", "Zənglər, ailə mesajları və SOS açıqdır", "Звонки, сообщения семье и SOS открыты")}</span></div>
             <div><b className="mx-num">50 m – 2 km</b><span>{t("Place radius for a rule", "Qayda üçün yer radiusu", "Радиус места для правила")}</span></div>
             <div><b>{t("Offline", "İnternetsiz", "Офлайн")}</b><span>{t("Rules keep running on the phone", "Qaydalar telefonda işləməyə davam edir", "Правила продолжают работать на телефоне")}</span></div>
             <div><b className="mx-num">AZ · RU · EN</b><span>{t("This website, in three languages", "Bu sayt, üç dildə", "Этот сайт на трёх языках")}</span></div>
@@ -204,7 +204,7 @@ export function MxHome() {
                 <li><Ico n="check" s={16} w={2.6} />{t("Answer requests from anywhere", "Sorğulara istənilən yerdən cavab verin", "Отвечайте на запросы откуда угодно")}</li>
                 <li><Ico n="check" s={16} w={2.6} />{t("See where each phone is now, nothing more", "Hər telefonun indi harada olduğunu görün, artıq heç nə", "Видно, где телефон сейчас, и ничего больше")}</li></ul></div>
               <div><h3>{t("For children", "Uşaqlar üçün", "Для детей")}</h3><ul>
-                <li><Ico n="check" s={16} w={2.6} />{t("Calls, family messages and SOS always work", "Zənglər, ailə mesajları və SOS həmişə işləyir", "Звонки, сообщения семье и SOS всегда работают")}</li>
+                <li><Ico n="check" s={16} w={2.6} />{t("Calls, family messages and SOS keep working", "Zənglər, ailə mesajları və SOS işləyir", "Звонки, сообщения семье и SOS работают")}</li>
                 <li><Ico n="check" s={16} w={2.6} />{t("Every lock shows when it ends", "Hər kilid nə vaxt bitdiyini göstərir", "Каждая блокировка показывает, когда закончится")}</li>
                 <li><Ico n="check" s={16} w={2.6} />{t("Their phone says when the family can see the map", "Telefon ailənin xəritəni gördüyünü bildirir", "Телефон сообщает, что семья видит карту")}</li></ul></div>
             </div>
@@ -217,7 +217,7 @@ export function MxHome() {
         <section className="sr-sec" id="compare">
           <div className="mx-wrap">
             <h2 className="sr-h2 center">{t("Better than a pouch or a locker.", "Kisədən və şkafdan yaxşı.", "Лучше чехла или шкафчика.")}</h2>
-            <p className="sr-sub center-x">{t("The phone stays with its owner, calls always work, and nobody has to stand at the door.", "Telefon sahibində qalır, zənglər həmişə işləyir və heç kim qapıda dayanmalı deyil.", "Телефон остаётся у владельца, звонки работают всегда, и никому не нужно стоять у двери.")}</p>
+            <p className="sr-sub center-x">{t("The phone stays with its owner, calls keep working, and nobody has to stand at the door.", "Telefon sahibində qalır, zənglər işləyir və heç kim qapıda dayanmalı deyil.", "Телефон остаётся у владельца, звонки работают, и никому не нужно стоять у двери.")}</p>
             <Compare />
           </div>
         </section>
@@ -241,7 +241,7 @@ export function MxHome() {
             <h2 className="sr-h2 center">{t("Questions people ask first.", "İlk verilən suallar.", "Частые вопросы.")}</h2>
             <Faq items={[
               [t("Can my child still call me during a lock?", "Kilid zamanı uşağım mənə zəng edə bilərmi?", "Сможет ли ребёнок позвонить мне во время блокировки?"),
-                t("Yes. Phone calls, Messages to family and Emergency SOS always stay open, whatever rule is running.", "Bəli. Hansı qayda işləsə də, telefon zəngləri, ailəyə mesajlar və təcili SOS həmişə açıq qalır.", "Да. Звонки, сообщения семье и экстренный SOS работают всегда, какое бы правило ни действовало.")],
+                t("Yes. Phone calls, Messages to family and Emergency SOS stay open, whatever rule is running.", "Bəli. Hansı qayda işləsə də, telefon zəngləri, ailəyə mesajlar və təcili SOS açıq qalır.", "Да. Звонки, сообщения семье и экстренный SOS работают, какое бы правило ни действовало.")],
               [t("Can my child ask for more time?", "Uşağım əlavə vaxt istəyə bilərmi?", "Может ли ребёнок попросить больше времени?"),
                 t("Yes. Children tap Ask for time and choose the whole phone, a few minutes or one app, with a reason. Parents answer from their own phone.", "Bəli. Uşaq «Vaxt istə» düyməsinə toxunur, bütün telefonu, bir neçə dəqiqəni və ya bir tətbiqi seçir və səbəbini yazır. Valideynlər öz telefonlarından cavab verir.", "Да. Ребёнок нажимает «Попросить время», выбирает весь телефон, несколько минут или одно приложение и пишет причину. Родители отвечают со своего телефона.")],
               [t("Can parents see where we have been?", "Valideynlər harada olduğumuzu görə bilərmi?", "Видят ли родители, где мы были?"),
@@ -280,7 +280,7 @@ export function MxHome() {
   const scenes = [
     { id: "top", sky: "morning" as const, h1: true, label: t("Morning", "Səhər", "Утро"),
       title: t("Focus has a time.", "Fokusun öz vaxtı var.", "У фокуса есть время."),
-      text: t("TopGuard pauses distracting apps by place, time and role. Calls, family messages and SOS always stay open.", "TopGuard diqqəti yayındıran tətbiqləri yerə, vaxta və rola görə dayandırır. Zənglər, ailə mesajları və SOS həmişə açıq qalır.", "TopGuard приостанавливает отвлекающие приложения по месту, времени и роли. Звонки, сообщения семье и SOS всегда работают."),
+      text: t("TopGuard pauses distracting apps by place, time and role. Calls, family messages and SOS stay open.", "TopGuard diqqəti yayındıran tətbiqləri yerə, vaxta və rola görə dayandırır. Zənglər, ailə mesajları və SOS açıq qalır.", "TopGuard приостанавливает отвлекающие приложения по месту, времени и роли. Звонки, сообщения семье и SOS работают."),
       extra: <div className="dk-actions">{actions}</div>, art: <Fk><ParentHome /></Fk> },
     { id: "school", sky: "school" as const, label: t("Education", "Təhsil", "Образование"),
       title: t("Lessons without phones.", "Telefonsuz dərslər.", "Уроки без телефонов."),

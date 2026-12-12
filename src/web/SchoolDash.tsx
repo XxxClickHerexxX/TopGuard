@@ -279,7 +279,7 @@ export function DashboardPeek() {
     </section>,
     Apps: () => <section className="sd-card"><h5>{t("Open during lessons", "Dərs zamanı açıq", "Открыто на уроках")}</h5>
       {Object.entries(apps).map(([a, on]) => <div key={a} className="sd-row"><span className="sd-av"><Ico n={a === "Phone" ? "phone" : a === "Messages" ? "chat" : a === "Maps" ? "map" : a === "Camera" ? "device" : a === "Calculator" ? "plus" : "book"} s={14} /></span>
-        <div className="sd-grow"><b>{W(a)}</b><small>{a === "Phone" ? t("Calls always work", "Zənglər həmişə işləyir", "Звонки работают всегда") : on ? t("Open in lessons", "Dərsdə açıq", "Открыто на уроках") : t("Paused in lessons", "Dərsdə dayandırılıb", "На паузе на уроках")}</small></div>
+        <div className="sd-grow"><b>{W(a)}</b><small>{a === "Phone" ? t("Calls keep working", "Zənglər işləyir", "Звонки работают") : on ? t("Open in lessons", "Dərsdə açıq", "Открыто на уроках") : t("Paused in lessons", "Dərsdə dayandırılıb", "На паузе на уроках")}</small></div>
         <Toggle on={on} locked={a === "Phone"} set={(v) => { setApps((x) => ({ ...x, [a]: v })); say(`${W(a)}: ${v ? t("open during lessons", "dərsdə açıq", "открыто на уроках") : t("paused during lessons", "dərsdə dayandırılıb", "на паузе на уроках")}`); }} label={`${W(a)}: ${t("open during lessons", "dərsdə açıq", "открыто на уроках")}`} /></div>)}
     </section>,
     Staff: () => <>
@@ -294,7 +294,7 @@ export function DashboardPeek() {
       {([["zone", t("Lock phones inside the school zone", "Məktəb ərazisində telefonları kilidlə", "Блокировать телефоны на территории школы"), t("During lessons on the timetable", "Cədvəldəki dərslər zamanı", "Во время уроков по расписанию")],
         ["breaks", t("Open phones at break and lunch", "Tənəffüs və naharda telefonları aç", "Открывать телефоны на перемене и обеде"), t("Locks again when the next lesson starts", "Növbəti dərs başlayanda yenidən kilidlənir", "Снова блокируется, когда начинается следующий урок")],
         ["parents", t("Tell parents when a phone leaves the zone", "Telefon zonadan çıxanda valideynlərə bildir", "Сообщать родителям, когда телефон покидает зону"), t("During lessons only", "Yalnız dərs zamanı", "Только во время уроков")],
-        ["sos", t("Emergency SOS and calls", "Təcili SOS və zənglər", "Экстренный SOS и звонки"), t("Always on. Can't be turned off", "Həmişə aktiv. Söndürmək olmaz", "Всегда включено. Нельзя отключить")]] as const).map(([k, a, b]) => (
+        ["sos", t("Emergency SOS and calls", "Təcili SOS və zənglər", "Экстренный SOS и звонки"), t("On during every lock. Can't be turned off", "aktiv. Söndürmək olmaz", "включено. Нельзя отключить")]] as const).map(([k, a, b]) => (
         <div key={k} className="sd-row"><div className="sd-grow"><b>{a}</b><small>{b}</small></div>
           <Toggle on={settings[k]} locked={k === "sos"} set={(v) => { setSettings((s) => ({ ...s, [k]: v })); say(`${a}: ${v ? t("on", "aktiv", "вкл.") : t("off", "deaktiv", "выкл.")}`); }} label={a} /></div>
       ))}

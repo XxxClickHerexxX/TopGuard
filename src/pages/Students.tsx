@@ -247,7 +247,7 @@ export function Students() {
                   {org.uses_classes !== false && <td>{isAdmin && !org.schedule_by_group && homerooms.length > 0
                     ? <select className="cls-pick" value={homeId} disabled={placing === s.id} aria-label={L(`Class for ${name}`, `${name}: sinif`, `Класс: ${name}`)}
                         onChange={(e) => placeStudent(s.id, e.target.value)}>
-                        <option value="">{L("— Choose —", "— Seçin —", "— Выбрать —")}</option>
+                        <option value="">{L("Choose", "Seçin", "Выбрать")}</option>
                         {homerooms.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                       </select>
                     : homeroom ? <span className="badge plain">{homeroom}</span> : <span className="muted small">{org.schedule_by_group ? L("None yet", "Hələ yoxdur", "Пока нет") : L("Not placed", "Təyin olunmayıb", "Не назначен")}</span>}</td>}

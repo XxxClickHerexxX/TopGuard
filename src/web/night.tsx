@@ -25,7 +25,7 @@ function AppView({ app, left, grantLeft }: { app: App; left: string; grantLeft: 
     <h4>{t("Recents", "Son zənglər", "Недавние")}</h4>
     <ul>{[[t("Mum", "Ana", "Мама"), "19:02"], [t("Dad", "Ata", "Папа"), "18:40"], [t("Grandma", "Nənə", "Бабушка"), t("Yesterday", "Dünən", "Вчера")]].map(([n, w]) =>
       <li key={n}><span className="nh-av-face">{n.slice(0, 1)}</span><b>{n}</b><small>{w}</small><span className="nh-av-call"><Ico n="phone" s={14} w={2.2} /></span></li>)}</ul>
-    <p>{t("Calls always ring, even during Dinner.", "Zənglər həmişə gəlir, şam yeməyində də.", "Звонки проходят всегда, даже за ужином.")}</p></>;
+    <p>{t("Calls still ring, even during Dinner.", "Zənglər gəlir, şam yeməyində də.", "Звонки проходят даже за ужином.")}</p></>;
   else if (app.keep === "msg") body = <>
     <h4>{t("Family", "Ailə", "Семья")}</h4>
     <div className="nh-av-chat">
@@ -36,7 +36,7 @@ function AppView({ app, left, grantLeft }: { app: App; left: string; grantLeft: 
     <p>{t("Messages stay open for family.", "Mesajlar ailə üçün açıq qalır.", "Сообщения остаются открытыми для семьи.")}</p></>;
   else if (app.keep === "sos") body = <>
     <span className="nh-av-sos">SOS</span>
-    <p>{t("Emergency SOS always works. This is an example: nothing is called.", "Təcili SOS həmişə işləyir. Bu nümunədir: heç kimə zəng edilmir.", "Экстренный SOS работает всегда. Это пример: никто не вызывается.")}</p></>;
+    <p>{t("Emergency SOS keeps working. This is an example: nothing is called.", "Təcili SOS işləyir. Bu nümunədir: heç kimə zəng edilmir.", "Экстренный SOS работает. Это пример: никто не вызывается.")}</p></>;
   else if (app.keep === "fk") body = <>
     <h4>{t("Dinner", "Şam yeməyi", "Ужин")}</h4>
     <span className="nh-av-big mx-num">{left}</span>
@@ -48,7 +48,7 @@ function AppView({ app, left, grantLeft }: { app: App; left: string; grantLeft: 
 }
 
 /** A home screen whose distracting apps dim as the rule starts. Tap an app to try it:
-    a paused app shows the shield and lets you ask for 10 more minutes; Phone, Messages and SOS always open. */
+    a paused app shows the shield and lets you ask for 10 more minutes; Phone, Messages and SOS stay open. */
 function RestingPhone({ rest }: { rest: boolean }) {
   const t = useT();
   const sc = useScene();
@@ -88,9 +88,9 @@ function RestingPhone({ rest }: { rest: boolean }) {
     { n: "sos", label: "SOS", tone: "#E5484D", keep: "sos" },
   ];
   const keepNote: Record<string, string> = {
-    call: t("Calls always ring, even during Dinner.", "Zənglər həmişə gəlir, şam yeməyində də.", "Звонки проходят всегда, даже за ужином."),
+    call: t("Calls still ring, even during Dinner.", "Zənglər gəlir, şam yeməyində də.", "Звонки проходят даже за ужином."),
     msg: t("Messages stay open for family.", "Mesajlar ailə üçün açıq qalır.", "Сообщения остаются открытыми для семьи."),
-    sos: t("Emergency SOS always works.", "Təcili SOS həmişə işləyir.", "Экстренный SOS работает всегда."),
+    sos: t("Emergency SOS keeps working.", "Təcili SOS işləyir.", "Экстренный SOS работает."),
     fk: t("Dinner · apps open at 20:00", "Şam yeməyi · tətbiqlər 20:00-da açılır", "Ужин · приложения откроются в 20:00"),
   };
   const say = (m: string) => { setToast(m); later(() => setToast((x) => (x === m ? null : x)), 2200); };
@@ -258,7 +258,7 @@ export function NightApple() {
           </figure>
           <figure className="nh-tile">
             <div className="nh-tile-art nh-tile-island"><Fk><IslandPill /></Fk><span className="nh-isl-clock" aria-hidden="true">{sc.clock}</span></div>
-            <figcaption><b>Dynamic Island</b>{t("The rule's countdown, always in view.", "Qaydanın geri sayımı həmişə gözünüzün önündə.", "Отсчёт правила всегда на виду.")}</figcaption>
+            <figcaption><b>Dynamic Island</b>{t("The rule's countdown, in view.", "Qaydanın geri sayımı gözünüzün önündə.", "Отсчёт правила на виду.")}</figcaption>
           </figure>
         </div>
       </div>

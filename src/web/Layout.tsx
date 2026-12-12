@@ -441,7 +441,7 @@ export function MxLayout({ children }: { children: ReactNode; photo?: boolean })
           <div className="mx-footer-grid dy-foot">
             <div>
               <Link to="/" className="mx-brand" aria-label={t("TopGuard home", "TopGuard ana səhifə", "TopGuard, главная")}><Wordmark height={32} /></Link>
-              <p>{t("Pauses distracting apps at the right place and time. Calls, family messages and SOS always stay open.", "Yayındıran tətbiqləri doğru yerdə və doğru vaxtda dayandırır. Zənglər, ailə mesajları və SOS həmişə açıq qalır.", "Ставит отвлекающие приложения на паузу в нужном месте и в нужное время. Звонки, семейные сообщения и SOS всегда открыты.")}</p>
+              <p>{t("Pauses distracting apps at the right place and time. Calls, family messages and SOS stay open.", "Yayındıran tətbiqləri doğru yerdə və doğru vaxtda dayandırır. Zənglər, ailə mesajları və SOS açıq qalır.", "Ставит отвлекающие приложения на паузу в нужном месте и в нужное время. Звонки, семейные сообщения и SOS открыты.")}</p>
               <Link to="/#download" className="mx-btn sm">{t("Download the app", "Tətbiqi yüklə", "Скачать приложение")}</Link>
             </div>
             <div><b>{t("Product", "Məhsul", "Продукт")}</b><nav><Link to="/how-it-works">{t("How it works", "Necə işləyir", "Как работает")}</Link><Link to="/families">{t("Family", "Ailə", "Семья")}</Link><Link to="/education">{t("Education", "Təhsil", "Образование")}</Link><Link to="/industrial">{t("Companies", "Şirkətlər", "Компании")}</Link><Link to="/security">{t("Security", "Təhlükəsizlik", "Безопасность")}</Link><Link to="/pricing">{t("Pricing", "Qiymətlər", "Цены")}</Link></nav></div>

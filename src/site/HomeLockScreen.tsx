@@ -51,7 +51,7 @@ export function HomeLockScreen() {
             <div className="fk-ls-copy">
               <h1 id="ls-title">Phones rest<Dot /><br /><span className="fk-h-accent">Family time stays<Dot /></span></h1>
               <p className="fk-lead">TopGuard lets parents pause distracting apps on the family's iPhones for dinner, homework, bedtime or a car trip.
-                Calls always work, and everything opens again on time.</p>
+                Calls keep working, and everything opens again on time.</p>
               <div className="fk-actions">
                 <a href="#join" className="fk-btn">Join the family test <Ico n="arrow" s={17} w={2.2} /></a>
                 <a href="#platform" className="fk-btn ghost">For schools and investors</a>
