@@ -294,7 +294,7 @@ export function Students() {
           {showRemoved && <table><thead><tr><th>{t.student}</th><th>{L("Removed", "Çıxarılıb", "Удалён")}</th><th /></tr></thead><tbody>
             {data!.removed.map((r) => <tr key={r.id}><td><strong>{r.full_name || r.email}</strong>{r.full_name && <div className="muted small">{r.email}</div>}</td>
               <td className="small">{ago(r.removed_at)}</td>
-              <td className="right nowrap">{isAdmin && <RowMenu label={name}>
+              <td className="right nowrap">{isAdmin && <RowMenu label={r.full_name || r.email}>
                 <button className="link" onClick={() => restore(r.id, r.full_name || r.email)}>{L("Restore", "Bərpa et", "Восстановить")}</button>
                 <button className="link danger" onClick={() => deleteStudents([r.id], r.full_name || r.email)}>{L("Delete", "Sil", "Удалить навсегда")}</button></RowMenu>}</td></tr>)}
           </tbody></table>}
