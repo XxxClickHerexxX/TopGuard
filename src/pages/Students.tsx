@@ -1,4 +1,5 @@
 import { db, check } from "../lib/data";
+import { RowMenu } from "../components/RowMenu";
 import { L, locale } from "../site/i18n";
 import { useAsync } from "../lib/useAsync";
 import { ago } from "../lib/format";
@@ -260,11 +261,11 @@ export function Students() {
                   <td className="small">{approved ? ago(approved.last_seen_at) : "—"}
                     {approved && approved.battery_level != null && (approved.battery_level <= 20 || approved.low_power) &&
                       <div className="muted small">{L("Battery", "Batareya", "Батарея")} {approved.battery_level}%{approved.low_power ? L(" · Low Power", " · Enerjiyə qənaət", " · Энергосбережение") : ""}</div>}</td>
-                  <td className="right nowrap">{isAdmin && <>
+                  <td className="right nowrap">{isAdmin && <RowMenu label={name}>
                     <button className="link" onClick={() => { setAppsMsg(null); setAppsFor({ id: s.id, name, text: (s.extra_allowed_apps ?? []).join(", ") }); }}>{L("Extra apps", "Əlavə tətbiqlər", "Доп. прил.")}</button>
                     {approved && <button className="link" onClick={() => unbind(approved, name)}>{L("Unbind phone", "Telefonu ayır", "Отвязать")}</button>}
                     <button className="link" onClick={() => removeStudents([s.id], name)} title={L("They can sign in again and come back", "Yenidən daxil olub qayıda bilər", "Сможет снова войти и вернуться")}>{L("Remove", "Çıxar", "Исключить")}</button>
-                    <button className="link danger" onClick={() => deleteStudents([s.id], name)} title={L("Erase their account for good", "Hesabı həmişəlik sil", "Стереть аккаунт навсегда")}>{L("Delete", "Sil", "Удалить навсегда")}</button></>}</td>
+                    <button className="link danger" onClick={() => deleteStudents([s.id], name)} title={L("Erase their account for good", "Hesabı həmişəlik sil", "Стереть аккаунт навсегда")}>{L("Delete", "Sil", "Удалить навсегда")}</button></RowMenu>}</td>
                 </tr>
               );
             })}
@@ -293,9 +294,9 @@ export function Students() {
           {showRemoved && <table><thead><tr><th>{t.student}</th><th>{L("Removed", "Çıxarılıb", "Удалён")}</th><th /></tr></thead><tbody>
             {data!.removed.map((r) => <tr key={r.id}><td><strong>{r.full_name || r.email}</strong>{r.full_name && <div className="muted small">{r.email}</div>}</td>
               <td className="small">{ago(r.removed_at)}</td>
-              <td className="right nowrap">{isAdmin && <>
+              <td className="right nowrap">{isAdmin && <RowMenu label={name}>
                 <button className="link" onClick={() => restore(r.id, r.full_name || r.email)}>{L("Restore", "Bərpa et", "Восстановить")}</button>
-                <button className="link danger" onClick={() => deleteStudents([r.id], r.full_name || r.email)}>{L("Delete", "Sil", "Удалить навсегда")}</button></>}</td></tr>)}
+                <button className="link danger" onClick={() => deleteStudents([r.id], r.full_name || r.email)}>{L("Delete", "Sil", "Удалить навсегда")}</button></RowMenu>}</td></tr>)}
           </tbody></table>}
         </div>
       )}

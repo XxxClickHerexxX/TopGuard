@@ -1,0 +1,44 @@
+/* Calmer school panel (2026-12-12). Loads last.
+   Today opens with two summary cards (phones, attendance) instead of six equal tiles; table rows keep their
+   actions in a "more" menu; the panel is light only. Undo: drop this import in main.tsx. */
+
+/* Light only: no theme switch. */
+.shell.shell .tb-theme, .shell.shell .drawer-foot > button.drawer-item { display: none; }
+@media (min-width: 1101px) { .shell.shell > .drawer .tb-lang.wide { display: none; } }
+
+/* Today: two summary cards */
+.shell.shell .sum-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; align-items: stretch; }
+@media (max-width: 1100px) { .shell.shell .sum-grid { grid-template-columns: 1fr; } }
+.shell.shell .sum-card { background: color-mix(in srgb, var(--peach) 45%, var(--card)); }
+.shell.shell .sum-card .att-big b { color: var(--green); }
+.shell.shell.shell .sum-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 0; margin: 14px 0 0;
+  border-top: 1.5px solid var(--line); padding-top: 14px; }
+.shell.shell.shell .sum-stats > .kpi, .shell.shell.shell .sum-stats > .kpi:first-child { background: transparent; border: 0; box-shadow: none; border-radius: 12px;
+  padding: 6px 10px; text-align: left; transform: none; color: var(--text); }
+.shell.shell.shell .sum-stats > .kpi:hover { background: color-mix(in srgb, var(--card) 70%, transparent); transform: none; box-shadow: none; }
+.shell.shell.shell .sum-stats > .kpi .lbl, .shell.shell.shell .sum-stats > .kpi:first-child .lbl { order: 2; font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.3; }
+.shell.shell.shell .sum-stats > .kpi .lbl i { display: none; }
+.shell.shell.shell .sum-stats > .kpi .num { order: 1; font-size: 24px; line-height: 1.1; }
+.shell.shell.shell .sum-stats > .kpi:not(.ok):not(.bad):not(.warn) .num, .shell.shell.shell .sum-stats > .kpi:first-child:not(.ok):not(.bad):not(.warn) .num { color: var(--text); }
+.shell.shell.shell .sum-stats > .kpi .sub { display: none; }
+.shell.shell.shell .sum-stats > .kpi { display: flex; flex-direction: column; gap: 2px; }
+.shell.shell .sum-grid .att-card { display: flex; flex-direction: column; }
+.shell.shell .today-grid { align-items: start; }
+
+/* Table rows: actions in a menu */
+.shell .row-menu { position: relative; display: inline-block; }
+.shell.shell .row-menu-btn { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--card); color: var(--muted);
+  font-size: 11px; letter-spacing: 1px; cursor: pointer; box-shadow: none; padding: 0; }
+.shell.shell .row-menu-btn:hover, .shell.shell .row-menu-btn[aria-expanded="true"] { color: var(--text); border-color: var(--line-strong); }
+.shell.shell .row-menu-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 190px; padding: 6px; display: grid; gap: 2px;
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; box-shadow: 0 4px 0 var(--edge), 0 18px 40px -18px rgba(0, 0, 0, .25); }
+.shell.shell .row-menu-pop button.link { display: block; width: 100%; text-align: left; padding: 9px 12px; border-radius: 10px; font-weight: 700;
+  color: var(--text); text-decoration: none; white-space: nowrap; }
+.shell.shell .row-menu-pop button.link:hover { background: var(--soft); }
+.shell.shell .row-menu-pop button.link.danger { color: var(--red); }
+.shell.shell tr:nth-last-child(-n+2) .row-menu-pop { top: auto; bottom: calc(100% + 6px); }
+.shell.shell td b, .shell.shell td .who b { white-space: nowrap; }
+.shell.shell .sum-grid > .card { margin: 0; }
+.shell.shell th, .shell.shell td .muted.small { white-space: nowrap; }
+.shell.shell td:first-child .muted.small, .shell.shell td:nth-child(3) .muted.small { white-space: normal; }
+.shell.shell .row-menu-btn span { display: block; margin-right: -1px; text-align: center; }

@@ -99,25 +99,20 @@ export function Overview() {
       </div>
       {error && <p className="error">{error}</p>}
 
-      <div className="kpis">
-        {kpi(L("In the zone", "Zonada", "В зоне"), `${inZone}/${withPhone.length}`, inZone ? "ok" : "", L("approved phones at school", "məktəbdə təsdiqlənmiş telefonlar", "одобренные телефоны в школе"), "classes?view=live")}
-        {kpi(L("Locked", "Kilidli", "Заблокированы"), n((x) => x.state === "locked"), "ok", L("apps paused now", "tətbiqlər indi dayanıb", "приложения сейчас на паузе"), "classes?view=live&f=locked")}
-        {kpi(L("Outside zone", "Zonadan kənar", "Вне зоны"), n((x) => x.state === "outside" && x.tone === "bad"), n((x) => x.state === "outside" && x.tone === "bad") ? "bad" : "", L("during school hours", "dərs saatlarında", "во время уроков"), "classes?view=live&f=outside")}
-        {kpi(L("App off / no signal", "Tətbiq sönülü / siqnal yoxdur", "Прил. выкл. / нет сигнала"), n((x) => x.state === "app_off" || (x.state === "offline" && x.tone === "bad")),
-          n((x) => x.state === "app_off" || (x.state === "offline" && x.tone === "bad")) ? "bad" : "", L("Screen Time off or no check-in", "Ekran vaxtı sönülü və ya siqnal yoxdur", "Экранное время выкл. или нет связи"), "classes?view=live&f=app_off")}
-        {kpi(STATE_LABEL.absent, n((x) => x.state === "absent"), n((x) => x.state === "absent") && live?.inHours ? "warn" : "", L("no phone signal today", "bu gün telefondan siqnal yoxdur", "сегодня сигнала не было"), "classes?view=live&f=absent")}
-        {isAdmin && kpi(L("Phones waiting", "Gözləyən telefonlar", "Телефоны ждут"), live?.waiting ?? 0, live?.waiting ? "warn" : "", L("need your approval", "təsdiqinizi gözləyir", "ждут вашего одобрения"), "approvals")}
-      </div>
-
-      <div className="quick-actions" role="group" aria-label={L("Quick actions", "Sürətli əməllər", "Быстрые действия")}>
-        <Link to="../attendance" className="qa"><Icon name="check" size={18} /><span>{L("Take attendance", "Davamiyyəti qeyd et", "Отметить посещаемость")}</span></Link>
-        <Link to="../notices" className="qa"><Icon name="bell" size={18} /><span>{L("Post a notice", "Bildiriş yaz", "Опубликовать уведомление")}</span></Link>
-        <Link to="../chats" className="qa"><Icon name="message" size={18} /><span>{L("Chats", "Söhbətlər", "Чаты")}</span>{unreadChats > 0 && <span className="nav-badge">{unreadChats}</span>}</Link>
-        {isAdmin && <Link to="../students?import=1" className="qa"><Icon name="users" size={18} /><span>{L("Add students", "Şagird əlavə et", "Добавить учеников")}</span></Link>}
-        <Link to="../early-leave" className="qa"><Icon name="clock" size={18} /><span>{L("Early leave", "Erkən çıxış", "Ранний уход")}</span></Link>
-      </div>
-
-      <div className="day-grid">
+      <div className="sum-grid">
+        <div className="card sum-card">
+          <div className="section-title"><h2>{L("Phones right now", "Telefonlar indi", "Телефоны сейчас")}</h2><span className="spacer" />
+            <Link to="../classes?view=live" className="small">{L("Live view", "Canlı görünüş", "Живой просмотр")}</Link></div>
+          <div className="att-big"><b>{data ? <CountUp value={inZone} /> : "–"}</b><span>/ {withPhone.length} {L("in the zone", "zonada", "в зоне")}</span></div>
+          <div className="kpis sum-stats">
+            {kpi(L("Locked", "Kilidli", "Заблокированы"), n((x) => x.state === "locked"), "ok", L("apps paused now", "tətbiqlər indi dayanıb", "приложения сейчас на паузе"), "classes?view=live&f=locked")}
+            {kpi(L("Outside zone", "Zonadan kənar", "Вне зоны"), n((x) => x.state === "outside" && x.tone === "bad"), n((x) => x.state === "outside" && x.tone === "bad") ? "bad" : "", L("during school hours", "dərs saatlarında", "во время уроков"), "classes?view=live&f=outside")}
+            {kpi(L("App off / no signal", "Tətbiq sönülü / siqnal yoxdur", "Прил. выкл. / нет сигнала"), n((x) => x.state === "app_off" || (x.state === "offline" && x.tone === "bad")),
+              n((x) => x.state === "app_off" || (x.state === "offline" && x.tone === "bad")) ? "bad" : "", L("Screen Time off or no check-in", "Ekran vaxtı sönülü və ya siqnal yoxdur", "Экранное время выкл. или нет связи"), "classes?view=live&f=app_off")}
+            {kpi(STATE_LABEL.absent, n((x) => x.state === "absent"), n((x) => x.state === "absent") && live?.inHours ? "warn" : "", L("no phone signal today", "bu gün telefondan siqnal yoxdur", "сегодня сигнала не было"), "classes?view=live&f=absent")}
+            {isAdmin && kpi(L("Phones waiting", "Gözləyən telefonlar", "Телефоны ждут"), live?.waiting ?? 0, live?.waiting ? "warn" : "", L("need your approval", "təsdiqinizi gözləyir", "ждут вашего одобрения"), "approvals")}
+          </div>
+        </div>
         <div className="card att-card">
           <div className="section-title"><h2>{L("Attendance today", "Bu günün davamiyyəti", "Посещаемость сегодня")}</h2><span className="spacer" />
             <Link to="../attendance" className="small">{L("Open register", "Jurnalı aç", "Открыть журнал")}</Link></div>
@@ -140,27 +135,14 @@ export function Overview() {
             </>
           )}
         </div>
-        <div className="card">
-          <div className="section-title"><h2>{L("Messages", "Mesajlar", "Сообщения")}</h2><span className="spacer" />
-            <Link to="../chats" className="small">{L("Open chats", "Söhbətləri aç", "Открыть чаты")}</Link></div>
-          {data?.chats ? (
-            <div className="mini-chats">
-              {data.chats.slice(0, 4).map((t) => (
-                <Link key={t.thread} to={`../chats?chat=${encodeURIComponent(t.thread)}`} className="mini-chat">
-                  <span className={"chat-ava sm k-" + t.room.kind}>{t.group.emoji}</span>
-                  <span>{t.room.kind === "staff" ? L("Staff room", "Müəllimlər otağı", "Учительская") : t.room.kind === "school" ? L("Whole school", "Bütün məktəb", "Вся школа") : t.group.name}</span>
-                  {t.unread > 0 && <span className="nav-badge">{t.unread}</span>}
-                </Link>
-              ))}
-              {data.reports > 0 && <Link to="../chats?tab=reports" className="mini-chat warn"><Icon name="alert" size={16} /><span>{L(`${data.reports} reported message${data.reports === 1 ? "" : "s"} to look at`, `Baxılacaq şikayət: ${data.reports}`, `Жалоб на рассмотрении: ${data.reports}`)}</span></Link>}
-            </div>
-          ) : <p className="muted small">{L("Chats switch on with the next server update.", "Söhbətlər növbəti server yeniləməsi ilə açılır.", "Чаты включатся со следующим обновлением сервера.")}</p>}
-          <h3 className="mini-h">{L("Latest notices", "Son bildirişlər", "Последние уведомления")}</h3>
-          {data && (data.notices ?? []).length === 0 && <p className="muted small">{L("No notices yet.", "Hələ bildiriş yoxdur.", "Уведомлений пока нет.")} <Link to="../notices">{L("Post one", "Birini yazın", "Опубликовать")}</Link></p>}
-          {(data?.notices ?? []).map((n) => (
-            <div key={n.id} className="mini-notice"><b>{n.title}</b><span className="muted small">{n.class_name ?? L("Whole school", "Bütün məktəb", "Вся школа")} · {when(n.created_at, org.timezone)}</span></div>
-          ))}
-        </div>
+      </div>
+
+      <div className="quick-actions" role="group" aria-label={L("Quick actions", "Sürətli əməllər", "Быстрые действия")}>
+        <Link to="../attendance" className="qa"><Icon name="check" size={18} /><span>{L("Take attendance", "Davamiyyəti qeyd et", "Отметить посещаемость")}</span></Link>
+        <Link to="../notices" className="qa"><Icon name="bell" size={18} /><span>{L("Post a notice", "Bildiriş yaz", "Опубликовать уведомление")}</span></Link>
+        <Link to="../chats" className="qa"><Icon name="message" size={18} /><span>{L("Chats", "Söhbətlər", "Чаты")}</span>{unreadChats > 0 && <span className="nav-badge">{unreadChats}</span>}</Link>
+        {isAdmin && <Link to="../students?import=1" className="qa"><Icon name="users" size={18} /><span>{L("Add students", "Şagird əlavə et", "Добавить учеников")}</span></Link>}
+        <Link to="../early-leave" className="qa"><Icon name="clock" size={18} /><span>{L("Early leave", "Erkən çıxış", "Ранний уход")}</span></Link>
       </div>
 
       {isAdmin && data && remaining > 0 && (
@@ -208,6 +190,7 @@ export function Overview() {
           </div>
         </div>
 
+        <div className="stack">
         {org.uses_classes !== false && <div className="card">
           <div className="section-title"><h2>{L("Classes now", "İndi siniflər", "Классы сейчас")}</h2><span className="spacer" /><Link to="../classes?view=live" className="small">{L("Live view", "Canlı görünüş", "Живой просмотр")}</Link></div>
           {data && live!.classes.filter((c) => c.kind === "homeroom").length === 0 ? (
@@ -226,6 +209,28 @@ export function Overview() {
             </div>
           )}
         </div>}
+        <div className="card">
+          <div className="section-title"><h2>{L("Messages", "Mesajlar", "Сообщения")}</h2><span className="spacer" />
+            <Link to="../chats" className="small">{L("Open chats", "Söhbətləri aç", "Открыть чаты")}</Link></div>
+          {data?.chats ? (
+            <div className="mini-chats">
+              {data.chats.slice(0, 4).map((t) => (
+                <Link key={t.thread} to={`../chats?chat=${encodeURIComponent(t.thread)}`} className="mini-chat">
+                  <span className={"chat-ava sm k-" + t.room.kind}>{t.group.emoji}</span>
+                  <span>{t.room.kind === "staff" ? L("Staff room", "Müəllimlər otağı", "Учительская") : t.room.kind === "school" ? L("Whole school", "Bütün məktəb", "Вся школа") : t.group.name}</span>
+                  {t.unread > 0 && <span className="nav-badge">{t.unread}</span>}
+                </Link>
+              ))}
+              {data.reports > 0 && <Link to="../chats?tab=reports" className="mini-chat warn"><Icon name="alert" size={16} /><span>{L(`${data.reports} reported message${data.reports === 1 ? "" : "s"} to look at`, `Baxılacaq şikayət: ${data.reports}`, `Жалоб на рассмотрении: ${data.reports}`)}</span></Link>}
+            </div>
+          ) : <p className="muted small">{L("Chats switch on with the next server update.", "Söhbətlər növbəti server yeniləməsi ilə açılır.", "Чаты включатся со следующим обновлением сервера.")}</p>}
+          <h3 className="mini-h">{L("Latest notices", "Son bildirişlər", "Последние уведомления")}</h3>
+          {data && (data.notices ?? []).length === 0 && <p className="muted small">{L("No notices yet.", "Hələ bildiriş yoxdur.", "Уведомлений пока нет.")} <Link to="../notices">{L("Post one", "Birini yazın", "Опубликовать")}</Link></p>}
+          {(data?.notices ?? []).map((n) => (
+            <div key={n.id} className="mini-notice"><b>{n.title}</b><span className="muted small">{n.class_name ?? L("Whole school", "Bütün məktəb", "Вся школа")} · {when(n.created_at, org.timezone)}</span></div>
+          ))}
+        </div>
+        </div>
       </div>
     </div>
   );

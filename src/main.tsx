@@ -11,6 +11,7 @@ import "./panel-night.css";   // panel in the website's Studio Night look (2026-
 import "./panel-brandbook.css";  // panel layout from the brand book: sidebar on the left (2026-12-09)
 import "./panel-mascot.css";  // colours and type of the homepage mascot look (2026-12-09)
 import "./panel-school.css";  // logged-in school dashboard: mascot look on the sidebar layout, chats, import (2026-12-09)
+import "./panel-clean.css";   // calmer panel layout: two summary cards, row menus, light only (2026-12-12)
 import "./site/fk-theme.css";
 import "./site/fk.css";
 
