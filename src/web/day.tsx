@@ -39,7 +39,7 @@ const KINDS: Record<string, [Kind, Hour]> = {
   "/industrial": ["industrial", "dawn"], "/security": ["security", "night"], "/resources": ["resources", "noon"],
   "/about": ["about", "golden"], "/investors": ["investors", "investors"], "/contact": ["contact", "contact"],
   "/pricing": ["pricing", "pricing"], "/faq": ["faq", "faq"], "/help": ["help", "help"], "/press": ["press", "press"],
-  "/whats-new": ["news", "news"], "/status": ["status", "noon"], "/accessibility": ["access", "access"], "/cookies": ["cookies", "late"],
+  "/whats-new": ["news", "news"], "/status": ["status", "noon"], "/accessibility": ["access", "access"], "/delete-account": ["access", "access"], "/cookies": ["cookies", "late"],
 };
 export function usePageHour(): [Kind, Sky] {
   const { pathname } = useLocation();

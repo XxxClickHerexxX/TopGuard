@@ -308,6 +308,46 @@ export function MxAccessibility() {
   );
 }
 
+/* ---------------- Delete account (the app stores link here) ---------------- */
+export function MxDeleteAccount() {
+  const t = useT();
+  const steps = [
+    t("Open TopGuard on your phone and open the parent pages with your PIN.", "Telefonunuzda TopGuard-ı açın və PIN ilə valideyn səhifələrinə keçin.", "Откройте TopGuard на телефоне и войдите на страницы родителя с помощью PIN."),
+    t("Go to Settings, then Delete account.", "Parametrlər, sonra Hesabı sil bölməsinə keçin.", "Откройте «Настройки», затем «Удалить аккаунт»."),
+    t("Read what will be deleted, type DELETE, then tap Delete my account and family.", "Nəyin silinəcəyini oxuyun, DELETE yazın, sonra Hesabımı və ailəmi sil düyməsinə toxunun.", "Прочитайте, что будет удалено, введите DELETE и нажмите «Удалить мой аккаунт и семью»."),
+    t("Type your TopGuard PIN to confirm.", "Təsdiq üçün TopGuard PIN-inizi yazın.", "Введите PIN TopGuard для подтверждения."),
+  ];
+  const rows: [string, string][] = [
+    [t("Your account, your family, its rules, places, activity, notices and the children's phones.", "Hesabınız, ailəniz, onun qaydaları, yerləri, fəaliyyəti, bildirişləri və uşaqların telefonları.", "Ваш аккаунт, семья, её правила, места, история, уведомления и телефоны детей."),
+      t("Our database provider keeps a restore history for 6 hours. Deleted data drops out of it after that.", "Verilənlər bazası təminatçımız 6 saatlıq bərpa tarixçəsi saxlayır. Silinmiş məlumat bundan sonra oradan da çıxır.", "Наш провайдер базы данных хранит историю восстановления 6 часов. После этого удалённые данные исчезают и из неё.")],
+    [t("What TopGuard saved about your family on your phone.", "TopGuard-ın telefonunuzda ailəniz haqqında saxladıqları.", "То, что TopGuard сохранил о вашей семье на телефоне."),
+      t("The app and its access stay on each child's phone until you remove them there.", "Tətbiq və onun icazələri hər uşağın telefonunda siz oradan silənə qədər qalır.", "Приложение и его доступ остаются на телефоне каждого ребёнка, пока вы не удалите их там.")],
+    [t("At a school a child's phone joined: the parents' names and phone numbers.", "Uşağın telefonunun qoşulduğu məktəbdə: valideynlərin adları və telefon nömrələri.", "В школе, к которой подключён телефон ребёнка: имена и номера телефонов родителей."),
+      t("The school keeps its lesson reports with the child's first name. To ask for these to be removed, email us or ask the school.", "Məktəb dərs hesabatlarını uşağın adı ilə saxlayır. Onların silinməsi üçün bizə yazın və ya məktəbə müraciət edin.", "Школа хранит отчёты об уроках с именем ребёнка. Чтобы их удалили, напишите нам или обратитесь в школу.")],
+  ];
+  return (
+    <MxLayout>
+      <div className="sr">
+        <PageTop title={t("Delete your account.", "Hesabınızı silin.", "Удаление аккаунта.")} lead={t("You can delete your TopGuard account and your family's data in the app. If you cannot open the app, email us and we will delete it for you.", "TopGuard hesabınızı və ailənizin məlumatlarını tətbiqdə silə bilərsiniz. Tətbiqi aça bilmirsinizsə, bizə yazın, biz silərik.", "Вы можете удалить аккаунт TopGuard и данные семьи в приложении. Если приложение не открывается, напишите нам, и мы удалим их за вас.")} />
+        <Band id="in-the-app" title={t("In the app", "Tətbiqdə", "В приложении")} sub={t("Deleting cannot be undone.", "Silinmə geri qaytarıla bilməz.", "Удаление нельзя отменить.")}>
+          <div className="dy-list">{steps.map((x, i) => <div key={i} className="dy-item"><b>{i + 1}</b><p>{x}</p></div>)}</div>
+        </Band>
+        <Band id="by-email" title={t("Ask us by email", "E-poçtla müraciət edin", "Запрос по почте")} sub={t("Write from the address you sign in with, with the subject \"Delete my TopGuard account\". We may ask a question to check the account is yours. We delete the account within 30 days and tell you when it is done.", "Daxil olduğunuz ünvandan \"Delete my TopGuard account\" mövzusu ilə yazın. Hesabın sizə aid olduğunu yoxlamaq üçün sual verə bilərik. Hesabı 30 gün ərzində silir və bitəndə sizə xəbər veririk.", "Напишите с адреса, с которым вы входите, с темой «Delete my TopGuard account». Мы можем задать вопрос, чтобы убедиться, что аккаунт ваш. Мы удаляем аккаунт в течение 30 дней и сообщаем, когда это сделано.")}>
+          <p className="dy-fine"><a href="mailto:support@topguard.io?subject=Delete%20my%20TopGuard%20account">support@topguard.io</a></p>
+        </Band>
+        <Band id="what-is-deleted" title={t("What is deleted and what stays", "Nə silinir və nə qalır", "Что удаляется и что остаётся")}>
+          <div className="dy-table">
+            <div className="h"><span>{t("Deleted", "Silinir", "Удаляется")}</span><span>{t("What can stay, and why", "Nə qala bilər və niyə", "Что может остаться и почему")}</span></div>
+            {rows.map(([a, b]) => <div key={a}><b>{a}</b><span>{b}</span></div>)}
+          </div>
+          <p className="dy-fine">{t("Read more in our", "Ətraflı:", "Подробнее в нашей")} <Link to="/privacy">{t("Privacy Policy", "Məxfilik siyasəti", "Политике конфиденциальности")}</Link>.</p>
+          <Updated />
+        </Band>
+      </div>
+    </MxLayout>
+  );
+}
+
 /* ---------------- Cookies ---------------- */
 export function MxCookies() {
   const t = useT();

@@ -27,6 +27,7 @@ const MxHow = page(() => import("./web/More").then((m) => ({ default: m.MxHow })
 const MxResources = page(() => import("./web/More").then((m) => ({ default: m.MxResources })));
 const MxSecurity = page(() => import("./web/More").then((m) => ({ default: m.MxSecurity })));
 const MxAccessibility = page(() => import("./web/Company").then((m) => ({ default: m.MxAccessibility })));
+const MxDeleteAccount = page(() => import("./web/Company").then((m) => ({ default: m.MxDeleteAccount })));
 const MxContact = page(() => import("./web/Company").then((m) => ({ default: m.MxContact })));
 const MxCookies = page(() => import("./web/Company").then((m) => ({ default: m.MxCookies })));
 const MxFaq = page(() => import("./web/Company").then((m) => ({ default: m.MxFaq })));
@@ -79,7 +80,7 @@ const SITE_TITLES: Record<string, string> = {
   "/how-it-works": "How it works · TopGuard", "/security": "Security · TopGuard", "/resources": "Resources · TopGuard",
   "/about": "About us · TopGuard", "/contact": "Contact · TopGuard", "/pricing": "Pricing · TopGuard", "/faq": "FAQ · TopGuard",
   "/help": "Help centre · TopGuard", "/press": "Press kit · TopGuard", "/whats-new": "What's new · TopGuard", "/status": "Status · TopGuard",
-  "/accessibility": "Accessibility · TopGuard", "/cookies": "Cookies · TopGuard",
+  "/accessibility": "Accessibility · TopGuard", "/delete-account": "Delete your account · TopGuard", "/cookies": "Cookies · TopGuard",
   "/privacy": "Privacy · TopGuard", "/terms": "Terms of service · TopGuard",
   "/login": "Log in · TopGuard", "/login/education": "Education log in · TopGuard",
   "/login/family": "Family · TopGuard", "/login/corporations": "Companies · TopGuard",
@@ -93,7 +94,7 @@ const SITE_TITLES_LANG: Record<Exclude<Lang, "en">, Record<string, string>> = {
     "/families": "Ailə · TopGuard", "/investors": "İnvestorlar · TopGuard", "/education": "Təhsil · TopGuard", "/industrial": "Şirkətlər · TopGuard",
     "/security": "Təhlükəsizlik · TopGuard", "/resources": "Resurslar · TopGuard", "/contact": "Əlaqə · TopGuard", "/pricing": "Qiymətlər · TopGuard",
     "/faq": "Suallar · TopGuard", "/help": "Yardım mərkəzi · TopGuard", "/press": "Mətbuat dəsti · TopGuard", "/whats-new": "Yeniliklər · TopGuard",
-    "/status": "Status · TopGuard", "/accessibility": "Əlçatanlıq · TopGuard", "/cookies": "Kukilər · TopGuard",
+    "/status": "Status · TopGuard", "/accessibility": "Əlçatanlıq · TopGuard", "/delete-account": "Hesabınızı silin · TopGuard", "/cookies": "Kukilər · TopGuard",
     "/how-it-works": "Necə işləyir · TopGuard", "/about": "Haqqımızda · TopGuard",
     "/privacy": "Məxfilik · TopGuard", "/terms": "İstifadə şərtləri · TopGuard",
     "/login": "Daxil ol · TopGuard", "/login/education": "Təhsil girişi · TopGuard",
@@ -104,7 +105,7 @@ const SITE_TITLES_LANG: Record<Exclude<Lang, "en">, Record<string, string>> = {
     "/families": "Семья · TopGuard", "/investors": "Инвесторам · TopGuard", "/education": "Образование · TopGuard", "/industrial": "Компании · TopGuard",
     "/security": "Безопасность · TopGuard", "/resources": "Ресурсы · TopGuard", "/contact": "Контакты · TopGuard", "/pricing": "Цены · TopGuard",
     "/faq": "Вопросы · TopGuard", "/help": "Центр помощи · TopGuard", "/press": "Пресс-кит · TopGuard", "/whats-new": "Что нового · TopGuard",
-    "/status": "Статус · TopGuard", "/accessibility": "Доступность · TopGuard", "/cookies": "Файлы cookie · TopGuard",
+    "/status": "Статус · TopGuard", "/accessibility": "Доступность · TopGuard", "/delete-account": "Удаление аккаунта · TopGuard", "/cookies": "Файлы cookie · TopGuard",
     "/how-it-works": "Как это работает · TopGuard", "/about": "О нас · TopGuard",
     "/privacy": "Конфиденциальность · TopGuard", "/terms": "Условия использования · TopGuard",
     "/login": "Вход · TopGuard", "/login/education": "Вход для образования · TopGuard",
@@ -214,6 +215,8 @@ export default function App() {
         <Route path="/whats-new" element={<MxNews />} />
         <Route path="/status" element={<MxStatus />} />
         <Route path="/accessibility" element={<MxAccessibility />} />
+        <Route path="/delete-account" element={<MxDeleteAccount />} />
+        <Route path="/support" element={<Navigate to="/help" replace />} />
         <Route path="/cookies" element={<MxCookies />} />
         <Route path="/investors" element={<MxInvestors />} />
         {/* Older addresses from earlier versions of the site */}
